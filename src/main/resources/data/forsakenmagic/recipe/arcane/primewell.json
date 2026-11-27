@@ -1,0 +1,47 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 6
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "research": {
+    "entry": "forsakenmagic:primewell"
+  },
+  "result": {
+    "id": "forsakenmagic:primewell"
+  },
+  "vis": 150
+}

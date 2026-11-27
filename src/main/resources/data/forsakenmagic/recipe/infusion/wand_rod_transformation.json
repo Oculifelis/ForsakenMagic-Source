@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 14
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "tag": "twilightforest:transformation_logs"
+  },
+  "components": [
+    {
+      "item": "twilightforest:transformation_log_core"
+    },
+    {
+      "item": "twilightforest:transformation_powder"
+    },
+    {
+      "item": "twilightforest:transformation_powder"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "twilightforest:transformation_powder"
+    },
+    {
+      "item": "twilightforest:transformation_powder"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rods_trees_of_power"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_transformation"
+  }
+}

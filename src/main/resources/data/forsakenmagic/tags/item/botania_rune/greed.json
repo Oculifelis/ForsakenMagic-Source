@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:rune_of_greed",
+      "required": false
+    },
+    {
+      "id": "botania:rune_greed",
+      "required": false
+    }
+  ]
+}

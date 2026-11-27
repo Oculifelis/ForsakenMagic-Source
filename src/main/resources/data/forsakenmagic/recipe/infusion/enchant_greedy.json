@@ -1,0 +1,51 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:book"
+  },
+  "components": [
+    {
+      "item": "minecraft:golden_sword"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "forsakenmagic:greed_shard"
+    },
+    {
+      "item": "forsakenmagic:greed_shard"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:greedy"
+  },
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "forsakenmagic:greedy": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 40
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "botania:dreamwood_log"
+  },
+  "components": [
+    {
+      "item": "botania:mana_diamond"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/mana"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/water"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/fire"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/earth"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/air"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/spring"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/summer"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/autumn"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/winter"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_livingwood"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_dreamwood"
+  }
+}

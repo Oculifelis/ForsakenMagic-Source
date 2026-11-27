@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.cluster.title",
+  "parents": [
+    "forsakenmagic:morph_tools",
+    "thaumaturge:elemental_tools"
+  ],
+  "column": 0,
+  "row": -4,
+  "icons": [
+    "forsakenmagic:textures/research/lucrative.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.cluster.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.cluster.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/enchant_cluster"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
+    },
+    {
+      "aspect": "forsakenmagic:invidia",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

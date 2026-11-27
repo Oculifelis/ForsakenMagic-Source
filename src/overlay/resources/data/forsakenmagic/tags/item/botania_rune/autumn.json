@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:rune_of_autumn",
+      "required": false
+    },
+    {
+      "id": "botania:rune_autumn",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    flatDir { dirs 'libs' }
+    maven {
+        name = 'Curios'
+        url = 'https://maven.theillusivec4.top/'
+        content { includeGroup 'top.theillusivec4.curios' }
+    }
+    maven {
+        name = 'JEI (BlameJared)'
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei'; includeGroup 'vazkii.patchouli' }
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // Thaumaturge 1.1.0 for 1.21.1 (not committed, see libs/README.md)
+    implementation files('libs/thaumaturge-1.21.1-NeoForge-1.1.0.jar')
+    // JEI is optional: compat/FMJeiPlugin only loads when JEI finds it.
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    // Optional: Neo Vitae stands in for Blood Magic. Only touched from compat.NeoVitaeCompat when the mod is loaded.
+    compileOnly files('libs/neovitae-1.21.1-1.1.31.jar')
+    // Botania flowers, cores and caps (optional at runtime).
+    compileOnly files('libs/botania-neoforge-1.21.1-457-SNAPSHOT.jar')
+    // Botania Revived (Velron-Devs) 2.0.4: same modid, API moved to velrondevs.botania (compat/botania_revived).
+    compileOnly files('libs/Botania.Revived-1.21.1-2.0.4-NeoForge.jar')
+    // Test runs only: -Pfm_botania=official|revived (or env FM_BOTANIA, which survives Python's upper-casing of
+    // environment names on Windows) puts that Botania (and Patchouli) in the dev run.
+    def fmBotania = findProperty('fm_botania') ?: System.getenv('FM_BOTANIA')
+    if (fmBotania == 'official' || fmBotania == 'revived') {
+        runtimeOnly files(fmBotania == 'official' ? 'libs/botania-neoforge-1.21.1-457-SNAPSHOT.jar' : 'libs/Botania.Revived-1.21.1-2.0.4-NeoForge.jar')
+        runtimeOnly "vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE"
+    }
+    implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    runtimeOnly "maven.modrinth:lithostitched:${lithostitched_version}"
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client')
+            jvmArgument '-Xmx3G'
+        }
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+            programArgument '--nogui'
+            systemProperty 'forsakenmagic.selftest', 'true'
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', ''
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version        : minecraft_version,
+            minecraft_version_range  : minecraft_version_range,
+            neo_version              : neo_version,
+            mod_id                   : mod_id,
+            mod_name                 : mod_name,
+            mod_license              : mod_license,
+            mod_version              : mod_version,
+            thaumaturge_version_range: thaumaturge_version_range,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+if (project.hasProperty('parttests')) {
+    ext.wandTestRoot = file('tests')
+    sourceSets.main.java.srcDir new File(wandTestRoot, 'java')
+    sourceSets.main.java.srcDir 'src/parttest/java'
+    apply from: new File(wandTestRoot, 'pack-tests.gradle')
+}

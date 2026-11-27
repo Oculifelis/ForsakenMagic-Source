@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:rune_of_envy",
+      "required": false
+    },
+    {
+      "id": "botania:rune_envy",
+      "required": false
+    }
+  ]
+}

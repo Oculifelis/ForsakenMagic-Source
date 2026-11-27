@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aerialhell"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "aerialhell:golden_beech_log"
+  },
+  "components": [
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "aerialhell:ruby"
+    },
+    {
+      "item": "forsakenmagic:greed_shard"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "aerialhell:ruby"
+    },
+    {
+      "item": "forsakenmagic:greed_shard"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_golden_beech"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_golden_beech"
+  }
+}

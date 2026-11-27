@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:crystalwell",
+    "forsakenmagic:primewell",
+    "forsakenmagic:bloodwell",
+    "forsakenmagic:boundwell"
+  ]
+}

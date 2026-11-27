@@ -1,0 +1,50 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 12
+    },
+    {
+      "aspect": "forsakenmagic:superbia",
+      "amount": 12
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:blaze_rod"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "forsakenmagic:pride_shard"
+    },
+    {
+      "item": "forsakenmagic:pride_shard"
+    },
+    {
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "forsakenmagic:rod_infernal"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_infernal"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "forsakenmagic:item/mob_crystal"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "forsakenmagic:filled": 1
+      },
+      "model": "forsakenmagic:item/mob_crystal_filled"
+    }
+  ]
+}

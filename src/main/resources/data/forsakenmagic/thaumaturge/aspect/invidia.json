@@ -1,0 +1,9 @@
+{
+  "color": 47616,
+  "components": [
+    "thaumaturge:sensus",
+    "thaumaturge:desiderium"
+  ],
+  "tag": "invidia",
+  "texture": "forsakenmagic:textures/aspects/invidia.png"
+}

@@ -1,0 +1,45 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:book"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:brain"
+    },
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:educational"
+  },
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "forsakenmagic:educational": 1
+        }
+      }
+    }
+  }
+}

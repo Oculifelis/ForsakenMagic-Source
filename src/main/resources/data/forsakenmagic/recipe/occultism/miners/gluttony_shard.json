@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "occultism:miners/diamond"
+      }
+    }
+  ],
+  "type": "occultism:miner",
+  "ingredient": {
+    "tag": "occultism:miners/diamond"
+  },
+  "result": {
+    "type": "occultism:weighted_tag",
+    "count": 1,
+    "tag": "forsakenmagic:occultism_miner/gluttony_shard",
+    "weight": 40
+  }
+}

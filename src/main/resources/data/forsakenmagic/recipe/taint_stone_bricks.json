@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "forsakenmagic:taint_stone"
+    }
+  },
+  "result": {
+    "id": "forsakenmagic:taint_stone_bricks",
+    "count": 4
+  }
+}

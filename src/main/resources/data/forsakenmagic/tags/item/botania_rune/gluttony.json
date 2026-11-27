@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:rune_of_gluttony",
+      "required": false
+    },
+    {
+      "id": "botania:rune_gluttony",
+      "required": false
+    }
+  ]
+}

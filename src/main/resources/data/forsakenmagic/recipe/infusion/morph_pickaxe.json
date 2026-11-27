@@ -1,0 +1,44 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 32
+    },
+    {
+      "aspect": "forsakenmagic:invidia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:thaumium_pickaxe"
+  },
+  "components": [
+    {
+      "item": "forsakenmagic:envy_shard"
+    },
+    {
+      "item": "forsakenmagic:envy_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    }
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "forsakenmagic:morph_tools"
+  },
+  "result": {
+    "id": "forsakenmagic:morph_pickaxe"
+  }
+}

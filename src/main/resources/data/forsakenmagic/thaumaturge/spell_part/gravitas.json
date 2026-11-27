@@ -1,0 +1,29 @@
+{
+  "aspect": "forsakenmagic:gula",
+  "behavior": {
+    "type": "forsakenmagic:gravitas",
+    "radius": 5.0,
+    "radius_per_power": 1.0,
+    "strength": 0.6,
+    "strength_per_power": 0.15,
+    "slow_ticks": 60,
+    "slow_level": 1,
+    "sound": "minecraft:block.conduit.deactivate"
+  },
+  "color": 5259376,
+  "complexity": 4,
+  "fx": "thaumaturge:rift",
+  "icon": "forsakenmagic:textures/foci/gravitas.png",
+  "research": {
+    "entry": "forsakenmagic:focus_gravitas"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

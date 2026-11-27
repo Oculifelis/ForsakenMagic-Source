@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsmagicalegacy"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:wand_cap_thaumium_inert"
+  },
+  "components": [
+    {
+      "item": "arsmagicalegacy:sunstone"
+    },
+    {
+      "item": "arsmagicalegacy:sunstone"
+    },
+    {
+      "item": "arsmagicalegacy:sunstone"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_sunstone"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_sunstone"
+  }
+}

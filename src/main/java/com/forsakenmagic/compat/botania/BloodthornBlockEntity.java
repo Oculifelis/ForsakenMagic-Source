@@ -1,0 +1,56 @@
+package com.forsakenmagic.compat.botania;
+
+import com.forsakenmagic.data.FMTuning;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
+import vazkii.botania.api.block_entity.RadiusDescriptor;
+
+/** FM SubTileBloodthorn: weakens every mob in range that is not weak already, for mana per mob. A redstone signal stops it. */
+public final class BloodthornBlockEntity extends FunctionalFlowerBlockEntity {
+    public BloodthornBlockEntity(BlockPos pos, BlockState state) {
+        super(BotaniaContent.BLOODTHORN_BE.get(), pos, state);
+    }
+
+    @Override
+    public void tickFlower() {
+        super.tickFlower();
+        if (level == null || level.isClientSide() || isPowered()) {
+            return;
+        }
+        int range = (int) FMTuning.get("bloodthorn.range");
+        int cost = (int) FMTuning.get("bloodthorn.mana_per_mob");
+        BlockPos pos = getEffectivePos();
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(range))) {
+            if (getMana() < cost) {
+                return;
+            }
+            if (entity instanceof Player || entity.hasEffect(MobEffects.WEAKNESS)) {
+                continue;
+            }
+            entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (int) FMTuning.get("bloodthorn.weakness_ticks"),
+                    (int) FMTuning.get("bloodthorn.weakness_amplifier")));
+            addMana(-cost);
+        }
+    }
+
+    @Override
+    public int getMaxMana() {
+        return (int) FMTuning.get("bloodthorn.max_mana");
+    }
+
+    @Override
+    public int getColor() {
+        return 0x7D0600;
+    }
+
+    @Override
+    public RadiusDescriptor getRadius() {
+        return RadiusDescriptor.Rectangle.square(getEffectivePos(), (int) FMTuning.get("bloodthorn.range"));
+    }
+}

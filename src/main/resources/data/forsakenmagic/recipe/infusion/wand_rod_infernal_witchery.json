@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "witchery:demon_heart"
+  },
+  "components": [
+    {
+      "item": "witchery:infernal_animus"
+    },
+    {
+      "item": "witchery:demons_blood"
+    },
+    {
+      "item": "forsakenmagic:wrath_shard"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "witchery:refined_evil"
+    },
+    {
+      "item": "witchery:demons_blood"
+    },
+    {
+      "item": "forsakenmagic:wrath_shard"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:rod_infernal_witchery"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_infernal"
+  }
+}

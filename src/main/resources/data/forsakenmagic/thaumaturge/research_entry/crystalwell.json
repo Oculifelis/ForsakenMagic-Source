@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.crystalwell.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:research"
+  ],
+  "column": -6,
+  "row": -4,
+  "icons": [
+    "forsakenmagic:crystalwell"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.crystalwell.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.crystalwell.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/crystalwell"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

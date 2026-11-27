@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "forsakenmagic:block/stripped_taint_wood"
+    },
+    "axis=z": {
+      "model": "forsakenmagic:block/stripped_taint_wood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "forsakenmagic:block/stripped_taint_wood",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

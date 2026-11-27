@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.cap_elementium.title",
+  "parents": [
+    "forsakenmagic:rod_dreamwood_staff"
+  ],
+  "column": -6,
+  "row": 20,
+  "icons": [
+    "forsakenmagic:wand_cap_elementium"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.cap_elementium.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.cap_elementium.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_elementium"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

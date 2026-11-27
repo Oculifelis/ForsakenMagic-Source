@@ -1,0 +1,40 @@
+{
+  "values": {
+    "forsakenmagic:livingwood": {
+      "capacity": 100,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:dreamwood": {
+      "capacity": 100,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:dreamwood_staff": {
+      "capacity": 250,
+      "craft_cost": 30,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    }
+  }
+}

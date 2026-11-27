@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 12
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:thaumium_shovel"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:crystal_ordo"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    }
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "forsakenmagic:taint_shovel"
+  },
+  "result": {
+    "id": "forsakenmagic:taint_shovel"
+  }
+}

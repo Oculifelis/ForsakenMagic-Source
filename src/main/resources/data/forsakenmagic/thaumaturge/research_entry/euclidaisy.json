@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.euclidaisy.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:infusion"
+  ],
+  "column": -4,
+  "row": 20,
+  "icons": [
+    "forsakenmagic:euclidaisy"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.euclidaisy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.euclidaisy.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/euclidaisy"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

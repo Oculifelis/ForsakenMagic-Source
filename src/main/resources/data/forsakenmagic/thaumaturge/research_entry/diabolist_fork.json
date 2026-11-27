@@ -1,0 +1,52 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.diabolist_fork.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:metallurgy",
+    "thaumaturge:infusion"
+  ],
+  "column": 2,
+  "row": -2,
+  "icons": [
+    "forsakenmagic:diabolist_fork"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.diabolist_fork.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.diabolist_fork.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/diabolist_fork"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

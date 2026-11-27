@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": "botania:pink_mystical_flower",
+  "components": [
+    "thaumaturge:salis_mundus",
+    "botania:mana_pearl",
+    "botania:redstone_root",
+    "#forsakenmagic:botania/pink_mystical_petal",
+    "#forsakenmagic:botania/pink_mystical_petal",
+    "#forsakenmagic:botania_rune/sloth",
+    "#forsakenmagic:botania_rune/greed"
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "forsakenmagic:euclidaisy"
+  },
+  "result": {
+    "id": "forsakenmagic:euclidaisy"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/manasteel"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "research": {
+    "entry": "forsakenmagic:cap_manasteel",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_manasteel"
+  },
+  "vis": 6
+}

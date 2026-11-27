@@ -1,0 +1,63 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aerialhell"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 14
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "aerialhell:stellar_jungle_tree_log"
+  },
+  "components": [
+    {
+      "item": "aerialhell:volucite_vibrant"
+    },
+    {
+      "item": "aerialhell:fluorite"
+    },
+    {
+      "item": "aerialhell:phoenix_feather"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "aerialhell:volucite_vibrant"
+    },
+    {
+      "item": "aerialhell:azurite_crystal"
+    },
+    {
+      "item": "aerialhell:phoenix_feather"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_stellar"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_stellar"
+  }
+}

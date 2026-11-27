@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "aerialhell:lilith",
+      "required": false
+    },
+    {
+      "id": "aether_ii:aerbunny",
+      "required": false
+    },
+    {
+      "id": "iceandfire:siren",
+      "required": false
+    },
+    {
+      "id": "netherex:flaemoth",
+      "required": false
+    },
+    {
+      "id": "betterend:silk_moth",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:dryad",
+      "required": false
+    }
+  ]
+}

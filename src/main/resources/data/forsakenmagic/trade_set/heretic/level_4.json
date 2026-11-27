@@ -1,0 +1,7 @@
+{
+  "amount": 1.0,
+  "random_sequence": "forsakenmagic:trade_set/heretic/level_4",
+  "trades": [
+    "forsakenmagic:heretic/ghast_tear"
+  ]
+}

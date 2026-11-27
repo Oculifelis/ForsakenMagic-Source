@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:gelum",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "iceandfire:dreadwood_log"
+  },
+  "components": [
+    {
+      "item": "iceandfire:dread_shard"
+    },
+    {
+      "item": "iceandfire:ectoplasm"
+    },
+    {
+      "item": "iceandfire:dread_shard"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "iceandfire:dread_shard"
+    },
+    {
+      "item": "iceandfire:ghost_ingot"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_dreadwood"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_dreadwood"
+  }
+}

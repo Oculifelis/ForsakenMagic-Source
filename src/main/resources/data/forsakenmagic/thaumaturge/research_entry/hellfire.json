@@ -1,0 +1,35 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.hellfire.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics"
+  ],
+  "column": 2,
+  "row": 0,
+  "icons": [
+    "forsakenmagic:textures/research/hellfire.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.hellfire.stage_0"
+    },
+    {
+      "text": "research.forsakenmagic.hellfire.stage_1",
+      "recipes": []
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "values": [
+    "minecraft:blaze",
+    "minecraft:ghast",
+    "minecraft:wither_skeleton",
+    "minecraft:magma_cube",
+    "minecraft:piglin",
+    "minecraft:piglin_brute",
+    "minecraft:zombified_piglin",
+    "minecraft:hoglin",
+    "minecraft:zoglin",
+    {
+      "id": "occultism:afrit_unbound",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_blaze",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_ghast",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_zombified_piglin",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_hoglin",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_hunt_wither_skeleton",
+      "required": false
+    },
+    {
+      "id": "witchery:demon",
+      "required": false
+    },
+    {
+      "id": "witchery:imp",
+      "required": false
+    },
+    {
+      "id": "evilcraft:werewolf",
+      "required": false
+    },
+    {
+      "id": "evilcraft:netherfish",
+      "required": false
+    },
+    {
+      "id": "evilcraft:vengeance_spirit",
+      "required": false
+    },
+    {
+      "id": "aerialhell:fire_spirit",
+      "required": false
+    },
+    {
+      "id": "aerialhell:shadow_troll",
+      "required": false
+    },
+    {
+      "id": "aerialhell:hell_spider",
+      "required": false
+    },
+    {
+      "id": "undergarden:brute",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotbeast",
+      "required": false
+    },
+    {
+      "id": "voidscape:corrupted_pawn",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:laviathan",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:warped_mosco",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:crimson_mosquito",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:tusklin",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:soul_vulture",
+      "required": false
+    },
+    {
+      "id": "betternether:skull",
+      "required": false
+    },
+    {
+      "id": "netherex:salamander",
+      "required": false
+    },
+    {
+      "id": "iceandfire:troll",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cyclops",
+      "required": false
+    },
+    {
+      "id": "iceandfire:stymphalian_bird",
+      "required": false
+    },
+    {
+      "id": "betterend:cubozoa",
+      "required": false
+    },
+    {
+      "id": "arsmagicalegacy:mana_creeper",
+      "required": false
+    }
+  ]
+}

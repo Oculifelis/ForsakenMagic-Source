@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rootsclassic"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 14
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "rootsclassic:old_root"
+  },
+  "components": [
+    {
+      "item": "rootsclassic:verdant_sprig"
+    },
+    {
+      "item": "rootsclassic:oak_bark"
+    },
+    {
+      "item": "rootsclassic:growth_powder"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "rootsclassic:verdant_sprig"
+    },
+    {
+      "item": "rootsclassic:birch_bark"
+    },
+    {
+      "item": "rootsclassic:spruce_bark"
+    },
+    {
+      "item": "rootsclassic:dark_oak_bark"
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forsakenmagic:rod_wildwood"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_wildwood"
+  }
+}

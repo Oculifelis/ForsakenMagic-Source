@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 40
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 8
+    }
+  ],
+  "catalyst": "botania:livingwood_log",
+  "components": [
+    "botania:mana_diamond",
+    "#forsakenmagic:botania_rune/mana",
+    "#forsakenmagic:botania_rune/water",
+    "#forsakenmagic:botania_rune/fire",
+    "#forsakenmagic:botania_rune/earth",
+    "#forsakenmagic:botania_rune/air",
+    "#forsakenmagic:botania_rune/spring",
+    "#forsakenmagic:botania_rune/summer",
+    "#forsakenmagic:botania_rune/autumn",
+    "#forsakenmagic:botania_rune/winter"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_livingwood"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_livingwood"
+  }
+}

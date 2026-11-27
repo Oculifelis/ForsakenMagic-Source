@@ -1,0 +1,36 @@
+{
+  "livingwood_core": {
+    "interval_ticks": 40,
+    "mana_per_vis": 800,
+    "cheap_mana_per_vis": 600
+  },
+  "bloodthorn": {
+    "range": 6,
+    "mana_per_mob": 40,
+    "weakness_ticks": 60,
+    "weakness_amplifier": 2,
+    "max_mana": 360
+  },
+  "euclidaisy": {
+    "interval_ticks": 400,
+    "mana_cost": 9000,
+    "auram_chance": 0.4,
+    "crystals": 2
+  },
+  "whisperweed": {
+    "interval_ticks": 300,
+    "mana_cost": 6000,
+    "range": 3,
+    "warp_chance": 0.2,
+    "max_warp": 5,
+    "theory_chance": 0.12
+  },
+  "tainthistle": {
+    "interval_ticks": 80,
+    "range": 4,
+    "burn_per_block": 140,
+    "max_burn": 4000,
+    "mana_per_2_ticks": 3,
+    "max_mana": 150
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    }
+  ],
+  "ingredients": [
+    "minecraft:short_grass",
+    "botania:mana_diamond",
+    "botania:redstone_root",
+    "minecraft:book",
+    "#forsakenmagic:botania/gray_mystical_petal",
+    "#forsakenmagic:botania/purple_mystical_petal",
+    "#forsakenmagic:botania_rune/envy",
+    "thaumaturge:amber"
+  ],
+  "research": {
+    "entry": "forsakenmagic:whisperweed",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:whisperweed"
+  },
+  "vis": 20
+}

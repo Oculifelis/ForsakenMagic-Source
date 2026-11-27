@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "reliquary"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:wand_rod_silverwood"
+  },
+  "components": [
+    {
+      "item": "reliquary:nebulous_heart"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "reliquary:void_tear"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_nebulous"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_nebulous"
+  }
+}

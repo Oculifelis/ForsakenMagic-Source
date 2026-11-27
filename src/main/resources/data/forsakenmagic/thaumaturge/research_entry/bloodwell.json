@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.bloodwell.title",
+  "parents": [
+    "forsakenmagic:rod_blood",
+    "forsakenmagic:crystalwell"
+  ],
+  "column": 2,
+  "row": 6,
+  "icons": [
+    "forsakenmagic:bloodwell"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.bloodwell.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.bloodwell.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/bloodwell"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

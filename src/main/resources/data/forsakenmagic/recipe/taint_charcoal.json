@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "forsakenmagic:taint_logs"
+  },
+  "result": {
+    "id": "forsakenmagic:taint_charcoal"
+  },
+  "experience": 0.15,
+  "cookingtime": 200
+}

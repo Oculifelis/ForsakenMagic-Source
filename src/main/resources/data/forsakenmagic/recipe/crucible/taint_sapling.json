@@ -1,0 +1,23 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:oak_sapling"
+  },
+  "research": {
+    "entry": "forsakenmagic:taint_tree"
+  },
+  "result": {
+    "id": "forsakenmagic:taint_sapling",
+    "count": 1
+  }
+}

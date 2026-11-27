@@ -1,0 +1,61 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 16
+    },
+    {
+      "aspect": "forsakenmagic:invidia",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:book"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "forsakenmagic:envy_shard"
+    },
+    {
+      "item": "forsakenmagic:envy_shard"
+    },
+    {
+      "item": "forsakenmagic:envy_shard"
+    }
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "forsakenmagic:voidtouched"
+  },
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "forsakenmagic:voidtouched": 1
+        }
+      }
+    }
+  }
+}

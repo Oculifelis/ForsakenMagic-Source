@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "minecraft:killed_by_player"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "#forsakenmagic:pride_sources"
+      }
+    }
+  ],
+  "table": "forsakenmagic:shards/pride_shard"
+}

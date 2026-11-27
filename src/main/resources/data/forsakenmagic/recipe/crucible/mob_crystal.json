@@ -1,0 +1,23 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 10
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:diamond"
+  },
+  "research": {
+    "entry": "forsakenmagic:wrath_cage"
+  },
+  "result": {
+    "id": "forsakenmagic:mob_crystal",
+    "count": 1
+  }
+}

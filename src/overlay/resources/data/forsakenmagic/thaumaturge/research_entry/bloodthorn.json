@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.bloodthorn.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics"
+  ],
+  "column": 2,
+  "row": 20,
+  "icons": [
+    "forsakenmagic:bloodthorn"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.bloodthorn.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.bloodthorn.stage_1",
+      "recipes": [
+        "forsakenmagic:ara_vitae/bloodthorn"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

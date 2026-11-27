@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "evilcraft"
+    }
+  ],
+  "type": "evilcraft:blood_infuser",
+  "input_item": {
+    "item": "forsakenmagic:wand_rod_blood_inert"
+  },
+  "input_fluid": {
+    "id": "evilcraft:blood",
+    "amount": 20000
+  },
+  "output_item": {
+    "id": "forsakenmagic:wand_rod_blood"
+  },
+  "duration": 2000,
+  "xp": 4,
+  "tier": 2
+}

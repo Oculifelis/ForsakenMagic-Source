@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether_ii"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:wand_cap_thaumium_inert"
+  },
+  "components": [
+    {
+      "item": "aether_ii:zanite_gemstone"
+    },
+    {
+      "item": "aether_ii:zanite_gemstone"
+    },
+    {
+      "item": "aether_ii:zanite_gemstone"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_zanite"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_zanite"
+  }
+}

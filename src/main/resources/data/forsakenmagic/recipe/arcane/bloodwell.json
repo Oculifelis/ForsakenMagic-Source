@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "neovitae:essentia_vitae_bucket"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "neovitae:blood_orb_weak"
+    }
+  ],
+  "research": {
+    "entry": "forsakenmagic:bloodwell"
+  },
+  "result": {
+    "id": "forsakenmagic:bloodwell"
+  },
+  "vis": 20
+}

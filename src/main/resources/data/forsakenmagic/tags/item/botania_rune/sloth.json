@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:rune_of_sloth",
+      "required": false
+    },
+    {
+      "id": "botania:rune_sloth",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betternether"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "betternether:rubeus_log"
+  },
+  "components": [
+    {
+      "item": "betternether:nether_ruby"
+    },
+    {
+      "item": "betternether:cincinnasite_ingot"
+    },
+    {
+      "item": "betternether:nether_ruby"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "betternether:nether_ruby"
+    },
+    {
+      "item": "betternether:cincinnasite_ingot"
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forsakenmagic:rod_rubeus"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_rubeus"
+  }
+}

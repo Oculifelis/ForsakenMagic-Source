@@ -1,0 +1,44 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:book"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "forsakenmagic:envy_shard"
+    },
+    {
+      "item": "forsakenmagic:envy_shard"
+    },
+    {
+      "item": "thaumaturge:elemental_shovel"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:impact"
+  },
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "forsakenmagic:impact": 1
+        }
+      }
+    }
+  }
+}

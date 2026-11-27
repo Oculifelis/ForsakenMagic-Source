@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:gaia_spirit",
+      "required": false
+    },
+    {
+      "id": "botania:life_essence",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "botania:purple_mystical_petal",
+      "required": false
+    },
+    {
+      "id": "botania:purple_petal",
+      "required": false
+    }
+  ]
+}

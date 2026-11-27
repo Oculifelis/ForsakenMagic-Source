@@ -1,0 +1,27 @@
+{
+  "aspect": "forsakenmagic:infernus",
+  "behavior": {
+    "type": "forsakenmagic:soulfire",
+    "damage": 3.0,
+    "damage_per_power": 1.5,
+    "fire_seconds": 4,
+    "kindling": "minecraft:soul_fire_base_blocks",
+    "sound": "minecraft:item.firecharge.use"
+  },
+  "color": 4247776,
+  "complexity": 3,
+  "fx": "thaumaturge:flame",
+  "icon": "forsakenmagic:textures/foci/soulfire.png",
+  "research": {
+    "entry": "forsakenmagic:focus_soulfire"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

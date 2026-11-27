@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "conjurer_illager:conjurer",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:capuchin_monkey",
+      "required": false
+    },
+    {
+      "id": "iceandfire:cockatrice",
+      "required": false
+    },
+    {
+      "id": "betterend:shadow_walker",
+      "required": false
+    }
+  ]
+}

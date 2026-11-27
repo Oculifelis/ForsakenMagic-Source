@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_dreamwood_staff.title",
+  "parents": [
+    "forsakenmagic:rod_livingwood",
+    "thaumaturge:staves"
+  ],
+  "column": -6,
+  "row": 18,
+  "icons": [
+    "forsakenmagic:staff_rod_dreamwood"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_dreamwood_staff.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_dreamwood_staff.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/staff_rod_dreamwood",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_dreamwood_staff",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_dreamwood_staff"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 6
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,95 @@
+package com.forsakenmagic.compat.botania;
+
+import com.forsakenmagic.FMRegistry;
+import com.forsakenmagic.ForsakenMagic;
+import java.util.function.Supplier;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import vazkii.botania.api.block.WandBindable;
+import vazkii.botania.api.block_entity.SpecialFlowerBlockEntity;
+import vazkii.botania.api.neoforge.BotaniaNeoForgeCapabilities;
+import vazkii.botania.common.block.flower.PoweredSpecialFlowerBlock;
+import vazkii.botania.common.block.flower.SpecialFlowerBlock;
+import vazkii.botania.common.item.block.SpecialFlowerBlockItem;
+
+/**
+ * FM ForbiddenBotany: the four Botania flowers. Only touched through
+ * {@link com.forsakenmagic.compat.BotaniaCompat#register}, after Botania is known to be loaded. The floating variants
+ * are not ported.
+ */
+public final class BotaniaContent {
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ForsakenMagic.MODID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ForsakenMagic.MODID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(
+            Registries.BLOCK_ENTITY_TYPE, ForsakenMagic.MODID);
+
+    public static final DeferredBlock<SpecialFlowerBlock> BLOODTHORN = flower("bloodthorn", MobEffects.WEAKNESS, 120,
+            () -> BotaniaContent.BLOODTHORN_BE.get());
+    public static final DeferredBlock<SpecialFlowerBlock> EUCLIDAISY = flower("euclidaisy", MobEffects.LUCK, 240,
+            () -> BotaniaContent.EUCLIDAISY_BE.get());
+    public static final DeferredBlock<SpecialFlowerBlock> WHISPERWEED = flower("whisperweed", MobEffects.CONFUSION, 120,
+            () -> BotaniaContent.WHISPERWEED_BE.get());
+    public static final DeferredBlock<SpecialFlowerBlock> TAINTHISTLE = flower("tainthistle", MobEffects.POISON, 120,
+            () -> BotaniaContent.TAINTHISTLE_BE.get());
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BloodthornBlockEntity>> BLOODTHORN_BE =
+            BLOCK_ENTITIES.register("bloodthorn", () -> BlockEntityType.Builder.of(BloodthornBlockEntity::new, BLOODTHORN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EuclidaisyBlockEntity>> EUCLIDAISY_BE =
+            BLOCK_ENTITIES.register("euclidaisy", () -> BlockEntityType.Builder.of(EuclidaisyBlockEntity::new, EUCLIDAISY.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WhisperweedBlockEntity>> WHISPERWEED_BE =
+            BLOCK_ENTITIES.register("whisperweed", () -> BlockEntityType.Builder.of(WhisperweedBlockEntity::new, WHISPERWEED.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TainthistleBlockEntity>> TAINTHISTLE_BE =
+            BLOCK_ENTITIES.register("tainthistle", () -> BlockEntityType.Builder.of(TainthistleBlockEntity::new, TAINTHISTLE.get()).build(null));
+
+    public static final DeferredItem<Item> BLOODTHORN_ITEM = ITEMS.register("bloodthorn",
+            () -> new SpecialFlowerBlockItem(BLOODTHORN.get(), new Item.Properties()));
+    public static final DeferredItem<Item> EUCLIDAISY_ITEM = ITEMS.register("euclidaisy",
+            () -> new SpecialFlowerBlockItem(EUCLIDAISY.get(), new Item.Properties()));
+    public static final DeferredItem<Item> WHISPERWEED_ITEM = ITEMS.register("whisperweed",
+            () -> new SpecialFlowerBlockItem(WHISPERWEED.get(), new Item.Properties()));
+    public static final DeferredItem<Item> TAINTHISTLE_ITEM = ITEMS.register("tainthistle",
+            () -> new SpecialFlowerBlockItem(TAINTHISTLE.get(), new Item.Properties()));
+
+    private BotaniaContent() {
+    }
+
+    private static DeferredBlock<SpecialFlowerBlock> flower(String name, Holder<MobEffect> stew, int stewTicks,
+            Supplier<BlockEntityType<? extends SpecialFlowerBlockEntity>> type) {
+        return BLOCKS.register(name, () -> new PoweredSpecialFlowerBlock(stew, stewTicks, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY), type));
+    }
+
+    public static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        BLOCK_ENTITIES.register(bus);
+        bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey().equals(FMRegistry.TAB.getKey())) {
+                e.accept(BLOODTHORN_ITEM.get());
+                e.accept(EUCLIDAISY_ITEM.get());
+                e.accept(WHISPERWEED_ITEM.get());
+                e.accept(TAINTHISTLE_ITEM.get());
+            }
+        });
+        // Lets the Wand of the Forest rebind the flowers; placing one still binds it to the nearest spreader or pool.
+        bus.addListener((RegisterCapabilitiesEvent e) -> {
+            var cap = BotaniaNeoForgeCapabilities.getBlockApiLookupById(WandBindable.LOOKUP);
+            e.registerBlockEntity(cap, BLOODTHORN_BE.get(), (be, side) -> be);
+            e.registerBlockEntity(cap, EUCLIDAISY_BE.get(), (be, side) -> be);
+            e.registerBlockEntity(cap, WHISPERWEED_BE.get(), (be, side) -> be);
+            e.registerBlockEntity(cap, TAINTHISTLE_BE.get(), (be, side) -> be);
+        });
+    }
+}

@@ -1,0 +1,48 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.blood_seal.title",
+  "parents": [
+    "forsakenmagic:cap_alchemical"
+  ],
+  "column": 4,
+  "row": 8,
+  "icons": [
+    "forsakenmagic:tainted_blood_shard"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.blood_seal.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.blood_seal.stage_1",
+      "recipes": []
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

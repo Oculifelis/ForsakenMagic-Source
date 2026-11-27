@@ -1,0 +1,53 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 12
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:taint_tendril"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "forsakenmagic:taint_shard"
+    },
+    {
+      "item": "forsakenmagic:taint_shard"
+    },
+    {
+      "item": "forsakenmagic:taint_shard"
+    },
+    {
+      "item": "forsakenmagic:taint_shard"
+    },
+    {
+      "item": "forsakenmagic:taint_shard"
+    },
+    {
+      "item": "thaumaturge:tainted_goo"
+    },
+    {
+      "item": "thaumaturge:tainted_goo"
+    }
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "forsakenmagic:rod_tainted"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_tainted"
+  }
+}

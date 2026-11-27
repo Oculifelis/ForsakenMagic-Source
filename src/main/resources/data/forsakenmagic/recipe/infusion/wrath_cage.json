@@ -1,0 +1,66 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forsakenmagic:ira",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:stone_arcane"
+  },
+  "components": [
+    {
+      "item": "forsakenmagic:wrath_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:jar_normal"
+    },
+    {
+      "item": "forsakenmagic:wrath_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:jar_normal"
+    },
+    {
+      "item": "forsakenmagic:wrath_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:jar_normal"
+    },
+    {
+      "item": "forsakenmagic:wrath_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "instability": 10,
+  "research": {
+    "entry": "forsakenmagic:wrath_cage"
+  },
+  "result": {
+    "id": "forsakenmagic:wrath_cage"
+  }
+}

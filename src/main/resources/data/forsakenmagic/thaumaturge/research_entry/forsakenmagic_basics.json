@@ -1,0 +1,39 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.forsakenmagic_basics.title",
+  "parents": [
+    "thaumaturge:unlock_eldritch"
+  ],
+  "column": 0,
+  "row": 0,
+  "icons": [
+    "forsakenmagic:wrath_shard"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.forsakenmagic_basics.stage_0"
+    },
+    {
+      "text": "research.forsakenmagic.forsakenmagic_basics.stage_1",
+      "recipes": []
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    }
+  ],
+  "key": {
+    "L": {
+      "tag": "twilightforest:mining_logs"
+    }
+  },
+  "pattern": [
+    " L",
+    "L "
+  ],
+  "research": {
+    "entry": "forsakenmagic:rods_trees_of_power",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_mining"
+  },
+  "vis": 6
+}

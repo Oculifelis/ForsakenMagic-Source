@@ -1,0 +1,63 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "tag": "twilightforest:dark_logs"
+  },
+  "components": [
+    {
+      "item": "twilightforest:steeleaf_ingot"
+    },
+    {
+      "item": "twilightforest:liveroot"
+    },
+    {
+      "item": "twilightforest:raven_feather"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "twilightforest:steeleaf_ingot"
+    },
+    {
+      "item": "twilightforest:torchberries"
+    },
+    {
+      "item": "twilightforest:raven_feather"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_darkwood"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_darkwood"
+  }
+}

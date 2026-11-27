@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "evilcraft"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "evilcraft:blood_orb_filled"
+  },
+  "components": [
+    {
+      "item": "evilcraft:hardened_blood_shard"
+    },
+    {
+      "item": "evilcraft:condensed_blood"
+    },
+    {
+      "item": "evilcraft:dark_power_gem"
+    },
+    {
+      "item": "evilcraft:vengeance_essence"
+    },
+    {
+      "item": "evilcraft:hardened_blood_shard"
+    },
+    {
+      "item": "evilcraft:condensed_blood"
+    },
+    {
+      "item": "evilcraft:dark_power_gem"
+    },
+    {
+      "item": "evilcraft:werewolf_bone"
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forsakenmagic:rod_blood"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_blood_inert"
+  }
+}

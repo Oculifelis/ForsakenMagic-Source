@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "neovitae:blood_orb_master"
+  },
+  "components": [
+    {
+      "item": "neovitae:tabula_robur"
+    },
+    {
+      "item": "neovitae:tabula_robur"
+    },
+    {
+      "item": "neovitae:reagent_void"
+    },
+    {
+      "item": "neovitae:reagent_blood_light"
+    },
+    {
+      "item": "neovitae:reagent_water"
+    },
+    {
+      "item": "neovitae:reagent_lava"
+    },
+    {
+      "item": "neovitae:reagent_growth"
+    },
+    {
+      "item": "neovitae:reagent_air"
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forsakenmagic:rod_blood"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_blood_inert"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "tainted_core": {
+    "interval_ticks": 100,
+    "max_fill": 0.1
+  },
+  "infernal_core": {
+    "interval_ticks": 100,
+    "nether_fill": 0.1,
+    "ignis_fill": 0.2,
+    "ward": 1
+  },
+  "blood_core": {
+    "interval_ticks": 100,
+    "lp_per_vis": 500,
+    "alchemical_lp_per_vis": 400,
+    "health_cost": 3,
+    "health_floor": 6,
+    "blood_mb_per_vis": 50,
+    "alchemical_blood_mb_per_vis": 40
+  },
+  "witchwood_core": {
+    "interval_ticks": 100,
+    "mana_per_vis": 140,
+    "vinteum_mana_per_vis": 80
+  },
+  "otherworld_core": {
+    "interval_ticks": 100,
+    "fill": 0.5,
+    "iesnium_fill": 1
+  },
+  "darkwood_core": {
+    "interval_ticks": 100,
+    "fill": 0.2
+  },
+  "undead_core": {
+    "interval_ticks": 100,
+    "fill": 0.2,
+    "max_light": 7
+  },
+  "stellar_core": {
+    "interval_ticks": 100,
+    "fill": 0.2
+  },
+  "grongle_core": {
+    "interval_ticks": 100,
+    "fill": 0.2
+  },
+  "thunder_core": {
+    "interval_ticks": 100,
+    "fill": 0.25
+  },
+  "skyroot_core": {
+    "interval_ticks": 100,
+    "fill": 0.2
+  },
+  "time_core": {
+    "interval_ticks": 25,
+    "fill": 0.1
+  },
+  "transformation_core": {
+    "interval_ticks": 50,
+    "fill": 0.25,
+    "vis": 2
+  },
+  "golden_beech_core": {
+    "xp_share": 0.5,
+    "vis_per_xp": 1
+  },
+  "smogstem_core": {
+    "interval_ticks": 100,
+    "fill": 0.5,
+    "radius": 4,
+    "max_sources": 4
+  },
+  "wisproot_core": {
+    "interval_ticks": 60,
+    "fill": 0.4,
+    "min_y": 150
+  },
+  "void_worm_core": {
+    "interval_ticks": 100,
+    "fill": 0.2
+  },
+  "wildwood_core": {
+    "interval_ticks": 100,
+    "fill": 0.5,
+    "vis_per_item": 5
+  },
+  "utherium_cap": {
+    "discount": 25
+  },
+  "voidic_cap": {
+    "discount": 35,
+    "bottom_margin": 16
+  },
+  "zanite_cap": {
+    "max_discount": 30
+  },
+  "arsonist_cap": {
+    "discount": 25
+  },
+  "lunatic_cap": {
+    "discount": 10,
+    "full_moon_bonus": 25
+  },
+  "shadow_cap": {
+    "discount": 20,
+    "max_light": 4
+  },
+  "rubeus_core": {
+    "interval_ticks": 100,
+    "fill": 0.33
+  },
+  "jellyshroom_core": {
+    "blocks_per_vis": 2,
+    "max_vis": 20,
+    "cushion": 0.5
+  },
+  "wither_bone_core": {
+    "interval_ticks": 20,
+    "vis_per_wither": 2
+  },
+  "dragonbone_core": {
+    "interval_ticks": 100,
+    "fill": 0.75,
+    "vis_per_item": 10
+  },
+  "dreadwood_core": {
+    "vis_per_kill": 2
+  },
+  "nebulous_core": {
+    "blocks_per_vis": 2,
+    "max_vis": 15
+  },
+  "cincinnasite_cap": {
+    "discount": 20,
+    "min_light": 12
+  },
+  "terminite_cap": {
+    "max_discount": 30
+  },
+  "thallasium_cap": {
+    "discount": 25
+  },
+  "luminous_cap": {
+    "per_luck": 5,
+    "max_discount": 30
+  },
+  "sunstone_cap": {
+    "discount": 20
+  },
+  "gluttony_treats": {
+    "chance": 0.2
+  },
+  "taint_shovel": {
+    "radius_xz": 5,
+    "radius_y": 4,
+    "taint_speed": 10,
+    "shard_in": 31
+  },
+  "sloth": {
+    "chance": 0.1333,
+    "max_count": 3
+  },
+  "lust": {
+    "chance": 0.3333
+  },
+  "envy": {
+    "spawn_chance": 0.00571
+  },
+  "gluttony": {
+    "chance": 0.2
+  },
+  "greed": {
+    "quartz_in": 61
+  },
+  "crystalwell": {
+    "refill_ticks": 200
+  },
+  "sub_collar": {
+    "centivis_per_dose": 100,
+    "capacity": 250
+  },
+  "hellfire": {
+    "ignis_cost": 2
+  },
+  "wrath_cage": {
+    "cost": 5,
+    "spawns_per_fuel": 4,
+    "any_mob": 0
+  },
+  "profane_core": {
+    "contract": 25000,
+    "warp_in": 2501
+  },
+  "blood_staff": {
+    "interval_ticks": 25,
+    "lp_per_vis": 500,
+    "alchemical_lp_per_vis": 400,
+    "health_cost": 3,
+    "health_floor": 3,
+    "lethal": 1,
+    "blood_mb_per_vis": 50,
+    "alchemical_blood_mb_per_vis": 40
+  },
+  "bloodwell": {
+    "lp_per_use": 25,
+    "health_cost": 2,
+    "health_floor": 6
+  },
+  "boundwell": {
+    "lp": 10000
+  },
+  "blood_rapier": {
+    "drain_floor": 4000,
+    "seal_ticks": 1200
+  },
+  "alchemical_cap": {
+    "weakness_ticks": 60,
+    "weakness_amplifier": 2
+  },
+  "livingwood_core": {
+    "interval_ticks": 40,
+    "mana_per_vis": 800,
+    "cheap_mana_per_vis": 600
+  },
+  "bloodthorn": {
+    "range": 6,
+    "mana_per_mob": 40,
+    "weakness_ticks": 60,
+    "weakness_amplifier": 2,
+    "max_mana": 360
+  },
+  "euclidaisy": {
+    "interval_ticks": 400,
+    "mana_cost": 9000,
+    "auram_chance": 0.4,
+    "crystals": 2
+  },
+  "whisperweed": {
+    "interval_ticks": 300,
+    "mana_cost": 6000,
+    "range": 3,
+    "warp_chance": 0.2,
+    "max_warp": 5,
+    "theory_chance": 0.12
+  },
+  "tainthistle": {
+    "interval_ticks": 80,
+    "range": 4,
+    "burn_per_block": 140,
+    "max_burn": 4000,
+    "mana_per_2_ticks": 3,
+    "max_mana": 150
+  }
+}

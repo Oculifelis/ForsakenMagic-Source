@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 14
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:wand_cap_thaumium_inert"
+  },
+  "components": [
+    {
+      "item": "betterend:aeternium_ingot"
+    },
+    {
+      "item": "betterend:aeternium_ingot"
+    },
+    {
+      "item": "betterend:aeternium_ingot"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_aeternium"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_aeternium"
+  }
+}

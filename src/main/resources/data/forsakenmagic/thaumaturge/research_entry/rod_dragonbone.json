@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_dragonbone.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:rod_silverwood",
+    "thaumaturge:infusion"
+  ],
+  "column": -4,
+  "row": 14,
+  "icons": [
+    "forsakenmagic:wand_rod_dragonbone"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_dragonbone.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_dragonbone.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_rod_dragonbone",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_dragonbone",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_dragonbone"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 4
+    }
+  ],
+  "complexity": 3
+}

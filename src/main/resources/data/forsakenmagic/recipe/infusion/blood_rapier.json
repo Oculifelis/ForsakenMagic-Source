@@ -1,0 +1,44 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 18
+    },
+    {
+      "aspect": "forsakenmagic:gula",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:void_sword"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:taint_tendril"
+    },
+    {
+      "item": "forsakenmagic:wrath_shard"
+    },
+    {
+      "item": "forsakenmagic:gluttony_shard"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "thaumaturge:amber"
+    }
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "forsakenmagic:blood_rapier"
+  },
+  "result": {
+    "id": "forsakenmagic:blood_rapier"
+  }
+}

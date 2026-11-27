@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "alexsmobs:potoo",
+      "required": false
+    },
+    {
+      "id": "betternether:hydrogen_jellyfish",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hippocampus",
+      "required": false
+    }
+  ]
+}

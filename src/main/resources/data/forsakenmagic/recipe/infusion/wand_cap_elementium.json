@@ -1,0 +1,63 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 18
+    }
+  ],
+  "catalyst": {
+    "item": "botania:elementium_ingot"
+  },
+  "components": [
+    {
+      "tag": "forsakenmagic:botania/gaia_spirit"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/water"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/fire"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/earth"
+    },
+    {
+      "tag": "forsakenmagic:botania_rune/air"
+    },
+    {
+      "tag": "c:nuggets/elementium"
+    },
+    {
+      "tag": "c:nuggets/elementium"
+    },
+    {
+      "tag": "c:nuggets/elementium"
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "forsakenmagic:cap_elementium"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_elementium"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether_ii"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "tag": "aether_ii:wisproot_logs"
+  },
+  "components": [
+    {
+      "item": "aether_ii:ambrosium_shard"
+    },
+    {
+      "item": "aether_ii:ambrosium_shard"
+    },
+    {
+      "item": "aether_ii:golden_amber"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "aether_ii:ambrosium_shard"
+    },
+    {
+      "item": "aether_ii:ambrosium_shard"
+    },
+    {
+      "item": "aether_ii:aechor_petal"
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forsakenmagic:rod_wisproot"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_wisproot"
+  }
+}

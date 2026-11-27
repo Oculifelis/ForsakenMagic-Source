@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "forsakenmagic:taint_log"
+    }
+  },
+  "result": {
+    "id": "forsakenmagic:taint_wood",
+    "count": 3
+  }
+}

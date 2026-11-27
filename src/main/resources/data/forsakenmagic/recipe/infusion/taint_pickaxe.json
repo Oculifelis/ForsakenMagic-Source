@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 12
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:thaumium_pickaxe"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:crystal_perditio"
+    },
+    {
+      "item": "forsakenmagic:taint_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:log_greatwood"
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "forsakenmagic:taint_pickaxe"
+  },
+  "result": {
+    "id": "forsakenmagic:taint_pickaxe"
+  }
+}

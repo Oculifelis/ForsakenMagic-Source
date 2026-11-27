@@ -1,0 +1,22 @@
+{
+  "values": {
+    "forsakenmagic:manasteel": {
+      "base": 0.9,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    },
+    "forsakenmagic:elementium": {
+      "base": 0.8,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 9
+    },
+    "forsakenmagic:terrasteel": {
+      "base": 1.8,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 1
+    }
+  }
+}

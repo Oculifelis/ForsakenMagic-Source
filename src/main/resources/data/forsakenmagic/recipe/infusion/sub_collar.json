@@ -1,0 +1,48 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forsakenmagic:luxuria",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 8
+    },
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 4
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:amulet_vis_crafted"
+  },
+  "components": [
+    {
+      "item": "forsakenmagic:lust_shard"
+    },
+    {
+      "item": "forsakenmagic:lust_shard"
+    },
+    {
+      "item": "forsakenmagic:lust_shard"
+    },
+    {
+      "item": "minecraft:lead"
+    },
+    {
+      "item": "thaumaturge:amulet_mundane"
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "forsakenmagic:sub_collar"
+  },
+  "result": {
+    "id": "forsakenmagic:sub_collar"
+  }
+}

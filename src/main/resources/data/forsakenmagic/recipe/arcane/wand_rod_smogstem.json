@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    }
+  ],
+  "key": {
+    "L": {
+      "tag": "undergarden:smogstem_logs"
+    }
+  },
+  "pattern": [
+    " L",
+    "L "
+  ],
+  "research": {
+    "entry": "forsakenmagic:rod_smogstem",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_smogstem"
+  },
+  "vis": 6
+}

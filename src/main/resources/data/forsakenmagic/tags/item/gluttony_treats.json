@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "hauntedharvest:candy_corn",
+      "required": false
+    },
+    {
+      "id": "hauntedharvest:popcorn",
+      "required": false
+    },
+    {
+      "id": "hauntedharvest:corn_on_the_cob",
+      "required": false
+    },
+    {
+      "id": "hauntedharvest:grim_apple",
+      "required": false
+    }
+  ]
+}
