@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aerialhell"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    }
+  ],
+  "key": {
+    "L": "aerialhell:shadow_pine_log"
+  },
+  "pattern": [
+    " L",
+    "L "
+  ],
+  "research": {
+    "entry": "forsakenmagic:rod_shadow_pine",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_shadow_pine"
+  },
+  "vis": 6
+}

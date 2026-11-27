@@ -1,0 +1,26 @@
+{
+  "aspect": "forsakenmagic:invidia",
+  "behavior": {
+    "type": "forsakenmagic:siphon",
+    "damage": 2.0,
+    "damage_per_power": 1.0,
+    "heal_fraction": 0.5,
+    "sound": "minecraft:entity.vex.charge"
+  },
+  "color": 9445424,
+  "complexity": 3,
+  "fx": "thaumaturge:curse",
+  "icon": "forsakenmagic:textures/foci/siphon.png",
+  "research": {
+    "entry": "forsakenmagic:focus_siphon"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

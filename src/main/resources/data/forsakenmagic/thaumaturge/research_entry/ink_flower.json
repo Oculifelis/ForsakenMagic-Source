@@ -1,0 +1,43 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.ink_flower.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics"
+  ],
+  "column": 6,
+  "row": 0,
+  "icons": [
+    "forsakenmagic:ink_flower"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.ink_flower.stage_0"
+    },
+    {
+      "text": "research.forsakenmagic.ink_flower.stage_1",
+      "recipes": [
+        "forsakenmagic:crucible/umbral_bush",
+        "forsakenmagic:black_ink",
+        "forsakenmagic:black_dye_from_ink"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 4
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

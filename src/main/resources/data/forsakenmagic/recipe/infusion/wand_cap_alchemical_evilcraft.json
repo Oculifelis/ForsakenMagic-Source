@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "evilcraft"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_gold",
+  "components": [
+    "evilcraft:hardened_blood_shard",
+    "evilcraft:condensed_blood",
+    "evilcraft:hardened_blood_shard"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_alchemical"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_alchemical"
+  }
+}

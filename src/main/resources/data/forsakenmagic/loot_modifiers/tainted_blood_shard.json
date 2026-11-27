@@ -1,0 +1,27 @@
+{
+  "type": "neoforge:add_table",
+  "table": "forsakenmagic:shards/tainted_blood_shard",
+  "conditions": [
+    {
+      "condition": "minecraft:killed_by_player"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "#thaumaturge:tainted",
+        "effects": {
+          "minecraft:weakness": {
+            "amplifier": {
+              "min": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.5
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "rootsclassic:verdant_sprig",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:growth_powder",
+      "required": false
+    }
+  ]
+}

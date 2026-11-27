@@ -1,0 +1,31 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forsakenmagic:ira",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    },
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 8
+    }
+  ],
+  "catalyst": "thaumaturge:thaumium_axe",
+  "components": [
+    "forsakenmagic:wrath_shard",
+    "forsakenmagic:wrath_shard",
+    "minecraft:diamond",
+    "minecraft:wither_skeleton_skull"
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "forsakenmagic:skull_axe"
+  },
+  "result": {
+    "id": "forsakenmagic:skull_axe"
+  }
+}

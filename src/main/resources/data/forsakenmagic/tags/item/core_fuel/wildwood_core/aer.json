@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "rootsclassic:oak_bark",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:birch_bark",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:spruce_bark",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:jungle_bark",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:acacia_bark",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:dark_oak_bark",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:mangrove_bark",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:cherry_bark",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:pale_oak_bark",
+      "required": false
+    }
+  ]
+}

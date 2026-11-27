@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "forsakenmagic:item/morph_pickaxe",
+    "layer1": "forsakenmagic:item/morph_pickaxe_eye"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsmagicalegacy"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 9
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 9
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 9
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 9
+    }
+  ],
+  "catalyst": "arsmagicalegacy:witchwood_log",
+  "components": [
+    "arsmagicalegacy:arcane_compound",
+    "arsmagicalegacy:topaz",
+    "arsmagicalegacy:purified_vinteum_dust",
+    "arsmagicalegacy:moonstone",
+    "arsmagicalegacy:sunstone",
+    "arsmagicalegacy:chimerite",
+    "arsmagicalegacy:arcane_ash",
+    "arsmagicalegacy:vinteum_dust"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "forsakenmagic:rod_witchwood"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_witchwood"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "forsakenmagic:block/umbral_bush_top"
+  }
+}

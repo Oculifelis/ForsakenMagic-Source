@@ -1,0 +1,53 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.taint_shovel.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:metallurgy",
+    "thaumaturge:infusion",
+    "thaumaturge:ethereal_bloom"
+  ],
+  "column": -4,
+  "row": 2,
+  "icons": [
+    "forsakenmagic:taint_shovel"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.taint_shovel.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.taint_shovel.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/taint_shovel"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

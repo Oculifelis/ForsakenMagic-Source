@@ -1,0 +1,380 @@
+{
+  "values": {
+    "forsakenmagic:tainted": {
+      "capacity": 150,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:infernal": {
+      "capacity": 150,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "passive": "thaumaturge:ignis"
+    },
+    "forsakenmagic:blood": {
+      "capacity": 100,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:blood_staff": {
+      "capacity": 50,
+      "craft_cost": 30,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:witchwood": {
+      "capacity": 100,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:witchwood_staff": {
+      "capacity": 250,
+      "craft_cost": 30,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:profane": {
+      "capacity": 50,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:profaned": {
+      "capacity": 50,
+      "craft_cost": 12,
+      "aspects": []
+    },
+    "forsakenmagic:otherworld": {
+      "capacity": 100,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:rowan": {
+      "capacity": 60,
+      "craft_cost": 4,
+      "aspects": [],
+      "passive": "thaumaturge:ordo"
+    },
+    "forsakenmagic:alder": {
+      "capacity": 60,
+      "craft_cost": 4,
+      "aspects": [],
+      "passive": "thaumaturge:aqua"
+    },
+    "forsakenmagic:hawthorn": {
+      "capacity": 60,
+      "craft_cost": 4,
+      "aspects": [],
+      "passive": "thaumaturge:aer"
+    },
+    "forsakenmagic:darkwood": {
+      "capacity": 100,
+      "craft_cost": 9,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "dimension_namespaces": [
+        "twilightforest"
+      ]
+    },
+    "forsakenmagic:undead": {
+      "capacity": 75,
+      "craft_cost": 6,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:stellar": {
+      "capacity": 120,
+      "craft_cost": 10,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "dimension_namespaces": [
+        "aerialhell"
+      ]
+    },
+    "forsakenmagic:grongle": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "dimension_namespaces": [
+        "undergarden"
+      ]
+    },
+    "forsakenmagic:thunder": {
+      "capacity": 125,
+      "craft_cost": 10,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "dimension_namespaces": [
+        "voidscape"
+      ]
+    },
+    "forsakenmagic:skyroot": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "dimension_namespaces": [
+        "aether_ii"
+      ]
+    },
+    "forsakenmagic:time": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:transformation": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:mining": {
+      "capacity": 80,
+      "craft_cost": 6,
+      "aspects": [],
+      "passive": "thaumaturge:terra"
+    },
+    "forsakenmagic:golden_beech": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:shadow_pine": {
+      "capacity": 80,
+      "craft_cost": 6,
+      "aspects": [],
+      "passive": "thaumaturge:perditio"
+    },
+    "forsakenmagic:smogstem": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:wisproot": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:void_worm": {
+      "capacity": 150,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "dimensions": [
+        "minecraft:the_end"
+      ]
+    },
+    "forsakenmagic:wildwood": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:rubeus": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:jellyshroom": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:wither_bone": {
+      "capacity": 100,
+      "craft_cost": 10,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "passive": "thaumaturge:perditio"
+    },
+    "forsakenmagic:dragonbone": {
+      "capacity": 200,
+      "craft_cost": 14,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:dreadwood": {
+      "capacity": 120,
+      "craft_cost": 10,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:nebulous": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    }
+  }
+}

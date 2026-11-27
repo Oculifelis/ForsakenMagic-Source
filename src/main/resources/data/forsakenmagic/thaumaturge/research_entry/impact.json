@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.impact.title",
+  "parents": [
+    "forsakenmagic:morph_tools",
+    "thaumaturge:elemental_tools"
+  ],
+  "column": 2,
+  "row": -4,
+  "icons": [
+    "forsakenmagic:textures/research/impact.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.impact.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.impact.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/enchant_impact"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "forsakenmagic:invidia",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

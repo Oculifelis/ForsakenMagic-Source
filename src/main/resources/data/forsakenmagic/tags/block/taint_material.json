@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "thaumaturge:taint_crust",
+    "thaumaturge:taint_soil",
+    "thaumaturge:taint_fibre",
+    "thaumaturge:taint_feature",
+    "thaumaturge:taint_geyser",
+    "thaumaturge:taint_spore_stalk",
+    "forsakenmagic:taint_log",
+    "forsakenmagic:taint_wood",
+    "forsakenmagic:stripped_taint_log",
+    "forsakenmagic:stripped_taint_wood",
+    "forsakenmagic:taint_leaves",
+    "forsakenmagic:taint_stone",
+    "forsakenmagic:taint_stone_bricks"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "evilcraft"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_undead.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:rod_greatwood"
+  ],
+  "column": -6,
+  "row": 8,
+  "icons": [
+    "forsakenmagic:wand_rod_undead"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_undead.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_undead.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/wand_rod_undead",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_undead",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_undead"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

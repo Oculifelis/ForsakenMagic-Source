@@ -1,0 +1,22 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 1.0
+  },
+  "gives": {
+    "id": "minecraft:glowstone_dust"
+  },
+  "max_uses": 12.0,
+  "xp": 10.0,
+  "reputation_discount": 0.05,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:set_count",
+      "count": {
+        "type": "minecraft:uniform",
+        "min": 8.0,
+        "max": 16.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.primewell.title",
+  "parents": [
+    "forsakenmagic:crystalwell",
+    "thaumaturge:primordial_pearl"
+  ],
+  "column": -8,
+  "row": -4,
+  "icons": [
+    "forsakenmagic:primewell"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.primewell.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.primewell.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/primewell"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

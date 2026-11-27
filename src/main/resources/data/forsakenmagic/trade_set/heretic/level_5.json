@@ -1,0 +1,7 @@
+{
+  "amount": 1.0,
+  "random_sequence": "forsakenmagic:trade_set/heretic/level_5",
+  "trades": [
+    "forsakenmagic:heretic/profane_wand"
+  ]
+}

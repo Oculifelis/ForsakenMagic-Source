@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "forsakenmagic:mob",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "forsakenmagic:item/mob_crystal_filled"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "forsakenmagic:item/mob_crystal"
+    }
+  }
+}

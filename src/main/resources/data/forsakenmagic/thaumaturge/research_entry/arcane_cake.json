@@ -1,0 +1,50 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.arcane_cake.title",
+  "parents": [
+    "forsakenmagic:ring_nutrition"
+  ],
+  "column": 6,
+  "row": 2,
+  "icons": [
+    "forsakenmagic:arcane_cake"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.arcane_cake.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.arcane_cake.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/arcane_cake"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forsakenmagic:gula",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

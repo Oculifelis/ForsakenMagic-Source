@@ -1,0 +1,9 @@
+{
+  "color": 7237230,
+  "components": [
+    "thaumaturge:vinculum",
+    "thaumaturge:spiritus"
+  ],
+  "tag": "desidia",
+  "texture": "forsakenmagic:textures/aspects/desidia.png"
+}

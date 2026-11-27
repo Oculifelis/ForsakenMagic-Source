@@ -1,0 +1,34 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 4
+    }
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "S": "forsakenmagic:gluttony_shard",
+    "X": "thaumaturge:ring_mundane"
+  },
+  "pattern": [
+    " D ",
+    "SXS",
+    " S "
+  ],
+  "research": {
+    "entry": "forsakenmagic:ring_nutrition"
+  },
+  "result": {
+    "id": "forsakenmagic:ring_nutrition"
+  },
+  "vis": 50
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:taint_stone",
+    "forsakenmagic:taint_stone_bricks",
+    "forsakenmagic:star_block",
+    "forsakenmagic:wrath_cage"
+  ]
+}

@@ -1,0 +1,30 @@
+['defaults', 'override'].each { mode ->
+    def runName = 'part' + mode.capitalize()
+    def testDir = layout.buildDirectory.dir('wand-rules/' + mode).get().asFile
+    neoForge.runs.create(runName) {
+        server()
+        gameDirectory = testDir
+        programArgument '--nogui'
+        jvmArgument '-Djava.awt.headless=true'
+        systemProperty 'forsakenmagic.partRules', mode
+    }
+    tasks.named('run' + runName.capitalize()) {
+        doFirst {
+            testDir.mkdirs()
+            java.nio.file.Files.deleteIfExists(new File(testDir, 'wand-rules.passed').toPath())
+            new File(testDir, 'eula.txt').text = 'eula=true\n'
+            new File(testDir, 'server.properties').text = "server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-seed=0\ngenerate-structures=false\ninitial-enabled-packs=vanilla\n"
+            if (mode == 'override') {
+                project.copy {
+                    from project.file('tests/rule_override')
+                    into new File(testDir, 'world/datapacks/part-rule-override')
+                }
+            }
+        }
+        doLast {
+            def marker = new File(testDir, 'wand-rules.passed')
+            if (!marker.isFile() || marker.text != mode) throw new GradleException('Wand rule checks failed in ' + mode)
+        }
+    }
+}
+tasks.withType(Jar).configureEach { exclude 'com/forsakenmagic/validation/Wand*' }

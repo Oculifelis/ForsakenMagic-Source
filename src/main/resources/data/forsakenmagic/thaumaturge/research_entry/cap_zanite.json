@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether_ii"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.cap_zanite.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": 6,
+  "row": 10,
+  "icons": [
+    "forsakenmagic:wand_cap_zanite"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.cap_zanite.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.cap_zanite.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_zanite"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 4
+    }
+  ],
+  "complexity": 2
+}

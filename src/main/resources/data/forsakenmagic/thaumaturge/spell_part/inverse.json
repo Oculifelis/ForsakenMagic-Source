@@ -1,0 +1,39 @@
+{
+  "aspect": "thaumaturge:permutatio",
+  "behavior": {
+    "type": "forsakenmagic:inverse",
+    "pairs": {
+      "minecraft:speed": "minecraft:slowness",
+      "minecraft:strength": "minecraft:weakness",
+      "minecraft:haste": "minecraft:mining_fatigue",
+      "minecraft:regeneration": "minecraft:poison",
+      "minecraft:instant_health": "minecraft:instant_damage",
+      "minecraft:night_vision": "minecraft:blindness",
+      "minecraft:jump_boost": "minecraft:slow_falling",
+      "minecraft:luck": "minecraft:unluck",
+      "minecraft:resistance": "minecraft:wither",
+      "minecraft:saturation": "minecraft:hunger",
+      "minecraft:invisibility": "minecraft:glowing",
+      "minecraft:water_breathing": "minecraft:nausea"
+    },
+    "count": 1,
+    "count_per_power": 1.0,
+    "sound": "minecraft:block.respawn_anchor.charge"
+  },
+  "color": 9461968,
+  "complexity": 4,
+  "fx": "thaumaturge:rift",
+  "icon": "forsakenmagic:textures/foci/inverse.png",
+  "research": {
+    "entry": "forsakenmagic:focus_inverse"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_darkwood.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:rod_silverwood",
+    "thaumaturge:infusion"
+  ],
+  "column": -8,
+  "row": 6,
+  "icons": [
+    "forsakenmagic:wand_rod_darkwood"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_darkwood.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_darkwood.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_rod_darkwood",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_darkwood",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_darkwood"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    }
+  ],
+  "complexity": 2
+}

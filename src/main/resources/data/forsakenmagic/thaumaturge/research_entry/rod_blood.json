@@ -1,0 +1,54 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_blood.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:infusion"
+  ],
+  "column": 0,
+  "row": 4,
+  "icons": [
+    "forsakenmagic:wand_rod_blood"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_blood.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_blood.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_rod_blood",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_blood",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_blood",
+        "forsakenmagic:infusion/wand_rod_blood_inert_evilcraft"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

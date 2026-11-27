@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 64
+    }
+  ],
+  "catalyst": "neovitae:blood_orb_transcendent",
+  "components": [
+    "thaumaturge:primordial_pearl",
+    "thaumaturge:eldritch_eye",
+    "thaumaturge:salis_mundus",
+    "thaumaturge:ingot_void",
+    "thaumaturge:ingot_void",
+    "minecraft:nether_star",
+    "thaumaturge:ingot_void",
+    "thaumaturge:ingot_void",
+    "thaumaturge:salis_mundus",
+    "thaumaturge:eldritch_eye"
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forsakenmagic:eldritch_orb"
+  },
+  "result": {
+    "id": "forsakenmagic:eldritch_orb"
+  }
+}

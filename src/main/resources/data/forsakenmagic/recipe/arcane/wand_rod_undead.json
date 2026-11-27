@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "evilcraft"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    }
+  ],
+  "key": {
+    "L": "#evilcraft:undead_logs"
+  },
+  "pattern": [
+    " L",
+    "L "
+  ],
+  "research": {
+    "entry": "forsakenmagic:rod_undead",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_undead"
+  },
+  "vis": 6
+}

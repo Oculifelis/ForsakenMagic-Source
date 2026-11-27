@@ -1,0 +1,21 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    }
+  ],
+  "catalyst": "forsakenmagic:emerald_nugget",
+  "research": {
+    "entry": "forsakenmagic:transmute_emerald"
+  },
+  "result": {
+    "id": "forsakenmagic:emerald_nugget",
+    "count": 4
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.riding_crop.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics"
+  ],
+  "column": 4,
+  "row": 0,
+  "icons": [
+    "forsakenmagic:riding_crop"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.riding_crop.stage_0"
+    },
+    {
+      "text": "research.forsakenmagic.riding_crop.stage_1",
+      "recipes": [
+        "forsakenmagic:riding_crop"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

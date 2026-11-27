@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "taintedmagic"
+    }
+  ],
+  "aspect": "thaumaturge:vitium",
+  "behavior": {
+    "type": "forsakenmagic:hexblight",
+    "effects": "taintedmagic:warp_afflictions",
+    "count": 1,
+    "count_per_power": 0.5,
+    "seconds": 6.0,
+    "seconds_per_warp": 0.25,
+    "max_seconds": 30.0,
+    "amplifier": 0,
+    "sound": "minecraft:entity.wither.ambient"
+  },
+  "color": 5913194,
+  "complexity": 4,
+  "fx": "thaumaturge:curse",
+  "icon": "forsakenmagic:textures/foci/hexblight.png",
+  "research": {
+    "entry": "forsakenmagic:focus_hexblight"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

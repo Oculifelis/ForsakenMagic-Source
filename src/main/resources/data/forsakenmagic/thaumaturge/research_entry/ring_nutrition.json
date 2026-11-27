@@ -1,0 +1,50 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.ring_nutrition.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics"
+  ],
+  "column": 4,
+  "row": 2,
+  "icons": [
+    "forsakenmagic:ring_nutrition"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.ring_nutrition.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.ring_nutrition.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/ring_nutrition"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forsakenmagic:gula",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

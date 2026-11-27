@@ -1,0 +1,53 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_witchwood_staff.title",
+  "parents": [
+    "forsakenmagic:rod_witchwood",
+    "thaumaturge:staves"
+  ],
+  "column": -4,
+  "row": 4,
+  "icons": [
+    "forsakenmagic:staff_rod_witchwood"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_witchwood_staff.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_witchwood_staff.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/staff_rod_witchwood",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_witchwood_staff",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_witchwood_staff"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 7
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 6
+    }
+  ],
+  "complexity": 2
+}

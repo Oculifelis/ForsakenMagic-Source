@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "aspect": "thaumaturge:auram",
+  "behavior": {
+    "type": "forsakenmagic:mana_drain",
+    "mana": 1000,
+    "mana_per_power": 1000,
+    "keep_fraction": 0.75,
+    "damage_per_power": 1.0,
+    "sound": "minecraft:block.amethyst_block.chime"
+  },
+  "color": 4243616,
+  "complexity": 3,
+  "fx": "thaumaturge:primal",
+  "icon": "forsakenmagic:textures/foci/mana_drain.png",
+  "research": {
+    "entry": "forsakenmagic:focus_mana_drain"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

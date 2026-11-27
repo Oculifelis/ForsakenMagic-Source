@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "forsakenmagic:block/wrath_cage"
+  },
+  "render_type": "minecraft:cutout"
+}

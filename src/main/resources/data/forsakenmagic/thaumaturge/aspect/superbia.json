@@ -1,0 +1,9 @@
+{
+  "color": 9845247,
+  "components": [
+    "thaumaturge:volatus",
+    "thaumaturge:vacuos"
+  ],
+  "tag": "superbia",
+  "texture": "forsakenmagic:textures/aspects/superbia.png"
+}

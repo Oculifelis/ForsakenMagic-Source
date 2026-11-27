@@ -1,0 +1,404 @@
+package com.forsakenmagic;
+
+import com.forsakenmagic.wand.BalanceCore;
+import com.forsakenmagic.wand.BloodCore;
+import com.forsakenmagic.wand.WitherCore;
+import com.forsakenmagic.wand.HerbCore;
+import com.forsakenmagic.wand.ShiftingCore;
+import com.forsakenmagic.wand.SmokeCore;
+import com.forsakenmagic.wand.InfernalCore;
+import com.forsakenmagic.wand.ManaCore;
+import com.forsakenmagic.wand.OtherworldCore;
+import com.forsakenmagic.wand.RegionCore;
+import com.forsakenmagic.wand.ProfaneCore;
+import com.forsakenmagic.wand.TaintedCore;
+import com.forsakenmagic.wand.PartRules;
+import com.leclowndu93150.thaumaturge.api.wands.WandCap;
+import com.leclowndu93150.thaumaturge.api.wands.WandRod;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWandCap;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWandRod;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import com.forsakenmagic.item.BloodRapierItem;
+import com.forsakenmagic.item.BloodwellItem;
+import com.forsakenmagic.item.BoundwellItem;
+import com.forsakenmagic.item.CrystalwellItem;
+import com.forsakenmagic.item.FMMaterials;
+import com.forsakenmagic.item.MobCrystalItem;
+import com.forsakenmagic.item.MorphTools;
+import com.forsakenmagic.item.RidingCropItem;
+import com.forsakenmagic.item.SubCollarItem;
+import com.forsakenmagic.item.TaintShovelItem;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Unit;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class FMRegistry {
+    private static final String MODID = ForsakenMagic.MODID;
+
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    public static final DeferredRegister<WandRod> RODS = DeferredRegister.create(WandRod.REGISTRY_KEY, MODID);
+    public static final DeferredRegister<WandCap> CAPS = DeferredRegister.create(WandCap.REGISTRY_KEY, MODID);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    private static final List<Supplier<? extends Item>> TAB_ITEMS = new ArrayList<>();
+
+    /** The seven deadly shards. Their drops are loot modifiers (data/forsakenmagic/loot_modifiers), not code. */
+    public static final List<DeferredItem<Item>> SHARDS = List.of(vice("wrath"), vice("envy"), vice("taint"),
+            vice("pride"), vice("lust"), vice("sloth"), vice("greed"));
+    /** FM ItemGluttonyShard: the eighth vice is edible (2 hunger, 0.1 saturation), so it is its own item. */
+    public static final DeferredItem<Item> GLUTTONY_SHARD = tab(ITEMS.registerItem("gluttony_shard", Item::new,
+            p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build())));
+    /** FM FMResource:0, an emerald nugget (nine make an emerald). */
+    public static final DeferredItem<Item> EMERALD_NUGGET = tab(ITEMS.registerSimpleItem("emerald_nugget"));
+
+    // FM: Config.taintedCoreCap 150, craft cost 12 (all cores share it). Refills only in tainted land.
+    public static final DeferredHolder<WandRod, WandRod> ROD_TAINTED = RODS.register("tainted", () -> makeRod("tainted",
+            ForsakenMagic.id("textures/models/wand_rod_tainted.png"), new TaintedCore(), false, false, false,
+            ForsakenMagic.id("rod_tainted")));
+    // FM: Config.infernalCoreCap 150. Refills in the Nether, always keeps some ignis, wards off fire and wither.
+    public static final DeferredHolder<WandRod, WandRod> ROD_INFERNAL = RODS.register("infernal", () -> makeRod("infernal",
+            ForsakenMagic.id("textures/models/wand_rod_infernal.png"), new InfernalCore(), true, false, false,
+            ForsakenMagic.id("rod_infernal")));
+    // FM: Config.bloodCoreCap 100. Refills from the holder's Neo Vitae soul network, or else from their health.
+    public static final DeferredHolder<WandRod, WandRod> ROD_BLOOD = RODS.register("blood", () -> makeRod("blood",
+            ForsakenMagic.id("textures/models/wand_rod_blood.png"), new BloodCore(), false, false, false,
+            ForsakenMagic.id("rod_blood")));
+
+    // FM: Config.bloodStaffCap 50 (half the wand: it refills four times as often, from the hotbar, and can kill).
+    public static final DeferredHolder<WandRod, WandRod> ROD_BLOOD_STAFF = RODS.register("blood_staff", () -> makeRod("blood_staff",
+            ForsakenMagic.id("textures/models/wand_rod_blood.png"), new BloodCore("blood_staff", true), false, true, false,
+            ForsakenMagic.id("rod_blood_staff")));
+
+    // FM: Config.witchwoodCoreCap 100. Refills from the holder's Ars Magica Legacy mana.
+    public static final DeferredHolder<WandRod, WandRod> ROD_WITCHWOOD = RODS.register("witchwood", () -> makeRod("witchwood",
+            ForsakenMagic.id("textures/models/wand_rod_witchwood.png"), new ManaCore(), false, false, false,
+            ForsakenMagic.id("rod_witchwood")));
+    // FM: STAFF_ROD_WITCHWOOD. Thaumaturge staves hold 2.5x their wand rod (silverwood 100 -> 250, cost 9 -> 24).
+    public static final DeferredHolder<WandRod, WandRod> ROD_WITCHWOOD_STAFF = RODS.register("witchwood_staff", () -> makeRod("witchwood_staff",
+            ForsakenMagic.id("textures/models/wand_rod_witchwood.png"), new ManaCore(), false, true, false,
+            ForsakenMagic.id("rod_witchwood_staff")));
+    // FM: Config.profaneCoreCap 50. Only on the heretic's wand: refills from a contract of free vis that costs warp,
+    // then turns into the Profaned core (same capacity, no refill). Neither has a rod item; they cannot be assembled.
+    public static final DeferredHolder<WandRod, WandRod> ROD_PROFANE = RODS.register("profane", () -> makeRod("profane",
+            ForsakenMagic.id("textures/models/wand_rod_profane.png"), new ProfaneCore(), false, false, false,
+            ForsakenMagic.id("rod_profane")));
+    public static final DeferredHolder<WandRod, WandRod> ROD_PROFANED = RODS.register("profaned", () -> makeRod("profaned",
+            ForsakenMagic.id("textures/models/wand_rod_profaned.png"), (wand, player) -> { }, false, false, false,
+            ForsakenMagic.id("rod_profane")));
+
+    // Occultism compat (new): Otherworld wood, refilling under the Third Eye. Recipes and research need Occultism.
+    public static final DeferredHolder<WandRod, WandRod> ROD_OTHERWORLD = RODS.register("otherworld", () -> makeRod("otherworld",
+            ForsakenMagic.id("textures/models/wand_rod_otherworld.png"), new OtherworldCore(), false, false, false,
+            ForsakenMagic.id("rod_otherworld")));
+    // Witchery compat (new): its three woods as TC4-style primal rods (60 vis, each tops up one primal to a tenth, as
+    // Thaumaturge's blaze, ice and quartz rods do). Rowan wards (ordo), alder grows by water (aqua), hawthorn is fae (aer).
+    public static final DeferredHolder<WandRod, WandRod> ROD_ROWAN = witchRod("rowan");
+    public static final DeferredHolder<WandRod, WandRod> ROD_ALDER = witchRod("alder");
+    public static final DeferredHolder<WandRod, WandRod> ROD_HAWTHORN = witchRod("hawthorn");
+
+    // Twilight Forest compat (new): darkwood, refilling every primal to a fifth while in the Twilight Forest.
+    public static final DeferredHolder<WandRod, WandRod> ROD_DARKWOOD = RODS.register("darkwood", () -> makeRod("darkwood",
+            ForsakenMagic.id("textures/models/wand_rod_darkwood.png"), new RegionCore("darkwood_core", RegionCore::anywhere),
+            false, false, false, ForsakenMagic.id("rod_darkwood")));
+    // EvilCraft compat (new): undead wood, refilling every primal to a fifth while its holder stands in the dark.
+    public static final DeferredHolder<WandRod, WandRod> ROD_UNDEAD = RODS.register("undead", () -> makeRod("undead",
+            ForsakenMagic.id("textures/models/wand_rod_undead.png"), new RegionCore("undead_core", RegionCore::inDark),
+            false, false, false, ForsakenMagic.id("rod_undead")));
+    // Aerial Hell, Undergarden, Voidscape and Aether II compat (new): each wood refills every primal in its own dimension.
+    public static final DeferredHolder<WandRod, WandRod> ROD_STELLAR = RODS.register("stellar", () -> makeRod("stellar",
+            ForsakenMagic.id("textures/models/wand_rod_stellar.png"),
+            new RegionCore("stellar_core", RegionCore::anywhere), false, false, false,
+            ForsakenMagic.id("rod_stellar")));
+    public static final DeferredHolder<WandRod, WandRod> ROD_GRONGLE = RODS.register("grongle", () -> makeRod("grongle",
+            ForsakenMagic.id("textures/models/wand_rod_grongle.png"),
+            new RegionCore("grongle_core", RegionCore::anywhere), false, false, false,
+            ForsakenMagic.id("rod_grongle")));
+    public static final DeferredHolder<WandRod, WandRod> ROD_THUNDER = RODS.register("thunder", () -> makeRod("thunder",
+            ForsakenMagic.id("textures/models/wand_rod_thunder.png"),
+            new RegionCore("thunder_core", RegionCore::anywhere), false, false, false,
+            ForsakenMagic.id("rod_thunder")));
+    public static final DeferredHolder<WandRod, WandRod> ROD_SKYROOT = RODS.register("skyroot", () -> makeRod("skyroot",
+            ForsakenMagic.id("textures/models/wand_rod_skyroot.png"),
+            new RegionCore("skyroot_core", RegionCore::anywhere), false, false, false,
+            ForsakenMagic.id("rod_skyroot")));
+    // Deeper compat (new, 0.10.0). Twilight Forest's Trees of Power: timewood refills four times as often, transformation
+    // wood feeds one random primal, mining wood tops up terra.
+    public static final DeferredHolder<WandRod, WandRod> ROD_TIME = compatRod("time",
+            new RegionCore("time_core", RegionCore::anywhere), "rods_trees_of_power");
+    public static final DeferredHolder<WandRod, WandRod> ROD_TRANSFORMATION = compatRod("transformation",
+            new ShiftingCore("transformation_core"), "rods_trees_of_power");
+    public static final DeferredHolder<WandRod, WandRod> ROD_MINING = compatRod("mining",
+            PartRules::passive, "rods_trees_of_power");
+    // Aerial Hell: golden beech turns part of the holder's experience into vis (WandBonusEvents); shadow pine tops up
+    // perditio.
+    public static final DeferredHolder<WandRod, WandRod> ROD_GOLDEN_BEECH = compatRod("golden_beech",
+            (wand, player) -> { }, "rod_golden_beech");
+    public static final DeferredHolder<WandRod, WandRod> ROD_SHADOW_PINE = compatRod("shadow_pine",
+            PartRules::passive, "rod_shadow_pine");
+    // Undergarden: smogstem, grown over the smog vents, breathes nearby smoke.
+    public static final DeferredHolder<WandRod, WandRod> ROD_SMOGSTEM = compatRod("smogstem",
+            new SmokeCore(), "rod_smogstem");
+    // Aether II: wisproot drinks the light high up under open sky, in any world.
+    public static final DeferredHolder<WandRod, WandRod> ROD_WISPROOT = compatRod("wisproot",
+            new RegionCore("wisproot_core", RegionCore.highUp("wisproot_core")), "rod_wisproot");
+    // Alex's Mobs: a void worm's mandible, refilling in the End.
+    public static final DeferredHolder<WandRod, WandRod> ROD_VOID_WORM = compatRod("void_worm",
+            new RegionCore("void_worm_core", RegionCore::anywhere), "rod_void_worm");
+    // Roots Classic: wildwood eats Roots herbs, each for its own primal.
+    public static final DeferredHolder<WandRod, WandRod> ROD_WILDWOOD = compatRod("wildwood",
+            new HerbCore("wildwood_core"), "rod_wildwood");
+
+    // Phase 9 (new, 0.11.0). BetterNether rubeus evens its vis out; BetterEnd jellyshroom turns falls into vis; NetherEx
+    // wither bone drinks the Wither; Ice and Fire dragonbone eats dragon and dreadwood the undead it kills; Reliquary's
+    // nebulous heart feeds on teleports. The event-fed cores do nothing on their own tick (WandBonusEvents).
+    public static final DeferredHolder<WandRod, WandRod> ROD_RUBEUS = compatRod("rubeus", new BalanceCore(),
+            "rod_rubeus");
+    public static final DeferredHolder<WandRod, WandRod> ROD_JELLYSHROOM = compatRod("jellyshroom",
+            (wand, player) -> { }, "rod_jellyshroom");
+    public static final DeferredHolder<WandRod, WandRod> ROD_WITHER_BONE = compatRod("wither_bone",
+            new WitherCore(), "rod_wither_bone");
+    public static final DeferredHolder<WandRod, WandRod> ROD_DRAGONBONE = compatRod("dragonbone",
+            new HerbCore("dragonbone_core"), "rod_dragonbone");
+    public static final DeferredHolder<WandRod, WandRod> ROD_DREADWOOD = compatRod("dreadwood",
+            (wand, player) -> { }, "rod_dreadwood");
+    public static final DeferredHolder<WandRod, WandRod> ROD_NEBULOUS = compatRod("nebulous",
+            (wand, player) -> { }, "rod_nebulous");
+
+    // Deeper compat caps (new, 0.10.0): volucite (Aerial Hell) cheaper aer. The rest cost as gold caps and are cheaper
+    // only while their condition holds (WandBonusEvents): utherium (Undergarden) underground, voidic crystal
+    // (Voidscape) over the void, zanite (Aether II) the emptier the wand, and Aerial Hell's arsonist metal while
+    // burning, lunatic crystal under the night sky, shadow crystal in the dark.
+    public static final DeferredHolder<WandCap, WandCap> CAP_VOLUCITE = cap("volucite");
+    public static final DeferredHolder<WandCap, WandCap> CAP_UTHERIUM = cap("utherium");
+    public static final DeferredHolder<WandCap, WandCap> CAP_ZANITE = cap("zanite");
+    public static final DeferredHolder<WandCap, WandCap> CAP_VOIDIC = cap("voidic");
+    public static final DeferredHolder<WandCap, WandCap> CAP_ARSONIST = cap("arsonist");
+    public static final DeferredHolder<WandCap, WandCap> CAP_LUNATIC = cap("lunatic");
+    public static final DeferredHolder<WandCap, WandCap> CAP_SHADOW = cap("shadow");
+    // Phase 9 caps (0.11.0): cincinnasite (BetterNether) in bright light, terminite (BetterEnd) the lower your health,
+    // thallasium (BetterEnd) in water or rain, luminous crystal (Apotheosis) with Luck, sunstone (Ars Magica Legacy) by
+    // day. Aeternium (BetterEnd) is plainly better than thaumium; the Ice and Fire dragonsteels hold their element.
+    public static final DeferredHolder<WandCap, WandCap> CAP_CINCINNASITE = cap("cincinnasite");
+    public static final DeferredHolder<WandCap, WandCap> CAP_TERMINITE = cap("terminite");
+    public static final DeferredHolder<WandCap, WandCap> CAP_THALLASIUM = cap("thallasium");
+    public static final DeferredHolder<WandCap, WandCap> CAP_LUMINOUS = cap("luminous");
+    public static final DeferredHolder<WandCap, WandCap> CAP_SUNSTONE = cap("sunstone");
+    public static final DeferredHolder<WandCap, WandCap> CAP_AETERNIUM = cap("aeternium");
+    public static final DeferredHolder<WandCap, WandCap> CAP_DRAGONSTEEL_FIRE = cap("dragonsteel_fire");
+    public static final DeferredHolder<WandCap, WandCap> CAP_DRAGONSTEEL_ICE = cap("dragonsteel_ice");
+    public static final DeferredHolder<WandCap, WandCap> CAP_DRAGONSTEEL_LIGHTNING = cap("dragonsteel_lightning");
+
+    // Occultism compat (new): iesnium, the Otherworld metal. Every cost down a tenth, perditio a fifth; an otherworld
+    // core under these caps refills to full.
+    public static final DeferredHolder<WandCap, WandCap> CAP_IESNIUM = cap("iesnium");
+
+    // FM: DarkWandCap("alchemical", 0.9, [WATER], 0.8, 7). Cheaper aqua; a blood core with these caps costs less LP.
+    public static final DeferredHolder<WandCap, WandCap> CAP_ALCHEMICAL = cap("alchemical");
+    // FM: DarkWandCap("vinteum", 0.9, 6). Every cost down a tenth; a witchwood core with these caps costs less mana.
+    public static final DeferredHolder<WandCap, WandCap> CAP_VINTEUM = cap("vinteum");
+
+    public static final DeferredItem<ItemWandRod> WAND_ROD_TAINTED = tab(ITEMS.registerItem("wand_rod_tainted",
+            p -> new ItemWandRod(p, ROD_TAINTED), p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_INFERNAL = tab(ITEMS.registerItem("wand_rod_infernal",
+            p -> new ItemWandRod(p, ROD_INFERNAL), p -> p.rarity(Rarity.UNCOMMON).fireResistant()));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_BLOOD = tab(ITEMS.registerItem("wand_rod_blood",
+            p -> new ItemWandRod(p, ROD_BLOOD), p -> p.rarity(Rarity.UNCOMMON)));
+    /** FM WandCores:6, the Inert Blood Rod: the infusion's output, woken into a blood core at a Neo Vitae altar. */
+    public static final DeferredItem<Item> WAND_ROD_BLOOD_INERT = tab(ITEMS.registerItem("wand_rod_blood_inert", Item::new,
+            p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandRod> STAFF_ROD_BLOOD = tab(ITEMS.registerItem("staff_rod_blood",
+            p -> new ItemWandRod(p, ROD_BLOOD_STAFF), p -> p.rarity(Rarity.RARE)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_WITCHWOOD = tab(ITEMS.registerItem("wand_rod_witchwood",
+            p -> new ItemWandRod(p, ROD_WITCHWOOD), p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandRod> STAFF_ROD_WITCHWOOD = tab(ITEMS.registerItem("staff_rod_witchwood",
+            p -> new ItemWandRod(p, ROD_WITCHWOOD_STAFF), p -> p.rarity(Rarity.RARE)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_OTHERWORLD = tab(ITEMS.registerItem("wand_rod_otherworld",
+            p -> new ItemWandRod(p, ROD_OTHERWORLD), p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_ROWAN = tab(ITEMS.registerItem("wand_rod_rowan",
+            p -> new ItemWandRod(p, ROD_ROWAN)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_ALDER = tab(ITEMS.registerItem("wand_rod_alder",
+            p -> new ItemWandRod(p, ROD_ALDER)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_HAWTHORN = tab(ITEMS.registerItem("wand_rod_hawthorn",
+            p -> new ItemWandRod(p, ROD_HAWTHORN)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_DARKWOOD = tab(ITEMS.registerItem("wand_rod_darkwood",
+            p -> new ItemWandRod(p, ROD_DARKWOOD), p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_UNDEAD = tab(ITEMS.registerItem("wand_rod_undead",
+            p -> new ItemWandRod(p, ROD_UNDEAD)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_STELLAR = tab(ITEMS.registerItem("wand_rod_stellar",
+            p -> new ItemWandRod(p, ROD_STELLAR), p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_GRONGLE = tab(ITEMS.registerItem("wand_rod_grongle",
+            p -> new ItemWandRod(p, ROD_GRONGLE)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_THUNDER = tab(ITEMS.registerItem("wand_rod_thunder",
+            p -> new ItemWandRod(p, ROD_THUNDER), p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_SKYROOT = tab(ITEMS.registerItem("wand_rod_skyroot",
+            p -> new ItemWandRod(p, ROD_SKYROOT)));
+    public static final DeferredItem<ItemWandRod> WAND_ROD_TIME = rodItem("time", ROD_TIME, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_TRANSFORMATION = rodItem("transformation", ROD_TRANSFORMATION,
+            Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_MINING = rodItem("mining", ROD_MINING, Rarity.COMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_GOLDEN_BEECH = rodItem("golden_beech", ROD_GOLDEN_BEECH,
+            Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_SHADOW_PINE = rodItem("shadow_pine", ROD_SHADOW_PINE, Rarity.COMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_SMOGSTEM = rodItem("smogstem", ROD_SMOGSTEM, Rarity.COMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_WISPROOT = rodItem("wisproot", ROD_WISPROOT, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_VOID_WORM = rodItem("void_worm", ROD_VOID_WORM, Rarity.RARE);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_WILDWOOD = rodItem("wildwood", ROD_WILDWOOD, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_VOLUCITE = capItem("volucite", CAP_VOLUCITE);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_UTHERIUM = capItem("utherium", CAP_UTHERIUM);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_ZANITE = capItem("zanite", CAP_ZANITE);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_VOIDIC = capItem("voidic", CAP_VOIDIC);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_ARSONIST = capItem("arsonist", CAP_ARSONIST);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_LUNATIC = capItem("lunatic", CAP_LUNATIC);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_SHADOW = capItem("shadow", CAP_SHADOW);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_RUBEUS = rodItem("rubeus", ROD_RUBEUS, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_JELLYSHROOM = rodItem("jellyshroom", ROD_JELLYSHROOM, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_WITHER_BONE = rodItem("wither_bone", ROD_WITHER_BONE, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_DRAGONBONE = rodItem("dragonbone", ROD_DRAGONBONE, Rarity.RARE);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_DREADWOOD = rodItem("dreadwood", ROD_DREADWOOD, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_NEBULOUS = rodItem("nebulous", ROD_NEBULOUS, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_CINCINNASITE = capItem("cincinnasite", CAP_CINCINNASITE);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_TERMINITE = capItem("terminite", CAP_TERMINITE);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_THALLASIUM = capItem("thallasium", CAP_THALLASIUM);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_LUMINOUS = capItem("luminous", CAP_LUMINOUS);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_SUNSTONE = capItem("sunstone", CAP_SUNSTONE);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_AETERNIUM = capItem("aeternium", CAP_AETERNIUM);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_DRAGONSTEEL_FIRE = capItem("dragonsteel_fire", CAP_DRAGONSTEEL_FIRE);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_DRAGONSTEEL_ICE = capItem("dragonsteel_ice", CAP_DRAGONSTEEL_ICE);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_DRAGONSTEEL_LIGHTNING = capItem("dragonsteel_lightning",
+            CAP_DRAGONSTEEL_LIGHTNING);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_IESNIUM = tab(ITEMS.registerItem("wand_cap_iesnium",
+            p -> new ItemWandCap(p, CAP_IESNIUM), p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandCap> WAND_CAP_ALCHEMICAL = tab(ITEMS.registerItem("wand_cap_alchemical",
+            p -> new ItemWandCap(p, CAP_ALCHEMICAL), p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemWandCap> WAND_CAP_VINTEUM = tab(ITEMS.registerItem("wand_cap_vinteum",
+            p -> new ItemWandCap(p, CAP_VINTEUM), p -> p.rarity(Rarity.UNCOMMON)));
+
+    // ---- tools (FM ForbiddenItems: elemental/thaumium tool materials; FMMaterials keeps their numbers) ----
+    public static final DeferredItem<TaintShovelItem> TAINT_SHOVEL = tab(ITEMS.registerItem("taint_shovel",
+            p -> new TaintShovelItem(FMMaterials.TAINTED, 1.5F, -3.0F, p), p -> p.rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> TAINT_PICKAXE = tab(ITEMS.registerItem("taint_pickaxe", Item::new,
+            p -> p.pickaxe(FMMaterials.TAINTED, 1.0F, -2.8F).rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> SKULL_AXE = tab(ITEMS.registerItem("skull_axe", Item::new,
+            p -> p.sword(FMMaterials.TAINTED, 3.0F, -2.6F).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<MorphTools.Plain> MORPH_PICKAXE = tab(ITEMS.registerItem("morph_pickaxe", MorphTools.Plain::new,
+            p -> p.pickaxe(FMMaterials.MORPHIC, 1.0F, -2.8F).rarity(Rarity.EPIC)));
+    public static final DeferredItem<MorphTools.Plain> MORPH_SWORD = tab(ITEMS.registerItem("morph_sword", MorphTools.Plain::new,
+            p -> p.sword(FMMaterials.MORPHIC, 3.0F, -2.4F).rarity(Rarity.EPIC)));
+    public static final DeferredItem<MorphTools.Shovel> MORPH_SHOVEL = tab(ITEMS.registerItem("morph_shovel",
+            p -> new MorphTools.Shovel(FMMaterials.MORPHIC, 1.5F, -3.0F, p), p -> p.rarity(Rarity.EPIC)));
+    public static final DeferredItem<MorphTools.Axe> MORPH_AXE = tab(ITEMS.registerItem("morph_axe",
+            p -> new MorphTools.Axe(FMMaterials.MORPHIC, 5.0F, -3.0F, p), p -> p.rarity(Rarity.EPIC)));
+    /** FM ItemDiabolistFork: a thaumium-weight sword that mines nothing; it imprints mob crystals on a kill. */
+    public static final DeferredItem<Item> DIABOLIST_FORK = tab(ITEMS.registerItem("diabolist_fork", Item::new,
+            p -> p.sword(FMMaterials.FORK, 3.0F, -2.4F).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<RidingCropItem> RIDING_CROP = tab(ITEMS.registerItem("riding_crop", RidingCropItem::new,
+            p -> p.sword(FMMaterials.CROP, 3.0F, -2.4F)));
+
+    // ---- phase 4: scribing tools, worn items ----
+    /** FM ItemCrystalwell: 100 uses of scribing tools that refill themselves. */
+    public static final DeferredItem<CrystalwellItem> CRYSTALWELL = tab(ITEMS.registerItem("crystalwell", CrystalwellItem::new,
+            p -> p.durability(100).rarity(Rarity.UNCOMMON)));
+    /** FM ItemPrimewell: scribing tools that never run dry (setDamage pinned to 0 there; unbreakable here). */
+    public static final DeferredItem<Item> PRIMEWELL = tab(ITEMS.registerItem("primewell", Item::new,
+            p -> p.durability(100).component(DataComponents.UNBREAKABLE, Unit.INSTANCE).rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> RING_NUTRITION = tab(ITEMS.registerItem("ring_nutrition", Item::new,
+            p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SubCollarItem> SUB_COLLAR = tab(ITEMS.registerItem("sub_collar", SubCollarItem::new,
+            p -> p.stacksTo(1).rarity(Rarity.RARE)));
+    // FM ItemMobCrystal: empty until a Diabolist Fork kill imprints a mob on it.
+    public static final DeferredItem<MobCrystalItem> MOB_CRYSTAL = tab(ITEMS.registerItem("mob_crystal", MobCrystalItem::new,
+            p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    // ---- phase 5: Neo Vitae (the Eldritch Blood Orb lives in compat.NeoVitaeContent) ----
+    /** FM FMResource:3: dropped by tainted mobs a player kills while they are weakened (a loot modifier). */
+    public static final DeferredItem<Item> TAINTED_BLOOD_SHARD = tab(ITEMS.registerSimpleItem("tainted_blood_shard"));
+    /** FM ItemBloodwell: five uses, refilled from the soul network. */
+    public static final DeferredItem<BloodwellItem> BLOODWELL = tab(ITEMS.registerItem("bloodwell", BloodwellItem::new,
+            p -> p.durability(5).rarity(Rarity.UNCOMMON)));
+    /** FM ItemBoundwell: a hundred uses, refilled all at once for 10000 LP. */
+    public static final DeferredItem<BoundwellItem> BOUNDWELL = tab(ITEMS.registerItem("boundwell", BoundwellItem::new,
+            p -> p.durability(100).rarity(Rarity.RARE)));
+    /** FM ItemBloodRapier. Warp 2 (IWarpingGear) is Thaumaturge's stack_warp component. */
+    public static final DeferredItem<BloodRapierItem> BLOOD_RAPIER = tab(ITEMS.registerItem("blood_rapier", BloodRapierItem::new,
+            p -> p.sword(FMMaterials.BLOODSUCKER, 3.0F, -1.4F).rarity(Rarity.RARE)
+                    .component(TTDataComponents.STACK_WARP.get(), 2)));
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.forsakenmagic"))
+            .icon(() -> new ItemStack(SHARDS.get(0).get()))
+            .displayItems((params, out) -> TAB_ITEMS.forEach(i -> out.accept(i.get())))
+            .build());
+
+    private FMRegistry() {
+    }
+
+    private static WandRod makeRod(String name, net.minecraft.resources.Identifier texture,
+            com.leclowndu93150.thaumaturge.api.wands.IWandRodOnUpdate update, boolean glow, boolean staff, boolean runes,
+            net.minecraft.resources.Identifier research) {
+        PartRules.Rod rules = PartRules.initialRod(name);
+        return new WandRod(rules.capacity(), rules.craftCost(), texture, update, glow, staff, runes, research);
+    }
+
+    private static DeferredHolder<WandRod, WandRod> witchRod(String wood) {
+        return compatRod(wood, PartRules::passive, "rods_witchery");
+    }
+
+    private static DeferredHolder<WandRod, WandRod> compatRod(String wood,
+            com.leclowndu93150.thaumaturge.api.wands.IWandRodOnUpdate update, String research) {
+        return RODS.register(wood, () -> makeRod(wood, ForsakenMagic.id("textures/models/wand_rod_" + wood + ".png"),
+                update, false, false, false, ForsakenMagic.id(research)));
+    }
+
+    private static DeferredItem<ItemWandRod> rodItem(String wood, DeferredHolder<WandRod, WandRod> rod, Rarity rarity) {
+        return tab(ITEMS.registerItem("wand_rod_" + wood, p -> new ItemWandRod(p, rod), p -> p.rarity(rarity)));
+    }
+
+    private static DeferredHolder<WandCap, WandCap> cap(String metal) {
+        return CAPS.register(metal, () -> {
+            PartRules.Cap rules = PartRules.initialCap(metal);
+            return new WandCap(rules.base(), rules.aspects(), rules.special(), rules.craftCost(),
+                    ForsakenMagic.id("textures/models/wand_cap_" + metal + ".png"));
+        });
+    }
+
+    private static DeferredItem<ItemWandCap> capItem(String metal, DeferredHolder<WandCap, WandCap> cap) {
+        return tab(ITEMS.registerItem("wand_cap_" + metal, p -> new ItemWandCap(p, cap), p -> p.rarity(Rarity.UNCOMMON)));
+    }
+
+    private static DeferredItem<Item> vice(String vice) {
+        return tab(ITEMS.registerSimpleItem(vice + "_shard"));
+    }
+
+    /** The deadly shard of {@code vice} (wrath, envy, taint, pride, lust, sloth, greed). */
+    public static Item shard(String vice) {
+        return BuiltInRegistries.ITEM.getValue(ForsakenMagic.id(vice + "_shard"));
+    }
+
+    static <T extends Item> DeferredItem<T> tab(DeferredItem<T> item) {
+        TAB_ITEMS.add(item);
+        return item;
+    }
+
+    static void register(IEventBus bus) {
+        FMBlocks.init();
+        FMBlocks.register(bus);
+        ITEMS.register(bus);
+        RODS.register(bus);
+        CAPS.register(bus);
+        TABS.register(bus);
+    }
+}

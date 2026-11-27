@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "rootsclassic"
+    }
+  ],
+  "category": "casters_gauntlet:casters_gauntlet",
+  "name": "research.forsakenmagic.inlay_wildwood.title",
+  "parents": [
+    "casters_gauntlet:inlay_greatwood",
+    "forsakenmagic:rod_wildwood"
+  ],
+  "column": -4,
+  "row": 4,
+  "icons": [
+    "forsakenmagic:magic_circuit_inlay_wildwood"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.inlay_wildwood.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "casters_gauntlet:casters_gauntlet",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.inlay_wildwood.stage_0",
+      "recipes": [
+        "forsakenmagic:gauntlet/magic_circuit_inlay/wildwood"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

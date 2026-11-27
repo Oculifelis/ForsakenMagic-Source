@@ -1,0 +1,9 @@
+{
+  "color": 16761294,
+  "components": [
+    "thaumaturge:humanus",
+    "thaumaturge:desiderium"
+  ],
+  "tag": "luxuria",
+  "texture": "forsakenmagic:textures/aspects/luxuria.png"
+}

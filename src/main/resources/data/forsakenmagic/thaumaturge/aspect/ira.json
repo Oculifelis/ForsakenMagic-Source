@@ -1,0 +1,9 @@
+{
+  "color": 8848388,
+  "components": [
+    "thaumaturge:aversio",
+    "thaumaturge:ignis"
+  ],
+  "tag": "ira",
+  "texture": "forsakenmagic:textures/aspects/ira.png"
+}

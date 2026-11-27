@@ -1,0 +1,71 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturgictinkerer"
+    }
+  ],
+  "values": {
+    "forsakenmagic:wrath": {
+      "value": {
+        "perditio": 6,
+        "ignis": 6
+      },
+      "required": false
+    },
+    "forsakenmagic:cluster": {
+      "value": {
+        "ignis": 5,
+        "terra": 5,
+        "ordo": 5
+      },
+      "required": false
+    },
+    "forsakenmagic:greedy": {
+      "value": {
+        "perditio": 50,
+        "terra": 30,
+        "ordo": 20
+      },
+      "required": false
+    },
+    "forsakenmagic:educational": {
+      "value": {
+        "aer": 10,
+        "ignis": 10,
+        "aqua": 10,
+        "terra": 10,
+        "ordo": 15,
+        "perditio": 15
+      },
+      "required": false
+    },
+    "forsakenmagic:consuming": {
+      "value": {
+        "perditio": 10
+      },
+      "required": false
+    },
+    "forsakenmagic:corrupting": {
+      "value": {
+        "perditio": 20,
+        "ignis": 15,
+        "terra": 10
+      },
+      "required": false
+    },
+    "forsakenmagic:voidtouched": {
+      "value": {
+        "perditio": 70
+      },
+      "required": false
+    },
+    "forsakenmagic:impact": {
+      "value": {
+        "perditio": 30,
+        "terra": 30
+      },
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_blood_staff.title",
+  "parents": [
+    "forsakenmagic:rod_blood",
+    "thaumaturge:staves"
+  ],
+  "column": 0,
+  "row": 6,
+  "icons": [
+    "forsakenmagic:staff_rod_blood"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_blood_staff.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_blood_staff.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/staff_rod_blood",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_blood_staff",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_blood_staff",
+        "forsakenmagic:arcane/staff_rod_blood_evilcraft"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 7
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 6
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "spiky"
+  ]
+}

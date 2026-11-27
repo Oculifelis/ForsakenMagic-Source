@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "alexsmobs:seagull",
+      "required": false
+    },
+    {
+      "id": "undergarden:muncher",
+      "required": false
+    },
+    {
+      "id": "betternether:flying_pig",
+      "required": false
+    },
+    {
+      "id": "betterend:end_slime",
+      "required": false
+    },
+    {
+      "id": "netherex:mogus",
+      "required": false
+    }
+  ]
+}

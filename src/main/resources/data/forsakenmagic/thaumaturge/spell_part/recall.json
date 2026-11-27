@@ -1,0 +1,28 @@
+{
+  "aspect": "forsakenmagic:desidia",
+  "behavior": {
+    "type": "forsakenmagic:recall",
+    "speed": 0.8,
+    "speed_per_power": 0.3,
+    "max_speed": 3.0,
+    "lift": 0.35,
+    "affects_players": true,
+    "sound": "minecraft:entity.fishing_bobber.retrieve"
+  },
+  "color": 7377072,
+  "complexity": 2,
+  "fx": "thaumaturge:gust",
+  "icon": "forsakenmagic:textures/foci/recall.png",
+  "research": {
+    "entry": "forsakenmagic:focus_recall"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

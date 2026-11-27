@@ -1,0 +1,91 @@
+{
+  "values": [
+    "#c:bosses",
+    "minecraft:elder_guardian",
+    "minecraft:warden",
+    {
+      "id": "occultism:marid_unbound",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_elder_guardian",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_warden",
+      "required": false
+    },
+    {
+      "id": "witchery:lilith",
+      "required": false
+    },
+    {
+      "id": "witchery:baba_yaga",
+      "required": false
+    },
+    {
+      "id": "witchery:horned_huntsman",
+      "required": false
+    },
+    {
+      "id": "witchery:death",
+      "required": false
+    },
+    {
+      "id": "aerialhell:lilith",
+      "required": false
+    },
+    {
+      "id": "aerialhell:lunatic_priest",
+      "required": false
+    },
+    {
+      "id": "aerialhell:mud_cycle_mage",
+      "required": false
+    },
+    {
+      "id": "aerialhell:chained_god",
+      "required": false
+    },
+    {
+      "id": "voidscape:voids_wrath",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:void_worm",
+      "required": false
+    },
+    {
+      "id": "iceandfire:fire_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:ice_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:lightning_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dread_lich",
+      "required": false
+    },
+    {
+      "id": "iceandfire:hydra",
+      "required": false
+    },
+    {
+      "id": "iceandfire:gorgon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:sea_serpent",
+      "required": false
+    },
+    {
+      "id": "betternether:naga",
+      "required": false
+    }
+  ]
+}

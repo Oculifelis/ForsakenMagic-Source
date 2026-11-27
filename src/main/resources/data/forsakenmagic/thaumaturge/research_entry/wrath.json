@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.wrath.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:infusion_enchantment"
+  ],
+  "column": -4,
+  "row": -4,
+  "icons": [
+    "forsakenmagic:textures/research/wrath.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.wrath.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.wrath.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/enchant_wrath"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forsakenmagic:ira",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

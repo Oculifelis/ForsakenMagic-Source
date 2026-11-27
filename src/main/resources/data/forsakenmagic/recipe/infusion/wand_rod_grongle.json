@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    }
+  ],
+  "catalyst": "#undergarden:grongle_logs",
+  "components": [
+    "undergarden:regalium_crystal",
+    "undergarden:cloggrum_ingot",
+    "undergarden:utheric_shard",
+    "thaumaturge:salis_mundus",
+    "undergarden:regalium_crystal",
+    "undergarden:cloggrum_ingot",
+    "undergarden:ditchbulb_paste",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_grongle"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_grongle"
+  }
+}

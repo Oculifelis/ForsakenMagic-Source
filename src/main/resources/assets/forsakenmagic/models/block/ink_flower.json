@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "forsakenmagic:block/ink_flower"
+  },
+  "render_type": "minecraft:cutout"
+}

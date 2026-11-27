@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:morph_pickaxe",
+    "forsakenmagic:morph_sword",
+    "forsakenmagic:morph_shovel",
+    "forsakenmagic:morph_axe"
+  ]
+}

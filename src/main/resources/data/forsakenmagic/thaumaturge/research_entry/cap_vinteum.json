@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.cap_vinteum.title",
+  "parents": [
+    "forsakenmagic:rod_witchwood",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": -2,
+  "row": 6,
+  "icons": [
+    "forsakenmagic:wand_cap_vinteum"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.cap_vinteum.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.cap_vinteum.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_vinteum"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

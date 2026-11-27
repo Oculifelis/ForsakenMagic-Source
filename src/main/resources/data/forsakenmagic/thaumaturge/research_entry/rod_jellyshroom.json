@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_jellyshroom.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:rod_silverwood",
+    "thaumaturge:infusion"
+  ],
+  "column": -8,
+  "row": 14,
+  "icons": [
+    "forsakenmagic:wand_rod_jellyshroom"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_jellyshroom.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_jellyshroom.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_rod_jellyshroom",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_jellyshroom",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_jellyshroom"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

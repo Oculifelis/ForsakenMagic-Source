@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "rootsclassic:elderberry",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:blackcurrant",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:redcurrant",
+      "required": false
+    },
+    {
+      "id": "rootsclassic:whitecurrant",
+      "required": false
+    }
+  ]
+}

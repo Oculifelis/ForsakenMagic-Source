@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "iceandfire:sapphire_gem",
+      "required": false
+    },
+    {
+      "id": "iceandfire:fire_dragon_heart",
+      "required": false
+    },
+    {
+      "id": "iceandfire:ice_dragon_heart",
+      "required": false
+    },
+    {
+      "id": "iceandfire:lightning_dragon_heart",
+      "required": false
+    }
+  ]
+}

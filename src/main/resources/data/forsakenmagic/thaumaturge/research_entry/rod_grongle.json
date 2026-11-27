@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.rod_grongle.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:rod_silverwood",
+    "thaumaturge:infusion"
+  ],
+  "column": -4,
+  "row": 8,
+  "icons": [
+    "forsakenmagic:wand_rod_grongle"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.rod_grongle.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.rod_grongle.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_rod_grongle",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_grongle",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_grongle"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    }
+  ],
+  "complexity": 2
+}

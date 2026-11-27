@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="WTFPL"
+
+[[mods]]
+modId="forsakenmagic_checks"
+version="1.0"
+displayName="ForbiddenMagic development checks"
+authors="Oculifelis"
+
+[[dependencies.forsakenmagic_checks]]
+modId="forsakenmagic"
+type="required"
+versionRange="[0.11.3,)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="forsakenmagic_checks.mixins.json"

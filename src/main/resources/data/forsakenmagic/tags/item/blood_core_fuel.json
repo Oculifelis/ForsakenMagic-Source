@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "voidscape:ichor",
+      "required": false
+    },
+    {
+      "id": "undergarden:blood_globule",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:blood_sac",
+      "required": false
+    },
+    {
+      "id": "evilcraft:condensed_blood",
+      "required": false
+    }
+  ]
+}

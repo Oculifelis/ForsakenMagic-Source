@@ -1,0 +1,41 @@
+package com.forsakenmagic;
+
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.forsakenmagic.wand.PartRules;
+import com.leclowndu93150.thaumaturge.api.wands.WandCap;
+import com.leclowndu93150.thaumaturge.api.wands.WandRod;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
+
+/** Tables FM kept in Config, as datapack data maps (data/forsakenmagic/data_maps/...). */
+public final class FMDataMaps {
+    /**
+     * FM Config.spawnerMobs: the mobs a Wrath Cage can spawn (and a Diabolist Fork can imprint), each with the essentia
+     * that fuels it best. Synced so the mob crystal's tooltip can show it.
+     */
+    public static final DataMapType<EntityType<?>, ResourceKey<IAspect>> CAGE_ASPECT = DataMapType.builder(ForsakenMagic.id("cage_aspect"),
+                    Registries.ENTITY_TYPE, ResourceKey.codec(IAspect.REGISTRY_KEY))
+            .synced(ResourceKey.codec(IAspect.REGISTRY_KEY), false)
+            .build();
+
+    public static final DataMapType<WandRod, PartRules.Rod> CORE_RULES = DataMapType.builder(ForsakenMagic.id("core_rules"),
+            WandRod.REGISTRY_KEY, PartRules.Rod.CODEC).synced(PartRules.Rod.CODEC, false).build();
+    public static final DataMapType<WandCap, PartRules.Cap> CAP_RULES = DataMapType.builder(ForsakenMagic.id("cap_rules"),
+            WandCap.REGISTRY_KEY, PartRules.Cap.CODEC).synced(PartRules.Cap.CODEC, false).build();
+
+    private FMDataMaps() {
+    }
+
+    static void register(IEventBus bus) {
+        bus.addListener((RegisterDataMapTypesEvent e) -> {
+            e.register(CAGE_ASPECT);
+            e.register(CORE_RULES);
+            e.register(CAP_RULES);
+        });
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PartRules::reload);
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:magic_circuit_inlay_blood",
+    "forsakenmagic:magic_circuit_inlay_infernal",
+    "forsakenmagic:magic_circuit_inlay_wildwood",
+    "forsakenmagic:magic_circuit_inlay_dragonbone",
+    "forsakenmagic:magic_circuit_inlay_rubeus"
+  ]
+}

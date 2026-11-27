@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 14
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": "iceandfire:dragonbone",
+  "components": [
+    "iceandfire:fire_dragon_blood",
+    "iceandfire:dragonbone",
+    "iceandfire:ice_dragon_blood",
+    "thaumaturge:salis_mundus",
+    "iceandfire:lightning_dragon_blood",
+    "iceandfire:dragonbone"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:rod_dragonbone"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_dragonbone"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "amount": 2.0,
+  "random_sequence": "forsakenmagic:trade_set/heretic/level_2",
+  "trades": [
+    "forsakenmagic:heretic/gluttony_shards",
+    "forsakenmagic:heretic/glowstone"
+  ]
+}

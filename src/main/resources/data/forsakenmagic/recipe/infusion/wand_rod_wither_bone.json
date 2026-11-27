@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:bones/wither"
+      }
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 10
+    },
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 6
+    }
+  ],
+  "catalyst": "minecraft:wither_skeleton_skull",
+  "components": [
+    "#c:bones/wither",
+    "minecraft:wither_rose",
+    "#c:bones/wither",
+    "thaumaturge:salis_mundus",
+    "#c:bones/wither",
+    "minecraft:bone_meal"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_wither_bone"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_wither_bone"
+  }
+}

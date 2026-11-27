@@ -1,0 +1,38 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.emerald_nugget.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics"
+  ],
+  "column": 4,
+  "row": -2,
+  "icons": [
+    "forsakenmagic:emerald_nugget"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.emerald_nugget.stage_0"
+    },
+    {
+      "text": "research.forsakenmagic.emerald_nugget.stage_1",
+      "recipes": [
+        "forsakenmagic:emerald_from_nuggets",
+        "forsakenmagic:emerald_nuggets"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "round"
+  ]
+}

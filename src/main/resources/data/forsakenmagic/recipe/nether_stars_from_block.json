@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "forsakenmagic:star_block"
+  ],
+  "result": {
+    "id": "minecraft:nether_star",
+    "count": 9
+  }
+}

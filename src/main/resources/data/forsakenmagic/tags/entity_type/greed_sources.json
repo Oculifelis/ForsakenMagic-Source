@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "twilightforest:kobold",
+      "required": false
+    },
+    {
+      "id": "aether_ii:mimic",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:raccoon",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:crow",
+      "required": false
+    },
+    {
+      "id": "undergarden:stoneborn",
+      "required": false
+    },
+    {
+      "id": "iceandfire:pixie",
+      "required": false
+    }
+  ]
+}
