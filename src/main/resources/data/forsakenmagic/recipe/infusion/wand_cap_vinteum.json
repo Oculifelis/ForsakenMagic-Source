@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsmagicalegacy"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_silver_inert",
+  "components": [
+    "arsmagicalegacy:vinteum_dust",
+    "arsmagicalegacy:vinteum_dust",
+    "arsmagicalegacy:vinteum_dust"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "forsakenmagic:cap_vinteum"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_vinteum"
+  }
+}

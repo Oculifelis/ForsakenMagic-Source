@@ -1,0 +1,27 @@
+{
+  "aspect": "forsakenmagic:superbia",
+  "behavior": {
+    "type": "forsakenmagic:decoy",
+    "radius": 8.0,
+    "radius_per_power": 3.0,
+    "max_mobs": 12,
+    "glow_ticks": 120,
+    "sound": "minecraft:entity.evoker.prepare_attack"
+  },
+  "color": 14729280,
+  "complexity": 3,
+  "fx": "thaumaturge:ward",
+  "icon": "forsakenmagic:textures/foci/decoy.png",
+  "research": {
+    "entry": "forsakenmagic:focus_decoy"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

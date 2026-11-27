@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsmagicalegacy"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 4
+    }
+  ],
+  "key": {
+    "B": "forsakenmagic:wand_rod_witchwood",
+    "D": "arsmagicalegacy:arcane_compound"
+  },
+  "pattern": [
+    "  D",
+    " B ",
+    "B  "
+  ],
+  "research": {
+    "entry": "forsakenmagic:rod_witchwood_staff",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:staff_rod_witchwood"
+  },
+  "vis": 30
+}

@@ -1,0 +1,9 @@
+{
+  "color": 13999174,
+  "components": [
+    "thaumaturge:desiderium",
+    "thaumaturge:vacuos"
+  ],
+  "tag": "gula",
+  "texture": "forsakenmagic:textures/aspects/gula.png"
+}

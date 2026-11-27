@@ -1,0 +1,22 @@
+{
+  "gauntlet.casters_gauntlet.rod.gauntlet_blood": "Blood",
+  "gauntlet.casters_gauntlet.rod.gauntlet_dragonbone": "Dragonbone",
+  "gauntlet.casters_gauntlet.rod.gauntlet_infernal": "Infernal",
+  "gauntlet.casters_gauntlet.rod.gauntlet_rubeus": "Rubeus",
+  "gauntlet.casters_gauntlet.rod.gauntlet_wildwood": "Wildwood",
+  "item.forsakenmagic.magic_circuit_inlay_blood": "Blood Magic Circuit Inlay",
+  "item.forsakenmagic.magic_circuit_inlay_dragonbone": "Dragonbone Magic Circuit Inlay",
+  "item.forsakenmagic.magic_circuit_inlay_infernal": "Infernal Magic Circuit Inlay",
+  "item.forsakenmagic.magic_circuit_inlay_rubeus": "Rubeus Magic Circuit Inlay",
+  "item.forsakenmagic.magic_circuit_inlay_wildwood": "Wildwood Magic Circuit Inlay",
+  "research.forsakenmagic.inlay_blood.stage_0": "A blood core cut down into a circuit still drinks from its bearer.<BR>The blood inlay refills the gauntlet the same way a blood core refills a wand, from the soul network or else from health.",
+  "research.forsakenmagic.inlay_blood.title": "Blood Circuit Inlay",
+  "research.forsakenmagic.inlay_dragonbone.stage_0": "Dragonbone burns dragon parts for vis in a circuit as it does in a wand.<BR>The dragonbone inlay eats dragon parts from the inventory, each for its own primal, like the dragonbone core.",
+  "research.forsakenmagic.inlay_dragonbone.title": "Dragonbone Circuit Inlay",
+  "research.forsakenmagic.inlay_infernal.stage_0": "Nether heat runs through the circuit as well as through a wand.<BR>The infernal inlay refills in the Nether, always keeps some ignis, and puts out fire and wither on its bearer like the infernal core.",
+  "research.forsakenmagic.inlay_infernal.title": "Infernal Circuit Inlay",
+  "research.forsakenmagic.inlay_rubeus.stage_0": "Rubeus evens out whatever vis it holds, in a circuit or in a wand.<BR>The rubeus inlay slowly moves vis from its fullest primal to its emptiest, like the rubeus core.",
+  "research.forsakenmagic.inlay_rubeus.title": "Rubeus Circuit Inlay",
+  "research.forsakenmagic.inlay_wildwood.stage_0": "Wildwood keeps its appetite for herbs when worked into a circuit.<BR>The wildwood inlay eats Roots herbs from the inventory, each for its own primal, like the wildwood core.",
+  "research.forsakenmagic.inlay_wildwood.title": "Wildwood Circuit Inlay"
+}

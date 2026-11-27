@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 8
+    }
+  ],
+  "catalyst": "#occultism:otherworld_logs",
+  "components": [
+    "occultism:otherworld_essence",
+    "occultism:spirit_attuned_gem",
+    "occultism:demons_dream_essence",
+    "thaumaturge:salis_mundus",
+    "occultism:otherworld_essence",
+    "occultism:spirit_attuned_gem",
+    "occultism:demons_dream_essence",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:rod_otherworld"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_otherworld"
+  }
+}

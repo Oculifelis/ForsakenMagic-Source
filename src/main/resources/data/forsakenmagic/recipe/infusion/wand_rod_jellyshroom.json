@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 6
+    }
+  ],
+  "catalyst": "betterend:jellyshroom_log",
+  "components": [
+    "betterend:gelatine",
+    "betterend:ender_shard",
+    "betterend:gelatine",
+    "thaumaturge:salis_mundus",
+    "betterend:gelatine",
+    "betterend:enchanted_membrane"
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forsakenmagic:rod_jellyshroom"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_jellyshroom"
+  }
+}

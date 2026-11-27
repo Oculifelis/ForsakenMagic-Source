@@ -1,0 +1,38 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 6
+    }
+  ],
+  "catalyst": "forsakenmagic:wand_rod_blood",
+  "components": [
+    "thaumaturge:salis_mundus",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:aqua"
+        }
+      },
+      "items": "thaumaturge:essentia_crystal"
+    },
+    "minecraft:string"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:inlay_blood"
+  },
+  "result": {
+    "id": "forsakenmagic:magic_circuit_inlay_blood"
+  }
+}

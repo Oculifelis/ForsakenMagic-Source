@@ -1,0 +1,9 @@
+{
+  "amount": 2.0,
+  "random_sequence": "forsakenmagic:trade_set/heretic/level_1",
+  "trades": [
+    "forsakenmagic:heretic/greed_shards",
+    "forsakenmagic:heretic/lust_shards",
+    "forsakenmagic:heretic/wrath_shards"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "ingredients": [
+    "thaumaturge:scribing_tools",
+    "#c:dyes/black",
+    "thaumaturge:crystal_aqua",
+    "thaumaturge:crystal_ordo",
+    "thaumaturge:crystal_perditio"
+  ],
+  "research": {
+    "entry": "forsakenmagic:crystalwell"
+  },
+  "result": {
+    "id": "forsakenmagic:crystalwell"
+  },
+  "vis": 20
+}

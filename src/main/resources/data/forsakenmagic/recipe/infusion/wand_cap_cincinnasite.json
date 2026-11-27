@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betternether"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_thaumium_inert",
+  "components": [
+    "betternether:cincinnasite_ingot",
+    "betternether:cincinnasite_ingot",
+    "betternether:cincinnasite_ingot"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_cincinnasite"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_cincinnasite"
+  }
+}

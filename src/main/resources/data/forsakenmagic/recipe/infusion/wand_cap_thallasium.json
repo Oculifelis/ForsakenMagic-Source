@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_thaumium_inert",
+  "components": [
+    "betterend:thallasium_ingot",
+    "betterend:thallasium_ingot",
+    "betterend:thallasium_ingot"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_thallasium"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_thallasium"
+  }
+}

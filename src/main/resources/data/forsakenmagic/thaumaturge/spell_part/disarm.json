@@ -1,0 +1,27 @@
+{
+  "aspect": "thaumaturge:instrumentum",
+  "behavior": {
+    "type": "forsakenmagic:disarm",
+    "chance": 0.4,
+    "chance_per_power": 0.2,
+    "affects_players": true,
+    "pickup_delay": 40,
+    "sound": "minecraft:entity.item.break"
+  },
+  "color": 12098154,
+  "complexity": 3,
+  "fx": "thaumaturge:gust",
+  "icon": "forsakenmagic:textures/foci/disarm.png",
+  "research": {
+    "entry": "forsakenmagic:focus_disarm"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

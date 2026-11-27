@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "forsakenmagic:block/taint_log_top",
+    "side": "forsakenmagic:block/taint_log"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "forsakenmagic:emerald_nugget"
+  },
+  "result": {
+    "id": "minecraft:emerald",
+    "count": 1
+  }
+}

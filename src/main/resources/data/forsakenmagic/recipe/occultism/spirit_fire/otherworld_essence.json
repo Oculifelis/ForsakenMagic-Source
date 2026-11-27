@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:spirit_fire",
+  "ingredient": "forsakenmagic:envy_shard",
+  "result": {
+    "id": "occultism:otherworld_essence"
+  }
+}

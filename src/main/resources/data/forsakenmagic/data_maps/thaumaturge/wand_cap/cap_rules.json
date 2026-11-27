@@ -1,0 +1,138 @@
+{
+  "values": {
+    "forsakenmagic:volucite": {
+      "base": 0.9,
+      "special": 0.8,
+      "aspects": [
+        "thaumaturge:aer"
+      ],
+      "craft_cost": 6
+    },
+    "forsakenmagic:utherium": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    },
+    "forsakenmagic:zanite": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6,
+      "charge_aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:voidic": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 8
+    },
+    "forsakenmagic:arsonist": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    },
+    "forsakenmagic:lunatic": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 7
+    },
+    "forsakenmagic:shadow": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    },
+    "forsakenmagic:cincinnasite": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    },
+    "forsakenmagic:terminite": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 7
+    },
+    "forsakenmagic:thallasium": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    },
+    "forsakenmagic:luminous": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 7
+    },
+    "forsakenmagic:sunstone": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    },
+    "forsakenmagic:aeternium": {
+      "base": 0.85,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 9
+    },
+    "forsakenmagic:dragonsteel_fire": {
+      "base": 0.8,
+      "special": 0.6,
+      "aspects": [
+        "thaumaturge:ignis"
+      ],
+      "craft_cost": 10
+    },
+    "forsakenmagic:dragonsteel_ice": {
+      "base": 0.8,
+      "special": 0.6,
+      "aspects": [
+        "thaumaturge:aqua"
+      ],
+      "craft_cost": 10
+    },
+    "forsakenmagic:dragonsteel_lightning": {
+      "base": 0.8,
+      "special": 0.6,
+      "aspects": [
+        "thaumaturge:aer"
+      ],
+      "craft_cost": 10
+    },
+    "forsakenmagic:iesnium": {
+      "base": 0.9,
+      "special": 0.8,
+      "aspects": [
+        "thaumaturge:perditio"
+      ],
+      "craft_cost": 7
+    },
+    "forsakenmagic:alchemical": {
+      "base": 0.9,
+      "special": 0.8,
+      "aspects": [
+        "thaumaturge:aqua"
+      ],
+      "craft_cost": 7
+    },
+    "forsakenmagic:vinteum": {
+      "base": 0.9,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    }
+  }
+}

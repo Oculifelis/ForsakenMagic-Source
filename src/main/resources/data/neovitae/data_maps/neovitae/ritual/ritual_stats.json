@@ -1,0 +1,9 @@
+{
+  "values": {
+    "forsakenmagic:sanity": {
+      "activation_cost": 20000,
+      "refresh_cost": 15000,
+      "refresh_time": 600
+    }
+  }
+}

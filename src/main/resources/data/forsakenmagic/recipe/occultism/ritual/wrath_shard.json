@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:ritual",
+  "ritual_type": "occultism:craft",
+  "activation_item": "occultism:book_of_binding_bound_afrit",
+  "pentacle_id": "occultism:craft_afrit",
+  "duration": 120,
+  "ingredients": [
+    "minecraft:blaze_powder",
+    "minecraft:magma_cream",
+    "minecraft:fire_charge",
+    "minecraft:ghast_tear"
+  ],
+  "result": {
+    "id": "forsakenmagic:wrath_shard",
+    "count": 2
+  },
+  "ritual_dummy": {
+    "id": "occultism:ritual_dummy/custom_ritual_craft"
+  }
+}

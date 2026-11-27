@@ -1,0 +1,2003 @@
+{
+  "values": {
+    "minecraft:bat": "thaumaturge:volatus",
+    "minecraft:blaze": "thaumaturge:ignis",
+    "minecraft:cave_spider": "thaumaturge:perditio",
+    "minecraft:chicken": "thaumaturge:volatus",
+    "minecraft:cow": "thaumaturge:bestia",
+    "minecraft:creeper": "thaumaturge:ignis",
+    "minecraft:enderman": "thaumaturge:alienis",
+    "minecraft:ghast": "forsakenmagic:infernus",
+    "minecraft:horse": "thaumaturge:bestia",
+    "minecraft:magma_cube": "thaumaturge:ignis",
+    "minecraft:mooshroom": "thaumaturge:herba",
+    "minecraft:ocelot": "thaumaturge:bestia",
+    "minecraft:pig": "thaumaturge:bestia",
+    "minecraft:sheep": "thaumaturge:fabrico",
+    "minecraft:silverfish": "thaumaturge:bestia",
+    "minecraft:skeleton": "thaumaturge:mortuus",
+    "minecraft:slime": "thaumaturge:aqua",
+    "minecraft:spider": "thaumaturge:fabrico",
+    "minecraft:squid": "thaumaturge:sensus",
+    "minecraft:villager": "thaumaturge:desiderium",
+    "minecraft:witch": "thaumaturge:praecantatio",
+    "minecraft:wolf": "thaumaturge:bestia",
+    "minecraft:zombie": "thaumaturge:humanus",
+    "minecraft:zombified_piglin": "thaumaturge:desiderium",
+    "thaumaturge:brainy_zombie": "thaumaturge:cognitio",
+    "thaumaturge:cultist_cleric": "thaumaturge:alienis",
+    "thaumaturge:cultist_knight": "thaumaturge:alienis",
+    "thaumaturge:eldritch_crab": "thaumaturge:alienis",
+    "thaumaturge:eldritch_guardian": "thaumaturge:alienis",
+    "thaumaturge:firebat": "thaumaturge:ignis",
+    "thaumaturge:giant_brainy_zombie": "thaumaturge:cognitio",
+    "thaumaturge:inhabited_zombie": "thaumaturge:alienis",
+    "thaumaturge:pech": "thaumaturge:desiderium",
+    "thaumaturge:taint_crawler": "thaumaturge:vitium",
+    "thaumaturge:taint_swarm": "thaumaturge:vitium",
+    "thaumaturge:thaumic_slime": "thaumaturge:vitium",
+    "thaumaturge:wisp": "thaumaturge:auram",
+    "occultism:afrit_unbound": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "occultism:marid_unbound": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "occultism:possessed_enderman": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ],
+      "value": "thaumaturge:alienis"
+    },
+    "occultism:possessed_ghast": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "occultism"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "witchery:demon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "witchery:imp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": "forsakenmagic:ira"
+    },
+    "witchery:owl": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "witchery:hobgoblin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": "thaumaturge:desiderium"
+    },
+    "witchery:spectre": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "witchery:banshee": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "witchery:werewolf": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "witchery:mandrake": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "twilightforest:boar": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "twilightforest:bighorn_sheep": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:fabrico"
+    },
+    "twilightforest:deer": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "twilightforest:redcap": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "twilightforest:swarm_spider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:fabrico"
+    },
+    "twilightforest:skeleton_druid": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:mortuus"
+    },
+    "twilightforest:hostile_wolf": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "twilightforest:wraith": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "twilightforest:hedge_spider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:fabrico"
+    },
+    "twilightforest:penguin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "twilightforest:tiny_bird": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "twilightforest:squirrel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "twilightforest:dwarf_rabbit": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "twilightforest:raven": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "twilightforest:kobold": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:desiderium"
+    },
+    "twilightforest:mosquito_swarm": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "forsakenmagic:gula"
+    },
+    "twilightforest:death_tome": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:cognitio"
+    },
+    "twilightforest:minotaur": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "twilightforest:minoshroom": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "twilightforest:fire_beetle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:ignis"
+    },
+    "twilightforest:slime_beetle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "twilightforest:pinch_beetle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "forsakenmagic:luxuria"
+    },
+    "twilightforest:maze_slime": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "twilightforest:mist_wolf": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "twilightforest:king_spider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "forsakenmagic:superbia"
+    },
+    "twilightforest:carminite_ghastling": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "twilightforest:carminite_ghastguard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "twilightforest:carminite_golem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "twilightforest:towerwood_borer": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:praecantatio"
+    },
+    "twilightforest:upper_goblin_knight": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "twilightforest:lower_goblin_knight": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "twilightforest:helmet_crab": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "twilightforest:knight_phantom": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "twilightforest:yeti": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:gelum"
+    },
+    "twilightforest:winter_wolf": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "twilightforest"
+        }
+      ],
+      "value": "thaumaturge:gelum"
+    },
+    "evilcraft:werewolf": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "evilcraft"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "evilcraft:netherfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "evilcraft"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "evilcraft:poisonous_libelle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "evilcraft"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "evilcraft:vengeance_spirit": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "evilcraft"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "aerialhell:crystal_golem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:vitreus"
+    },
+    "aerialhell:crystal_slime": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:vitreus"
+    },
+    "aerialhell:crystal_spider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:vitreus"
+    },
+    "aerialhell:fire_spirit": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:ignis"
+    },
+    "aerialhell:ice_spirit": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:gelum"
+    },
+    "aerialhell:electro_spirit": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:potentia"
+    },
+    "aerialhell:evil_cow": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "forsakenmagic:ira"
+    },
+    "aerialhell:hell_spider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "aerialhell:shadow_spider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:tenebrae"
+    },
+    "aerialhell:shadow_troll": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:tenebrae"
+    },
+    "aerialhell:mummy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:mortuus"
+    },
+    "aerialhell:kodama": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "aerialhell:stellar_ent": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "aerialhell:verdigris_zombie": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "aerialhell:torn_spirit": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "aerialhell:fat_phantom": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aerialhell:slime_pirate": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "aerialhell:venomous_snake": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aerialhell:gliding_turtle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aerialhell:stellar_boar": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aerialhell:stellar_chicken": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aerialhell:flying_jellyfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "aerialhell:mud_soldier": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:terra"
+    },
+    "aerialhell:forest_caterpillar": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aerialhell:crystal_caterpillar": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:vitreus"
+    },
+    "aerialhell:sandy_sheep": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aerialhell:cortinarius_cow": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "aerialhell:shroomboom": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aerialhell"
+        }
+      ],
+      "value": "thaumaturge:perditio"
+    },
+    "undergarden:dweller": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "undergarden:gloomper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "undergarden:rotling": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:vitium"
+    },
+    "undergarden:rotwalker": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:vitium"
+    },
+    "undergarden:rotbeast": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:vitium"
+    },
+    "undergarden:nargoyle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:tenebrae"
+    },
+    "undergarden:muncher": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "forsakenmagic:gula"
+    },
+    "undergarden:brute": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "undergarden:stoneborn": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:terra"
+    },
+    "undergarden:scintling": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:lux"
+    },
+    "undergarden:gwib": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "undergarden:gwibling": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "undergarden:mog": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "undergarden:smog_mog": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:perditio"
+    },
+    "undergarden:sploogie": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "undergarden:forgotten": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "undergarden:denizen": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undergarden"
+        }
+      ],
+      "value": "thaumaturge:humanus"
+    },
+    "voidscape:voidling": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "voidscape"
+        }
+      ],
+      "value": "thaumaturge:vacuos"
+    },
+    "voidscape:corrupted_pawn": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "voidscape"
+        }
+      ],
+      "value": "forsakenmagic:ira"
+    },
+    "rootsclassic:phantom_skeleton": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "rootsclassic"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "alexsmobs:grizzly_bear": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:bison": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:moose": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:gazelle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:motus"
+    },
+    "alexsmobs:kangaroo": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:emu": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:roadrunner": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:motus"
+    },
+    "alexsmobs:crocodile": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:alligator_snapping_turtle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:rattlesnake": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:anaconda": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:komodo_dragon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:tiger": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:snow_leopard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:gelum"
+    },
+    "alexsmobs:gorilla": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:elephant": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:rhinoceros": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:raccoon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:desiderium"
+    },
+    "alexsmobs:skunk": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:perditio"
+    },
+    "alexsmobs:crow": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "alexsmobs:bald_eagle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "alexsmobs:seagull": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:gula"
+    },
+    "alexsmobs:hummingbird": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "alexsmobs:toucan": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "alexsmobs:shoebill": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "alexsmobs:cockroach": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:centipede_head": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:dropbear": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:ira"
+    },
+    "alexsmobs:tasmanian_devil": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:ira"
+    },
+    "alexsmobs:maned_wolf": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "alexsmobs:warped_toad": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "alexsmobs:crimson_mosquito": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "alexsmobs:warped_mosco": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "alexsmobs:laviathan": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "alexsmobs:stradpole": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "alexsmobs:straddler": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "alexsmobs:soul_vulture": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "alexsmobs:endergrade": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:alienis"
+    },
+    "alexsmobs:enderiophage": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:alienis"
+    },
+    "alexsmobs:cosmaw": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:alienis"
+    },
+    "alexsmobs:mimicube": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:alienis"
+    },
+    "alexsmobs:rocky_roller": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:terra"
+    },
+    "alexsmobs:bone_serpent": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "forsakenmagic:infernus"
+    },
+    "alexsmobs:underminer": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "alexsmobs:skelewag": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "alexsmobs:murmur": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "alexsmobs:spectre": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "alexsmobs:mungus": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "alexsmobs:bunfungus": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "alexsmobs:leafcutter_ant": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "alexsmobs:tarantula_hawk": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "alexsmobs:froststalker": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:gelum"
+    },
+    "alexsmobs:tusklin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "conjurer_illager:conjurer": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "conjurer_illager"
+        }
+      ],
+      "value": "thaumaturge:praecantatio"
+    },
+    "aether_ii:aerbunny": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aether_ii:moa": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aether_ii:phyg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aether_ii:flying_cow": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aether_ii:sheepuff": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aether_ii:cockatrice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aether_ii:zephyr": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:aer"
+    },
+    "aether_ii:tempest": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:aer"
+    },
+    "aether_ii:blue_swet": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "aether_ii:golden_swet": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "aether_ii:aechor_plant": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "aether_ii:carrion_sprout": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "aether_ii:skyroot_lizard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aether_ii:prismallard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "aether_ii:highfields_kirrid": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aether_ii:magnetic_kirrid": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "aether_ii:arctic_kirrid": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:gelum"
+    },
+    "aether_ii:highfields_burrukai": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aether_ii:magnetic_burrukai": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "aether_ii:arctic_burrukai": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:gelum"
+    },
+    "aether_ii:highfields_taegore": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aether_ii:magnetic_taegore": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:metallum"
+    },
+    "aether_ii:arctic_taegore": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:gelum"
+    },
+    "aether_ii:skephid": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "aether_ii:glitterwing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:lux"
+    },
+    "aether_ii:shroudwing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:tenebrae"
+    },
+    "aether_ii:mimic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:desiderium"
+    },
+    "aether_ii:arkenium_taluton": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:machina"
+    },
+    "aether_ii:gravitite_taluton": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:machina"
+    },
+    "aether_ii:bladeshroom_hunter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "aether_ii"
+        }
+      ],
+      "value": "thaumaturge:aversio"
+    },
+    "betternether:firefly": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betternether"
+        }
+      ],
+      "value": "thaumaturge:lux"
+    },
+    "betternether:flying_pig": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betternether"
+        }
+      ],
+      "value": "forsakenmagic:gula"
+    },
+    "betternether:hydrogen_jellyfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betternether"
+        }
+      ],
+      "value": "thaumaturge:aer"
+    },
+    "betternether:jungle_skeleton": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betternether"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "betternether:naga": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betternether"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "betternether:skull": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betternether"
+        }
+      ],
+      "value": "thaumaturge:mortuus"
+    },
+    "betterend:cubozoa": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betterend"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "betterend:dragonfly": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betterend"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "betterend:end_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betterend"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "betterend:end_slime": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betterend"
+        }
+      ],
+      "value": "thaumaturge:alienis"
+    },
+    "betterend:shadow_walker": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betterend"
+        }
+      ],
+      "value": "thaumaturge:tenebrae"
+    },
+    "betterend:silk_moth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "betterend"
+        }
+      ],
+      "value": "thaumaturge:fabrico"
+    },
+    "netherex:flaemoth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "netherex"
+        }
+      ],
+      "value": "thaumaturge:ignis"
+    },
+    "netherex:mogus": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "netherex"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "netherex:salamander": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "netherex"
+        }
+      ],
+      "value": "thaumaturge:ignis"
+    },
+    "netherex:spinout": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "netherex"
+        }
+      ],
+      "value": "thaumaturge:mortuus"
+    },
+    "netherex:wisp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "netherex"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "iceandfire:amphithere": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "iceandfire:cockatrice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:bestia"
+    },
+    "iceandfire:cyclops": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:humanus"
+    },
+    "iceandfire:deathworm": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:terra"
+    },
+    "iceandfire:dread_beast": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "iceandfire:dread_ghoul": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "iceandfire:dread_knight": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "iceandfire:dread_scuttler": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "iceandfire:dread_thrall": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:exanimis"
+    },
+    "iceandfire:ghost": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:spiritus"
+    },
+    "iceandfire:hippocampus": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "iceandfire:hippogryph": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "iceandfire:pixie": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:desiderium"
+    },
+    "iceandfire:siren": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:aqua"
+    },
+    "iceandfire:stymphalian_bird": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:volatus"
+    },
+    "iceandfire:troll": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": "thaumaturge:terra"
+    },
+    "arsmagicalegacy:dryad": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "arsmagicalegacy"
+        }
+      ],
+      "value": "thaumaturge:herba"
+    },
+    "arsmagicalegacy:mana_creeper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "arsmagicalegacy"
+        }
+      ],
+      "value": "thaumaturge:praecantatio"
+    }
+  }
+}

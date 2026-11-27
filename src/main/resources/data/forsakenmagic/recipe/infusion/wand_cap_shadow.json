@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aerialhell"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_thaumium_inert",
+  "components": [
+    "aerialhell:shadow_crystal",
+    "aerialhell:shadow_crystal",
+    "aerialhell:shadow_crystal"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_shadow"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_shadow"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "rune": "tenebrae"
+    },
+    {
+      "pos": [
+        4,
+        2,
+        0
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        4,
+        3,
+        0
+      ],
+      "rune": "tenebrae"
+    },
+    {
+      "pos": [
+        4,
+        4,
+        0
+      ],
+      "rune": "air"
+    },
+    {
+      "pos": [
+        4,
+        4,
+        1
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        4,
+        4,
+        -1
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        3,
+        4,
+        0
+      ],
+      "rune": "fire"
+    },
+    {
+      "pos": [
+        -4,
+        1,
+        0
+      ],
+      "rune": "tenebrae"
+    },
+    {
+      "pos": [
+        -4,
+        2,
+        0
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        -4,
+        3,
+        0
+      ],
+      "rune": "tenebrae"
+    },
+    {
+      "pos": [
+        -4,
+        4,
+        0
+      ],
+      "rune": "air"
+    },
+    {
+      "pos": [
+        -4,
+        4,
+        -1
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        -4,
+        4,
+        1
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        -3,
+        4,
+        0
+      ],
+      "rune": "fire"
+    },
+    {
+      "pos": [
+        0,
+        1,
+        4
+      ],
+      "rune": "tenebrae"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        4
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        0,
+        3,
+        4
+      ],
+      "rune": "tenebrae"
+    },
+    {
+      "pos": [
+        0,
+        4,
+        4
+      ],
+      "rune": "air"
+    },
+    {
+      "pos": [
+        1,
+        4,
+        4
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        -1,
+        4,
+        4
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        0,
+        4,
+        3
+      ],
+      "rune": "fire"
+    },
+    {
+      "pos": [
+        0,
+        1,
+        -4
+      ],
+      "rune": "tenebrae"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        -4
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        0,
+        3,
+        -4
+      ],
+      "rune": "tenebrae"
+    },
+    {
+      "pos": [
+        0,
+        4,
+        -4
+      ],
+      "rune": "air"
+    },
+    {
+      "pos": [
+        -1,
+        4,
+        -4
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        1,
+        4,
+        -4
+      ],
+      "rune": "earth"
+    },
+    {
+      "pos": [
+        0,
+        4,
+        -3
+      ],
+      "rune": "fire"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "forsakenmagic:block/stripped_taint_log_top",
+    "side": "forsakenmagic:block/stripped_taint_log"
+  }
+}

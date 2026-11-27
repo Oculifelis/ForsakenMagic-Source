@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "neovitae:array",
+  "addedinput": "neovitae:reagent_binding",
+  "baseinput": "forsakenmagic:crystalwell",
+  "output": {
+    "id": "forsakenmagic:boundwell"
+  },
+  "texture": "neovitae:textures/models/alchemyarrays/defaultarray.png"
+}

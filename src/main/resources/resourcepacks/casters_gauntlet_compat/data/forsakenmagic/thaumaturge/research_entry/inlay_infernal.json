@@ -1,0 +1,46 @@
+{
+  "category": "casters_gauntlet:casters_gauntlet",
+  "name": "research.forsakenmagic.inlay_infernal.title",
+  "parents": [
+    "casters_gauntlet:inlay_greatwood",
+    "forsakenmagic:rod_infernal"
+  ],
+  "column": -5,
+  "row": 4,
+  "icons": [
+    "forsakenmagic:magic_circuit_inlay_infernal"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.inlay_infernal.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "casters_gauntlet:casters_gauntlet",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.inlay_infernal.stage_0",
+      "recipes": [
+        "forsakenmagic:gauntlet/magic_circuit_inlay/infernal"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

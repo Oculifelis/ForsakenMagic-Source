@@ -1,0 +1,9 @@
+{
+  "color": 16711680,
+  "components": [
+    "thaumaturge:ignis",
+    "thaumaturge:praecantatio"
+  ],
+  "tag": "infernus",
+  "texture": "forsakenmagic:textures/aspects/infernus.png"
+}

@@ -1,0 +1,12 @@
+{
+  "values": {
+    "forsakenmagic:volucite": {
+      "base": 0.75,
+      "special": 0.25,
+      "aspects": [
+        "thaumaturge:terra"
+      ],
+      "craft_cost": 2
+    }
+  }
+}

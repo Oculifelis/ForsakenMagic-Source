@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_thaumium_inert",
+  "components": [
+    "betterend:terminite_ingot",
+    "betterend:terminite_ingot",
+    "betterend:terminite_ingot"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_terminite"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_terminite"
+  }
+}

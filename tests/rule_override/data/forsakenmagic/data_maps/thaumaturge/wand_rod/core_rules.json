@@ -1,0 +1,27 @@
+{
+  "values": {
+    "forsakenmagic:smogstem": {
+      "capacity": 71,
+      "craft_cost": 3,
+      "aspects": [
+        "thaumaturge:aqua"
+      ]
+    },
+    "forsakenmagic:stellar": {
+      "capacity": 120,
+      "craft_cost": 10,
+      "aspects": [
+        "thaumaturge:ordo"
+      ],
+      "dimension_namespaces": [
+        "minecraft"
+      ]
+    },
+    "forsakenmagic:rowan": {
+      "capacity": 60,
+      "craft_cost": 4,
+      "aspects": [],
+      "passive": "thaumaturge:terra"
+    }
+  }
+}

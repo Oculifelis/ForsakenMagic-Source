@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    }
+  ],
+  "key": {
+    "L": "#witchery:hawthorn_logs"
+  },
+  "pattern": [
+    " L",
+    "L "
+  ],
+  "research": {
+    "entry": "forsakenmagic:rods_witchery",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_hawthorn"
+  },
+  "vis": 4
+}

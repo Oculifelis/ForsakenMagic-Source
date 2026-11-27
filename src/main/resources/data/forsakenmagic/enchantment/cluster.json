@@ -1,0 +1,64 @@
+{
+  "description": {
+    "translate": "enchantment.forsakenmagic.cluster"
+  },
+  "supported_items": "#forsakenmagic:enchantable/morph_pickaxe",
+  "weight": 2,
+  "max_level": 4,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "forsakenmagic:ore_clusters": {
+      "chance": {
+        "type": "minecraft:linear",
+        "base": 0.275,
+        "per_level_above_first": 0.075
+      },
+      "conversions": [
+        {
+          "from": "c:raw_materials/iron",
+          "to": "thaumaturge:cluster_iron"
+        },
+        {
+          "from": "c:raw_materials/copper",
+          "to": "thaumaturge:cluster_copper"
+        },
+        {
+          "from": "c:raw_materials/gold",
+          "to": "thaumaturge:cluster_gold"
+        },
+        {
+          "from": "c:raw_materials/cinnabar",
+          "to": "thaumaturge:cluster_cinnabar"
+        },
+        {
+          "from": "c:raw_materials/lead",
+          "to": "thaumaturge:cluster_lead"
+        },
+        {
+          "from": "c:raw_materials/silver",
+          "to": "thaumaturge:cluster_silver"
+        },
+        {
+          "from": "c:raw_materials/tin",
+          "to": "thaumaturge:cluster_tin"
+        },
+        {
+          "from": "c:gems/quartz",
+          "to": "thaumaturge:cluster_quartz"
+        }
+      ]
+    }
+  },
+  "exclusive_set": "#forsakenmagic:exclusive_set/cluster"
+}

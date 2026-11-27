@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "neovitae:flask_effect",
+  "baseDuration": 1200,
+  "effect": "forsakenmagic:blood_seal",
+  "input": [
+    "neovitae:simple_catalyst",
+    "forsakenmagic:tainted_blood_shard"
+  ],
+  "syphon": 500,
+  "ticks": 200,
+  "upgradeLevel": 1
+}

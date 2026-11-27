@@ -1,0 +1,177 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    // Local copies of the jars installed in the Simply NeoForged instance (not committed, see libs/README.md).
+    implementation files('libs/thaumaturge-26.1.2-NeoForge-1.1.0.jar')
+    // JEI is optional: compat/FMJeiPlugin only loads when JEI finds it.
+    compileOnly files('libs/jei-26.1.2-common-api-29.47.0.111.jar')
+    // Caster's Gauntlet (All Rights Reserved): compile-only for the optional compat, never shipped or committed.
+    compileOnly files('libs/casters_gauntlet-26.1.2-1.2.1.jar')
+    // Optional: Neo Vitae stands in for Blood Magic. Only touched from compat.NeoVitaeCompat when the mod is loaded.
+    compileOnly files('libs/neovitae-26.1.2-1.1.49.jar')
+    runtimeOnly files('libs/neovitae-26.1.2-1.1.49.jar')
+    runtimeOnly files('libs/modonomicon-26.1.2-neoforge-2.20.0.jar')
+    // Optional: Ars Magica Legacy stands in for Ars Magica 2. Only touched from compat.ArsMagicaCompat when it is loaded.
+    compileOnly files('libs/arsmagicalegacy-26.1.2-1.7.1.jar')
+    // Loaded in the dev server only, so the boot test exercises the Ars Magica recipes and mana hook.
+    runtimeOnly files('libs/arsmagicalegacy-26.1.2-1.7.1.jar')
+    runtimeOnly files('libs/geckolib-neoforge-26.1.2-5.5.2.jar')
+    runtimeOnly files('libs/patchouli-neoforge-26.1-94.jar')
+    runtimeOnly files('libs/curios-neoforge-15.0.0+26.1.2.jar')
+    runtimeOnly files('libs/lithostitched-1.8.1-neoforge-26.1.jar')
+    // Optional: Occultism and Witchery compat is all data plus registry lookups by id, so neither is on the compile
+    // classpath. Both load in the dev server for the boot test; ORG_GRADLE_PROJECT_fm_bare=1 boots without them.
+    // A fix jar for the test run only, e.g. ORG_GRADLE_PROJECT_fm_extra=H:/AI_MC_Modding/Sutura/build/libs/sutura-0.1.9.jar
+    if (project.hasProperty('fm_extra')) {
+        runtimeOnly files(project.property('fm_extra').toString())
+    }
+    if (!project.hasProperty('fm_bare')) {
+        runtimeOnly files('libs/occultism-26.1.2-neoforge-1.259.0.jar')
+        runtimeOnly files('libs/witchery-0.5.36-mc26.1.2.jar')
+        runtimeOnly files('libs/kotlinforforge-6.4.0-all.jar')
+        runtimeOnly files('libs/twilightforest-26.1.2-4.9.3817-universal.jar')
+        runtimeOnly files('libs/evilcraft-26.1.2-neoforge-1.2.108-1183.jar')
+        // EvilCraft's display stand recipe gives a null item for an empty grid, which crashes Thaumaturge's aspect index
+        // on the first server tick. Sutura (the pack's fix mod) patches both; the pack runs it too.
+        runtimeOnly files('libs/sutura-0.1.9.jar')
+        runtimeOnly files('libs/cyclopscore-26.1.2-neoforge-1.31.3-1207.jar')
+        runtimeOnly files('libs/thaumaturgictinkerer-26.1.2-1.0.0.jar')
+        runtimeOnly files('libs/aerialhell-0.7.8_neoforge26.1.2.jar')
+        runtimeOnly files('libs/the_undergarden-26.1.2-0.9.8.jar')
+        runtimeOnly files('libs/voidscape-26.1.2-1.10.654.jar')
+        runtimeOnly files('libs/rootsclassic-26.1.2-1.6.7.jar')
+        runtimeOnly files('libs/alexsmobsneoforge-26.1-1.3.2.jar')
+        runtimeOnly files('libs/citadelneoforge-26.1-1.2.0.jar')
+        runtimeOnly files('libs/conjurer_illager-26.1.2-1.2.0.jar')
+        runtimeOnly files('libs/structure_gel-26.1.2-2.22.0.jar')
+        runtimeOnly files('libs/aether_ii-26.1.2-alpha.4.1-neoforge.jar')
+        // Phase 9 (0.11.0). BetterNether and BetterEnd need WorldWeaver, which is not on this machine: not run here.
+        runtimeOnly files('libs/NetherEx-neoforge-26.1.2-1.2.4.jar')
+        runtimeOnly files('libs/TerraBlender-neoforge-26.1.2-26.1.2.0.3.jar')
+        runtimeOnly files('libs/ResourcefulConfig-4.0.1.jar')
+        runtimeOnly files('libs/iceandfire-2.2-beta.4.jar')
+        runtimeOnly files('libs/uranus-3.0-alpha.1.jar')
+        runtimeOnly files('libs/jupiter-2.4.3-26.1.2-universal.jar')
+        runtimeOnly files('libs/reliquary-26.1.2-2.0.94.1582.jar')
+        runtimeOnly files('libs/Apotheosis-26.1.2-9.1.0.jar')
+        runtimeOnly files('libs/Placebo-26.1.2-10.0.2.jar')
+        runtimeOnly files('libs/ApothicAttributes-26.1.2-3.1.0.jar')
+        runtimeOnly files('libs/ApothicEnchanting-26.1.2-2.1.0.jar')
+        runtimeOnly files('libs/ApothicSpawners-26.1.2-2.0.1.jar')
+        runtimeOnly files('libs/hauntedharvest-26.1.2-4.0.3-neoforge.jar')
+        runtimeOnly files('libs/moonlight-26.1.2-4.1.1-neoforge.jar')
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client')
+            jvmArgument '-Xmx3G'
+        }
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+            programArgument '--nogui'
+            systemProperty 'forsakenmagic.selftest', 'true'
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', ''
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version        : minecraft_version,
+            minecraft_version_range  : minecraft_version_range,
+            neo_version              : neo_version,
+            mod_id                   : mod_id,
+            mod_name                 : mod_name,
+            mod_license              : mod_license,
+            mod_version              : mod_version,
+            thaumaturge_version_range: thaumaturge_version_range,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Development checks have their own mod and output; the ordinary jar contains main only.
+sourceSets {
+    verification {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += output + compileClasspath + sourceSets.main.runtimeClasspath
+    }
+}
+neoForge.addModdingDependenciesTo(sourceSets.verification)
+def checkedMod = neoForge.mods.getByName(mod_id)
+def checksMod = neoForge.mods.create('forsakenmagic_checks') {
+    sourceSet sourceSets.verification
+}
+neoForge.runs {
+    client {
+        loadedMods = [checkedMod]
+    }
+    server {
+        loadedMods = [checkedMod]
+    }
+    gameTestServer {
+        type = 'gameTestServer'
+        gameDirectory = project.file('run/verification-gametest')
+        loadedMods = [checkedMod, checksMod]
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'forsakenmagic_checks'
+        systemProperty 'forsakenmagic.selftest', 'true'
+        jvmArgument '-Xmx4G'
+        jvmArgument '-XX:ActiveProcessorCount=4'
+    }
+    verificationClient {
+        client()
+        gameDirectory = project.file('run/verification-client')
+        loadedMods = [checkedMod, checksMod]
+        systemProperty 'oculifelis.checks.client', 'forsakenmagic'
+        systemProperty 'oculifelis.checks.expectedDirectory', project.file('run/verification-client').absolutePath
+        jvmArgument '-Xmx6G'
+        jvmArgument '-XX:ActiveProcessorCount=6'
+    }
+}
+
+if (project.hasProperty('parttests')) {
+    ext.wandTestRoot = file('tests')
+    sourceSets.main.java.srcDir new File(wandTestRoot, 'java')
+    sourceSets.main.java.srcDir 'src/parttest/java'
+    apply from: new File(wandTestRoot, 'pack-tests.gradle')
+}

@@ -1,0 +1,28 @@
+{
+  "description": {
+    "translate": "enchantment.forsakenmagic.educational"
+  },
+  "supported_items": "#minecraft:enchantable/sharp_weapon",
+  "weight": 2,
+  "max_level": 5,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "forsakenmagic:bonus_experience": {
+      "type": "minecraft:linear",
+      "base": 3,
+      "per_level_above_first": 3
+    }
+  },
+  "exclusive_set": "#forsakenmagic:exclusive_set/looting"
+}

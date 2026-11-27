@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "voidscape"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_thaumium_inert",
+  "components": [
+    "voidscape:voidic_crystal",
+    "voidscape:voidic_crystal",
+    "voidscape:voidic_crystal"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:cap_voidic"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_voidic"
+  }
+}

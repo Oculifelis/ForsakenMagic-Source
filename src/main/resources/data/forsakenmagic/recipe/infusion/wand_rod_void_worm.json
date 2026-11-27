@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 10
+    }
+  ],
+  "catalyst": "alexsmobs:void_worm_mandible",
+  "components": [
+    "alexsmobs:void_worm_eye",
+    "alexsmobs:void_worm_beak",
+    "alexsmobs:ender_residue",
+    "thaumaturge:salis_mundus",
+    "alexsmobs:capsid",
+    "alexsmobs:ender_residue",
+    "forsakenmagic:pride_shard",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "forsakenmagic:rod_void_worm"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_void_worm"
+  }
+}

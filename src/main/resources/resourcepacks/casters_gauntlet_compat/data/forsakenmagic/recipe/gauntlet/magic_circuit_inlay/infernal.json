@@ -1,0 +1,38 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 6
+    }
+  ],
+  "catalyst": "forsakenmagic:wand_rod_infernal",
+  "components": [
+    "thaumaturge:salis_mundus",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ignis"
+        }
+      },
+      "items": "thaumaturge:essentia_crystal"
+    },
+    "minecraft:string"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:inlay_infernal"
+  },
+  "result": {
+    "id": "forsakenmagic:magic_circuit_inlay_infernal"
+  }
+}

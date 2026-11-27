@@ -1,0 +1,26 @@
+{
+  "type": "neoforge:add_table",
+  "table": "forsakenmagic:shards/silverfish_emerald",
+  "conditions": [
+    {
+      "condition": "minecraft:killed_by_player"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "minecraft:silverfish"
+      }
+    },
+    {
+      "condition": "minecraft:random_chance_with_enchanted_bonus",
+      "enchantment": "minecraft:looting",
+      "unenchanted_chance": 0.02857142857142857,
+      "enchanted_chance": {
+        "type": "minecraft:linear",
+        "base": 0.07142857142857142,
+        "per_level_above_first": 0.04285714285714286
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#forsakenmagic:taint_logs"
+  ],
+  "result": {
+    "id": "forsakenmagic:taint_planks",
+    "count": 4
+  }
+}

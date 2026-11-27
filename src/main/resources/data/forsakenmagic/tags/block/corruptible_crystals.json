@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "thaumaturge:crystal_aer",
+    "thaumaturge:crystal_aqua",
+    "thaumaturge:crystal_ignis",
+    "thaumaturge:crystal_ordo",
+    "thaumaturge:crystal_perditio",
+    "thaumaturge:crystal_terra",
+    "thaumaturge:crystal_vitium"
+  ]
+}

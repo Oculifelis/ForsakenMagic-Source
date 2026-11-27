@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": "#twilightforest:time_logs",
+  "components": [
+    "twilightforest:time_log_core",
+    "minecraft:clock",
+    "twilightforest:carminite",
+    "thaumaturge:salis_mundus",
+    "minecraft:clock",
+    "twilightforest:carminite"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rods_trees_of_power"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_time"
+  }
+}

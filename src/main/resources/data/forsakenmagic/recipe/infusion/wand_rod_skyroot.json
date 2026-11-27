@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether_ii"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 4
+    }
+  ],
+  "catalyst": "#aether_ii:skyroot_logs",
+  "components": [
+    "aether_ii:ambrosium_shard",
+    "aether_ii:zanite_gemstone",
+    "aether_ii:golden_amber",
+    "thaumaturge:salis_mundus",
+    "aether_ii:ambrosium_shard",
+    "aether_ii:zanite_gemstone",
+    "aether_ii:aechor_petal",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:rod_skyroot"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_skyroot"
+  }
+}

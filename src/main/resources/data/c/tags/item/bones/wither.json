@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:wither_bones",
+      "required": false
+    },
+    {
+      "id": "#forge:bones/wither",
+      "required": false
+    },
+    {
+      "id": "#forge:wither_bones",
+      "required": false
+    },
+    {
+      "id": "netherex:wither_bone",
+      "required": false
+    },
+    {
+      "id": "architects_palette:withered_bone",
+      "required": false
+    },
+    {
+      "id": "iceandfire:witherbone",
+      "required": false
+    },
+    {
+      "id": "bhc:wither_bone",
+      "required": false
+    },
+    {
+      "id": "eternalnether:withered_bone",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_bone",
+      "required": false
+    },
+    {
+      "id": "mna:witherbone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:necrotic_bone",
+      "required": false
+    }
+  ]
+}

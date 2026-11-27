@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betternether"
+    }
+  ],
+  "category": "casters_gauntlet:casters_gauntlet",
+  "name": "research.forsakenmagic.inlay_rubeus.title",
+  "parents": [
+    "casters_gauntlet:inlay_greatwood",
+    "forsakenmagic:rod_rubeus"
+  ],
+  "column": -2,
+  "row": 4,
+  "icons": [
+    "forsakenmagic:magic_circuit_inlay_rubeus"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.inlay_rubeus.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "casters_gauntlet:casters_gauntlet",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.inlay_rubeus.stage_0",
+      "recipes": [
+        "forsakenmagic:gauntlet/magic_circuit_inlay/rubeus"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

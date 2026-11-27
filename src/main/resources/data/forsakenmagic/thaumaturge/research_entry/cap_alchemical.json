@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.cap_alchemical.title",
+  "parents": [
+    "forsakenmagic:rod_blood"
+  ],
+  "column": 2,
+  "row": 4,
+  "icons": [
+    "forsakenmagic:wand_cap_alchemical"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.cap_alchemical.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.cap_alchemical.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_alchemical",
+        "forsakenmagic:infusion/wand_cap_alchemical_evilcraft"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

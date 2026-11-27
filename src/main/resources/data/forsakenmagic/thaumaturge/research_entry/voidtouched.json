@@ -1,0 +1,51 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.voidtouched.title",
+  "parents": [
+    "forsakenmagic:morph_tools",
+    "thaumaturge:base_eldritch"
+  ],
+  "column": 0,
+  "row": -6,
+  "icons": [
+    "forsakenmagic:textures/research/voidtouched.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.voidtouched.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.voidtouched.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/enchant_voidtouched"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "forsakenmagic:invidia",
+      "amount": 4
+    }
+  ],
+  "complexity": 3
+}

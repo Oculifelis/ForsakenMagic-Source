@@ -1,0 +1,47 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.focus_decoy.title",
+  "parents": [
+    "forsakenmagic:focus_hellblink"
+  ],
+  "column": -6,
+  "row": -8,
+  "icons": [
+    "focus:forsakenmagic:decoy"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.focus_decoy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.focus_decoy.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "forsakenmagic:superbia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

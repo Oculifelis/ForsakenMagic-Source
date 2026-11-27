@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "forsakenmagic:star_block",
+    "count": 1
+  }
+}

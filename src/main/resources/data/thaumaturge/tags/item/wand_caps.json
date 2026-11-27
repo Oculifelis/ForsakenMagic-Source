@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:wand_cap_alchemical",
+    "forsakenmagic:wand_cap_vinteum",
+    "forsakenmagic:wand_cap_iesnium",
+    "forsakenmagic:wand_cap_volucite",
+    "forsakenmagic:wand_cap_utherium",
+    "forsakenmagic:wand_cap_voidic",
+    "forsakenmagic:wand_cap_zanite",
+    "forsakenmagic:wand_cap_arsonist",
+    "forsakenmagic:wand_cap_lunatic",
+    "forsakenmagic:wand_cap_shadow",
+    "forsakenmagic:wand_cap_cincinnasite",
+    "forsakenmagic:wand_cap_terminite",
+    "forsakenmagic:wand_cap_thallasium",
+    "forsakenmagic:wand_cap_aeternium",
+    "forsakenmagic:wand_cap_dragonsteel_fire",
+    "forsakenmagic:wand_cap_dragonsteel_ice",
+    "forsakenmagic:wand_cap_dragonsteel_lightning",
+    "forsakenmagic:wand_cap_luminous",
+    "forsakenmagic:wand_cap_sunstone"
+  ]
+}

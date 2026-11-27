@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "forsakenmagic:ink_flower"
+  ],
+  "result": {
+    "id": "forsakenmagic:black_ink",
+    "count": 2
+  }
+}

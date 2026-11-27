@@ -1,0 +1,20 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": {
+      "type": "minecraft:uniform",
+      "min": 10.0,
+      "max": 16.0
+    }
+  },
+  "gives": {
+    "id": "minecraft:wither_skeleton_skull"
+  },
+  "max_uses": 3.0,
+  "xp": 30.0,
+  "reputation_discount": 0.05,
+  "additional_wants": {
+    "id": "minecraft:skeleton_skull",
+    "count": 1.0
+  }
+}
