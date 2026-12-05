@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
@@ -95,9 +96,9 @@ public final class FMVillagers {
         @Override
         public MerchantOffer getOffer(Entity trader, RandomSource random) {
             JsonObject wants = GsonHelper.getAsJsonObject(json, "wants");
-            ItemCost cost = cost(wants, random);
+            ItemCost cost = cost(wants, trader, random);
             Optional<ItemCost> extra = json.has("additional_wants")
-                    ? Optional.of(cost(GsonHelper.getAsJsonObject(json, "additional_wants"), random)) : Optional.empty();
+                    ? Optional.of(cost(GsonHelper.getAsJsonObject(json, "additional_wants"), trader, random)) : Optional.empty();
             JsonObject gives = GsonHelper.getAsJsonObject(json, "gives").deepCopy();
             int count = gives.has("count") ? number(gives.get("count"), random) : 1;
             if (json.has("given_item_modifiers")) {
@@ -118,10 +119,17 @@ public final class FMVillagers {
                     Math.round(GsonHelper.getAsFloat(json, "xp", 1)), GsonHelper.getAsFloat(json, "reputation_discount", 0.05F));
         }
 
-        private static ItemCost cost(JsonObject o, RandomSource random) {
+        private static ItemCost cost(JsonObject o, Entity trader, RandomSource random) {
             Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(o, "id")));
             int count = o.has("count") ? number(o.get("count"), random) : 1;
-            return new ItemCost(item, Math.max(1, count));
+            DataComponentPredicate predicate = DataComponentPredicate.EMPTY;
+            if (o.has("components")) {
+                predicate = DataComponentPredicate.CODEC
+                        .parse(RegistryOps.create(JsonOps.INSTANCE, trader.registryAccess()), o.get("components"))
+                        .resultOrPartial(err -> LOGGER.warn("Bad heretic trade cost components: {}", err))
+                        .orElse(DataComponentPredicate.EMPTY);
+            }
+            return new ItemCost(item.builtInRegistryHolder(), Math.max(1, count), predicate);
         }
 
         /** A plain number, or a constant or uniform number provider. */

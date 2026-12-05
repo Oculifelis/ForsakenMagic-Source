@@ -1,6 +1,7 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="${mod_license}"
+issueTrackerURL="https://github.com/Oculifelis/ForsakenMagic-Source/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -178,6 +179,13 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
 
 [[dependencies.${mod_id}]]
     modId="hauntedharvest"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="botania"
     type="optional"
     versionRange="[0,)"
     ordering="AFTER"

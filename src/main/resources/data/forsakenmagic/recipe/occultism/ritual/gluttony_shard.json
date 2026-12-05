@@ -27,8 +27,13 @@
     }
   ],
   "result": {
-    "id": "forsakenmagic:gluttony_shard",
-    "count": 2
+    "id": "thaumaturge:essentia_crystal",
+    "count": 2,
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "forsakenmagic:gula"
+      }
+    }
   },
   "ritual_dummy": {
     "id": "occultism:ritual_dummy/custom_ritual_craft"

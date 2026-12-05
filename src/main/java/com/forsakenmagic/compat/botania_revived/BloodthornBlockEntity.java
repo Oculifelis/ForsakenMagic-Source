@@ -14,6 +14,8 @@ import velrondevs.botania.api.block_entity.RadiusDescriptor;
 
 /** FM SubTileBloodthorn: weakens every mob in range that is not weak already, for mana per mob. A redstone signal stops it. */
 public final class BloodthornBlockEntity extends FunctionalFlowerBlockEntity {
+    private int ticks;
+
     public BloodthornBlockEntity(BlockPos pos, BlockState state) {
         super(BotaniaContent.BLOODTHORN_BE.get(), pos, state);
     }
@@ -21,15 +23,17 @@ public final class BloodthornBlockEntity extends FunctionalFlowerBlockEntity {
     @Override
     public void tickFlower() {
         super.tickFlower();
-        if (level == null || level.isClientSide() || redstoneSignal > 0) {
+        ticks++;
+        if (level == null || level.isClientSide() || redstoneSignal > 0 || ticks % 5 != 0) {
             return;
         }
         int range = (int) FMTuning.get("bloodthorn.range");
         int cost = (int) FMTuning.get("bloodthorn.mana_per_mob");
         BlockPos pos = getEffectivePos();
+        boolean spent = false;
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(range))) {
             if (getMana() < cost) {
-                return;
+                break;
             }
             if (entity instanceof Player || entity.hasEffect(MobEffects.WEAKNESS)) {
                 continue;
@@ -37,6 +41,10 @@ public final class BloodthornBlockEntity extends FunctionalFlowerBlockEntity {
             entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (int) FMTuning.get("bloodthorn.weakness_ticks"),
                     (int) FMTuning.get("bloodthorn.weakness_amplifier")));
             addMana(-cost);
+            spent = true;
+        }
+        if (spent) {
+            setChanged();
         }
     }
 

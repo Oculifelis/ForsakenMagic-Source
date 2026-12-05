@@ -41,7 +41,7 @@ public final class HerbCore implements IWandRodOnUpdate {
             TagKey<Item> herbs = TagKey.create(Registries.ITEM,
                     ForsakenMagic.id("core_fuel/" + key + "/" + primal.location().getPath()));
             if (player.getAbilities().instabuild || FuelCore.takeOne(player, herbs)) {
-                WandVisHelper.addVis(wand, primal, Math.min(gain, room), true);
+                WandVisHelper.addRealVis(wand, primal, Math.min(gain * 100, room), true);
             }
         }
     }

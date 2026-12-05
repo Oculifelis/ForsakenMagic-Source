@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "forsakenmagic:wrath_shard"
+    }
+  ],
+  "result": {
+    "id": "thaumaturge:essentia_crystal",
+    "count": 1,
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "forsakenmagic:ira"
+      }
+    }
+  }
+}

@@ -687,10 +687,10 @@ public final class FMRegistry {
 
             p -> p.durability(100).rarity(Rarity.UNCOMMON)));
 
-    /** FM ItemPrimewell: scribing tools that never run dry (setDamage pinned to 0 there; unbreakable here). */
+    /** FM ItemPrimewell: scribing tools that never run dry. */
 
-    public static final DeferredItem<Item> PRIMEWELL = tab(item("primewell", Item::new,
-
+    public static final DeferredItem<com.forsakenmagic.item.PrimewellItem> PRIMEWELL = tab(item("primewell",
+            com.forsakenmagic.item.PrimewellItem::new,
             p -> p.durability(100).component(DataComponents.UNBREAKABLE, new Unbreakable(true)).rarity(Rarity.EPIC)));
 
     public static final DeferredItem<Item> RING_NUTRITION = tab(item("ring_nutrition", Item::new,
@@ -738,13 +738,19 @@ public final class FMRegistry {
 
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
-
             .title(Component.translatable("itemGroup.forsakenmagic"))
-
             .icon(() -> new ItemStack(SHARDS.get(0).get()))
-
-            .displayItems((params, out) -> TAB_ITEMS.forEach(i -> out.accept(i.get())))
-
+            .displayItems((params, out) -> {
+                params.holders().lookup(com.leclowndu93150.thaumaturge.api.aspect.IAspect.REGISTRY_KEY).ifPresent(reg -> {
+                    for (var key : List.of(com.forsakenmagic.event.FMEvents.IRA, com.forsakenmagic.event.FMEvents.INVIDIA,
+                            com.leclowndu93150.thaumaturge.api.aspect.TTAspects.VITIUM, com.forsakenmagic.event.FMEvents.SUPERBIA,
+                            com.forsakenmagic.event.FMEvents.LUXURIA, com.forsakenmagic.event.FMEvents.DESIDIA,
+                            com.forsakenmagic.event.FMEvents.DESIDERIUM, com.forsakenmagic.event.FMEvents.GULA)) {
+                        reg.get(key).ifPresent(h -> out.accept(com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess.create(h, 1)));
+                    }
+                });
+                TAB_ITEMS.forEach(i -> out.accept(i.get()));
+            })
             .build());
 
 

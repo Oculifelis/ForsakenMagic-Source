@@ -13,7 +13,21 @@
       "item": "neovitae:simple_catalyst"
     },
     {
-      "item": "forsakenmagic:tainted_blood_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:vitium"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:tainted_blood_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     }
   ],
   "syphon": 500,

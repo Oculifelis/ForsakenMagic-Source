@@ -35,13 +35,55 @@
       "item": "thaumaturge:ingot_void"
     },
     {
-      "item": "forsakenmagic:envy_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:invidia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:envy_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
-      "item": "forsakenmagic:envy_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:invidia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:envy_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
-      "item": "forsakenmagic:envy_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:invidia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:envy_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     }
   ],
   "instability": 8,

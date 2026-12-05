@@ -17,9 +17,16 @@
     "tag": "occultism:miners/diamond"
   },
   "result": {
-    "type": "occultism:weighted_tag",
-    "count": 1,
-    "tag": "forsakenmagic:occultism_miner/lust_shard",
+    "type": "occultism:weighted_item",
+    "stack": {
+      "id": "thaumaturge:essentia_crystal",
+      "count": 1,
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:luxuria"
+        }
+      }
+    },
     "weight": 40
   }
 }

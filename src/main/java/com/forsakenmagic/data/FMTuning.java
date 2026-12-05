@@ -206,12 +206,12 @@ public final class FMTuning {
             Map<String, Double> next = new LinkedHashMap<>();
             new java.util.TreeMap<>(files).forEach((file, json) -> {
                 if (!json.isJsonObject()) {
-                    ForsakenMagic.LOG.error("Forbidden tuning {}: not an object (skipped)", file);
+                    ForsakenMagic.LOG.error("Forsaken Magic tuning {}: not an object (skipped)", file);
                     return;
                 }
                 for (Map.Entry<String, JsonElement> group : json.getAsJsonObject().entrySet()) {
                     if (!group.getValue().isJsonObject()) {
-                        ForsakenMagic.LOG.error("Forbidden tuning {}: '{}' is not an object (skipped)", file, group.getKey());
+                        ForsakenMagic.LOG.error("Forsaken Magic tuning {}: '{}' is not an object (skipped)", file, group.getKey());
                         continue;
                     }
                     JsonObject g = group.getValue().getAsJsonObject();
@@ -219,12 +219,12 @@ public final class FMTuning {
                         String key = group.getKey() + "." + e.getKey();
                         Spec spec = DEFAULTS.get(key);
                         if (spec == null || !e.getValue().isJsonPrimitive() || !e.getValue().getAsJsonPrimitive().isNumber()) {
-                            ForsakenMagic.LOG.error("Forbidden tuning {}: unknown or non-numeric '{}' (skipped)", file, key);
+                            ForsakenMagic.LOG.error("Forsaken Magic tuning {}: unknown or non-numeric '{}' (skipped)", file, key);
                             continue;
                         }
                         double v = e.getValue().getAsDouble();
                         if (v < spec.min() || v > spec.max()) {
-                            ForsakenMagic.LOG.error("Forbidden tuning {}: '{}' = {} outside {}..{} (skipped)", file, key, v, spec.min(), spec.max());
+                            ForsakenMagic.LOG.error("Forsaken Magic tuning {}: '{}' = {} outside {}..{} (skipped)", file, key, v, spec.min(), spec.max());
                             continue;
                         }
                         next.put(key, v);
@@ -232,7 +232,7 @@ public final class FMTuning {
                 }
             });
             values = Map.copyOf(next);
-            ForsakenMagic.LOG.info("Forbidden tuning: {} files, {} values", files.size(), next.size());
+            ForsakenMagic.LOG.info("Forsaken Magic tuning: {} files, {} values", files.size(), next.size());
         }
     }
 }

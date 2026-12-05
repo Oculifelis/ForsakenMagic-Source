@@ -43,7 +43,21 @@
       "item": "alexsmobs:ender_residue"
     },
     {
-      "item": "forsakenmagic:pride_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:superbia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:pride_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
       "item": "thaumaturge:salis_mundus"

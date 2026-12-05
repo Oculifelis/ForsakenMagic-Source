@@ -28,7 +28,6 @@ public final class FMClient {
 
     @SubscribeEvent
     static void setup(FMLClientSetupEvent e) {
-        HiddenTestProbe.arm();
         e.enqueueWork(() -> ItemProperties.register(FMRegistry.MOB_CRYSTAL.get(), ForsakenMagic.id("filled"),
                 (stack, level, entity, seed) -> stack.has(FMComponents.MOB.get()) ? 1.0F : 0.0F));
     }

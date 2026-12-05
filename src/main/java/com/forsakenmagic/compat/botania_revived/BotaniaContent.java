@@ -65,7 +65,7 @@ public final class BotaniaContent {
 
     private static DeferredBlock<SpecialFlowerBlock> flower(String name, Holder<MobEffect> stew, int stewTicks,
             Supplier<BlockEntityType<? extends SpecialFlowerBlockEntity>> type) {
-        return BLOCKS.register(name, () -> new SpecialFlowerBlock(stew, stewTicks, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY), type));
+        return BLOCKS.register(name, () -> new SpecialFlowerBlock(stew, stewTicks, BlockBehaviour.Properties.ofLegacyCopy(Blocks.POPPY), type));
     }
 
     public static void register(IEventBus bus) {

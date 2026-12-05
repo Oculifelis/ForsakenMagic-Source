@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "#thaumaturge:taint_blocks",
     "thaumaturge:taint_crust",
     "thaumaturge:taint_soil",
     "thaumaturge:taint_fibre",

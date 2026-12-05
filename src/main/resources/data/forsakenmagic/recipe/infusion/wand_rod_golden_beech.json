@@ -31,7 +31,21 @@
       "item": "aerialhell:ruby"
     },
     {
-      "item": "forsakenmagic:greed_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:greed_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
       "item": "thaumaturge:salis_mundus"
@@ -43,7 +57,21 @@
       "item": "aerialhell:ruby"
     },
     {
-      "item": "forsakenmagic:greed_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:greed_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     }
   ],
   "instability": 3,

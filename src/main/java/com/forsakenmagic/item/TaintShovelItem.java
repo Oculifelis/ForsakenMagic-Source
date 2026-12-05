@@ -51,10 +51,12 @@ public class TaintShovelItem extends ShovelItem {
         if (purified == 0) {
             return super.useOn(ctx);
         }
-        if (player != null) {
-            ctx.getItemInHand().hurtAndBreak(Math.min(purified, 15), player, LivingEntity.getSlotForHand(ctx.getHand()));
+        if (level instanceof ServerLevel) {
+            if (player != null) {
+                ctx.getItemInHand().hurtAndBreak(Math.min(purified, 15), player, LivingEntity.getSlotForHand(ctx.getHand()));
+            }
+            level.playSound(null, at, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.2F, 0.2F + level.getRandom().nextFloat() * 0.2F);
         }
-        level.playSound(null, at, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.2F, 0.2F + level.getRandom().nextFloat() * 0.2F);
         return InteractionResult.SUCCESS;
     }
 }

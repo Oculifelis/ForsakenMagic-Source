@@ -22,10 +22,38 @@
       "item": "thaumaturge:salis_mundus"
     },
     {
-      "item": "forsakenmagic:pride_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:superbia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:pride_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
-      "item": "forsakenmagic:pride_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:superbia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:pride_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
       "item": "minecraft:soul_sand"

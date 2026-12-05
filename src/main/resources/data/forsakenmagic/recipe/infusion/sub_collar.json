@@ -23,13 +23,55 @@
   },
   "components": [
     {
-      "item": "forsakenmagic:lust_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:luxuria"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:lust_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
-      "item": "forsakenmagic:lust_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:luxuria"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:lust_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
-      "item": "forsakenmagic:lust_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:luxuria"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:lust_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
       "item": "minecraft:lead"

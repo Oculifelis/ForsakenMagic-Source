@@ -26,19 +26,61 @@
       "item": "minecraft:quartz"
     },
     {
-      "item": "forsakenmagic:sloth_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:desidia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:sloth_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
       "item": "minecraft:quartz"
     },
     {
-      "item": "forsakenmagic:sloth_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:desidia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:sloth_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
       "item": "minecraft:quartz"
     },
     {
-      "item": "forsakenmagic:sloth_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:desidia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:sloth_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
       "item": "thaumaturge:focus_1"

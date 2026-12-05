@@ -44,7 +44,7 @@ public class RidingCropItem extends SwordItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (!(player.getVehicle() instanceof LivingEntity mount)) {
+        if (!(player.getVehicle() instanceof LivingEntity mount) || !mount.getType().builtInRegistryHolder().is(MOUNTS)) {
             return InteractionResultHolder.pass(player.getItemInHand(hand));
         }
         if (!level.isClientSide()) {

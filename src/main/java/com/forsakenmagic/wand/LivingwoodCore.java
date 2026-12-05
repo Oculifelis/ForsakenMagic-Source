@@ -33,7 +33,7 @@ public final class LivingwoodCore implements IWandRodOnUpdate {
         boolean cheap = cap == FMRegistry.CAP_MANASTEEL.get() || cap == FMRegistry.CAP_ELEMENTIUM.get();
         int mana = (int) FMTuning.get(cheap ? "livingwood_core.cheap_mana_per_vis" : "livingwood_core.mana_per_vis");
         int max = WandVisHelper.getMaxVis(wand);
-        for (ResourceKey<IAspect> primal : TTAspects.PRIMALS) {
+        for (ResourceKey<IAspect> primal : PartRules.rod(wand).aspects()) {
             if (WandVisHelper.getVis(wand, primal) >= max) {
                 continue;
             }

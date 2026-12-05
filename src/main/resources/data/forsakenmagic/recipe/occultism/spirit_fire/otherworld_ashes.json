@@ -7,7 +7,21 @@
   ],
   "type": "occultism:spirit_fire",
   "ingredient": {
-    "item": "forsakenmagic:taint_shard"
+    "children": [
+      {
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "thaumaturge:vitium"
+          }
+        },
+        "type": "neoforge:components"
+      },
+      {
+        "item": "forsakenmagic:taint_shard"
+      }
+    ],
+    "type": "neoforge:compound"
   },
   "result": {
     "id": "occultism:otherworld_ashes"

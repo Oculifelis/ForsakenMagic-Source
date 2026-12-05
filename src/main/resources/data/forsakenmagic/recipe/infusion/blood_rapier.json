@@ -22,10 +22,38 @@
       "item": "thaumaturge:taint_tendril"
     },
     {
-      "item": "forsakenmagic:wrath_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:ira"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:wrath_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
-      "item": "forsakenmagic:gluttony_shard"
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:gula"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:gluttony_shard"
+        }
+      ],
+      "type": "neoforge:compound"
     },
     {
       "item": "minecraft:feather"
