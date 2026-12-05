@@ -149,8 +149,9 @@ public final class FMCurioEvents {
             return;
         }
         BlockPos above = pos.above();
+        var knowledge = KnowledgeAccess.of(player);
         if (!level.isEmptyBlock(above) || !player.mayUseItemAt(above, Direction.UP, wand)
-                || !KnowledgeAccess.of(player).isResearchComplete(ForsakenMagic.id("hellfire"))) {
+                || knowledge == null || !knowledge.isResearchComplete(ForsakenMagic.id("hellfire"))) {
             return;
         }
         if (!WandVisHelper.drainOne(wand, player, TTAspects.IGNIS, (int) FMTuning.get("hellfire.ignis_cost"), false)) {

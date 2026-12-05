@@ -75,7 +75,7 @@ public class ArcaneCakeBlock extends Block {
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        level.setBlock(pos, state.setValue(BITES, state.getValue(BITES) - 1), Block.UPDATE_CLIENTS);
+        level.setBlock(pos, state.setValue(BITES, state.getValue(BITES) - 1), Block.UPDATE_ALL);
     }
 
     @Override

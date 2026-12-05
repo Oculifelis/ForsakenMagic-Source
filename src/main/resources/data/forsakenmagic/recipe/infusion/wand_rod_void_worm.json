@@ -28,7 +28,21 @@
     "thaumaturge:salis_mundus",
     "alexsmobs:capsid",
     "alexsmobs:ender_residue",
-    "forsakenmagic:pride_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:superbia"
+            }
+          }
+        },
+        "forsakenmagic:pride_shard"
+      ]
+    },
     "thaumaturge:salis_mundus"
   ],
   "instability": 5,

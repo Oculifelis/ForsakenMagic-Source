@@ -17,8 +17,13 @@
     "#c:gems/lapis"
   ],
   "result": {
-    "id": "forsakenmagic:greed_shard",
-    "count": 2
+    "id": "thaumaturge:essentia_crystal",
+    "count": 2,
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:desiderium"
+      }
+    }
   },
   "ritual_dummy": {
     "id": "occultism:ritual_dummy/custom_ritual_craft"

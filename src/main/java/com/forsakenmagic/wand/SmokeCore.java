@@ -59,7 +59,7 @@ public final class SmokeCore implements IWandRodOnUpdate {
         for (ResourceKey<IAspect> primal : aspects) {
             int room = ceiling - WandVisHelper.storedIn(wand, primal);
             if (room > 0) {
-                WandVisHelper.topUp(wand, primal, Math.min(sources, room), true);
+                WandVisHelper.topUpCentivis(wand, primal, Math.min(sources * 100, room), true);
             }
         }
     }

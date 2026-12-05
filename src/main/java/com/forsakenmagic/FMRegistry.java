@@ -13,6 +13,10 @@ import com.forsakenmagic.wand.RegionCore;
 import com.forsakenmagic.wand.ProfaneCore;
 import com.forsakenmagic.wand.TaintedCore;
 import com.forsakenmagic.wand.PartRules;
+import com.forsakenmagic.event.FMEvents;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess;
 import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWandCap;
@@ -25,6 +29,7 @@ import com.forsakenmagic.item.CrystalwellItem;
 import com.forsakenmagic.item.FMMaterials;
 import com.forsakenmagic.item.MobCrystalItem;
 import com.forsakenmagic.item.MorphTools;
+import com.forsakenmagic.item.PrimewellItem;
 import com.forsakenmagic.item.RidingCropItem;
 import com.forsakenmagic.item.SubCollarItem;
 import com.forsakenmagic.item.TaintShovelItem;
@@ -312,8 +317,8 @@ public final class FMRegistry {
     /** FM ItemCrystalwell: 100 uses of scribing tools that refill themselves. */
     public static final DeferredItem<CrystalwellItem> CRYSTALWELL = tab(ITEMS.registerItem("crystalwell", CrystalwellItem::new,
             p -> p.durability(100).rarity(Rarity.UNCOMMON)));
-    /** FM ItemPrimewell: scribing tools that never run dry (setDamage pinned to 0 there; unbreakable here). */
-    public static final DeferredItem<Item> PRIMEWELL = tab(ITEMS.registerItem("primewell", Item::new,
+    /** FM ItemPrimewell: scribing tools that never run dry. */
+    public static final DeferredItem<PrimewellItem> PRIMEWELL = tab(ITEMS.registerItem("primewell", PrimewellItem::new,
             p -> p.durability(100).component(DataComponents.UNBREAKABLE, Unit.INSTANCE).rarity(Rarity.EPIC)));
     public static final DeferredItem<Item> RING_NUTRITION = tab(ITEMS.registerItem("ring_nutrition", Item::new,
             p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
@@ -340,7 +345,15 @@ public final class FMRegistry {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.forsakenmagic"))
             .icon(() -> new ItemStack(SHARDS.get(0).get()))
-            .displayItems((params, out) -> TAB_ITEMS.forEach(i -> out.accept(i.get())))
+            .displayItems((params, out) -> {
+                params.holders().lookup(IAspect.REGISTRY_KEY).ifPresent(reg -> {
+                    for (var key : List.of(FMEvents.IRA, FMEvents.INVIDIA, TTAspects.VITIUM, FMEvents.SUPERBIA,
+                            FMEvents.LUXURIA, FMEvents.DESIDIA, FMEvents.DESIDERIUM, FMEvents.GULA)) {
+                        reg.get(key).ifPresent(h -> out.accept(EssentiaCrystalAccess.create(h, 1)));
+                    }
+                });
+                TAB_ITEMS.forEach(i -> out.accept(i.get()));
+            })
             .build());
 
     private FMRegistry() {

@@ -22,14 +22,14 @@
       "blocks": "forsakenmagic:corruptible_crystals",
       "drops": "thaumaturge:vis_crystals",
       "chance": 0.3333,
-      "shards": [
-        "forsakenmagic:wrath_shard",
-        "forsakenmagic:envy_shard",
-        "forsakenmagic:pride_shard",
-        "forsakenmagic:lust_shard",
-        "forsakenmagic:sloth_shard",
-        "forsakenmagic:greed_shard",
-        "forsakenmagic:gluttony_shard"
+      "aspects": [
+        "forsakenmagic:ira",
+        "forsakenmagic:invidia",
+        "forsakenmagic:superbia",
+        "forsakenmagic:luxuria",
+        "forsakenmagic:desidia",
+        "thaumaturge:desiderium",
+        "forsakenmagic:gula"
       ]
     }
   }

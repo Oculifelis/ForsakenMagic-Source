@@ -53,6 +53,8 @@ public final class FMJeiPlugin implements IModPlugin {
             Map.entry("umbral_bush", "ink_flower"), Map.entry("ink_flower", "ink_flower"),
             Map.entry("taint_sapling", "taint_tree"), Map.entry("taint_log", "taint_tree"),
             Map.entry("taint_leaves", "taint_tree"), Map.entry("taint_fruit", "taint_tree"),
+            Map.entry("taint_charcoal", "taint_tree"), Map.entry("taint_stone", "taint_stone"),
+            Map.entry("taint_stone_bricks", "taint_stone"), Map.entry("black_ink", "ink_flower"),
             Map.entry("arcane_cake", "arcane_cake"), Map.entry("wrath_cage", "wrath_cage"),
             Map.entry("mob_crystal", "wrath_cage"), Map.entry("diabolist_fork", "diabolist_fork"),
             Map.entry("morph_pickaxe", "morph_tools"), Map.entry("morph_axe", "morph_tools"),
@@ -61,8 +63,8 @@ public final class FMJeiPlugin implements IModPlugin {
             Map.entry("skull_axe", "skull_axe"), Map.entry("riding_crop", "riding_crop"),
             Map.entry("sub_collar", "sub_collar"), Map.entry("ring_nutrition", "ring_nutrition"),
             Map.entry("crystalwell", "crystalwell"), Map.entry("primewell", "primewell"),
-            Map.entry("bloodwell", "bloodwell"), Map.entry("eldritch_orb", "eldritch_orb"),
-            Map.entry("wand_rod_blood_inert", "rod_blood"));
+            Map.entry("bloodwell", "bloodwell"), Map.entry("boundwell", "bloodwell"),
+            Map.entry("eldritch_orb", "eldritch_orb"), Map.entry("wand_rod_blood_inert", "rod_blood"));
 
     @Override
     public Identifier getPluginUid() {

@@ -1,0 +1,65 @@
+{
+  "values": {
+    "forsakenmagic:gauntlet_blood": {
+      "capacity": 80,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:terra",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:gauntlet_infernal": {
+      "capacity": 120,
+      "craft_cost": 12,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:terra",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ],
+      "passive": "thaumaturge:ignis"
+    },
+    "forsakenmagic:gauntlet_wildwood": {
+      "capacity": 80,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:terra",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:gauntlet_dragonbone": {
+      "capacity": 160,
+      "craft_cost": 14,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:terra",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:gauntlet_rubeus": {
+      "capacity": 80,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:terra",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    }
+  }
+}

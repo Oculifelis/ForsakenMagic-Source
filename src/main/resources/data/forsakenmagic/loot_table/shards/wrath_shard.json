@@ -6,8 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "forsakenmagic:wrath_shard",
+          "name": "thaumaturge:essentia_crystal",
           "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "forsakenmagic:ira"
+                }
+              }
+            },
             {
               "function": "minecraft:set_count",
               "count": 1

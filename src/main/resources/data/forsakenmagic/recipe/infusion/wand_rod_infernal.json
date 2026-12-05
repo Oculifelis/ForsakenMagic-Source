@@ -17,8 +17,36 @@
   "catalyst": "minecraft:blaze_rod",
   "components": [
     "thaumaturge:salis_mundus",
-    "forsakenmagic:pride_shard",
-    "forsakenmagic:pride_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:superbia"
+            }
+          }
+        },
+        "forsakenmagic:pride_shard"
+      ]
+    },
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:superbia"
+            }
+          }
+        },
+        "forsakenmagic:pride_shard"
+      ]
+    },
     "minecraft:soul_sand",
     "minecraft:wither_skeleton_skull",
     "minecraft:quartz",

@@ -20,9 +20,51 @@
   ],
   "catalyst": "thaumaturge:amulet_vis_crafted",
   "components": [
-    "forsakenmagic:lust_shard",
-    "forsakenmagic:lust_shard",
-    "forsakenmagic:lust_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:luxuria"
+            }
+          }
+        },
+        "forsakenmagic:lust_shard"
+      ]
+    },
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:luxuria"
+            }
+          }
+        },
+        "forsakenmagic:lust_shard"
+      ]
+    },
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:luxuria"
+            }
+          }
+        },
+        "forsakenmagic:lust_shard"
+      ]
+    },
     "minecraft:lead",
     "thaumaturge:amulet_mundane"
   ],

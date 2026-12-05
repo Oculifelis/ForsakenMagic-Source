@@ -1,6 +1,7 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="${mod_license}"
+issueTrackerURL="https://github.com/Oculifelis/ForsakenMagic-Source/issues"
 
 [[mods]]
 modId="${mod_id}"
@@ -40,41 +41,41 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
 [[dependencies.${mod_id}]]
     modId="neovitae"
     type="optional"
-    versionRange="[1.1,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.${mod_id}]]
     modId="arsmagicalegacy"
     type="optional"
-    versionRange="[1.7,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="occultism"
     type="optional"
-    versionRange="[1.259,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="witchery"
     type="optional"
-    versionRange="[0.5.36,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="twilightforest"
     type="optional"
-    versionRange="[4.9,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="evilcraft"
     type="optional"
-    versionRange="[1.2.108,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
@@ -88,49 +89,49 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
 [[dependencies.${mod_id}]]
     modId="aerialhell"
     type="optional"
-    versionRange="[1.0.0,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="undergarden"
     type="optional"
-    versionRange="[0.9.8,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="voidscape"
     type="optional"
-    versionRange="[26.1.2-1.10,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="rootsclassic"
     type="optional"
-    versionRange="[1.6,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="alexsmobs"
     type="optional"
-    versionRange="[26.1-1.3,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="conjurer_illager"
     type="optional"
-    versionRange="[1.2.0,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="aether_ii"
     type="optional"
-    versionRange="[1.0-alpha.4,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 

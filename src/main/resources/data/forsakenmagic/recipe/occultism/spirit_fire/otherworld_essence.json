@@ -6,7 +6,21 @@
     }
   ],
   "type": "occultism:spirit_fire",
-  "ingredient": "forsakenmagic:envy_shard",
+  "ingredient": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      {
+        "neoforge:ingredient_type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "forsakenmagic:invidia"
+          }
+        }
+      },
+      "forsakenmagic:envy_shard"
+    ]
+  },
   "result": {
     "id": "occultism:otherworld_essence"
   }

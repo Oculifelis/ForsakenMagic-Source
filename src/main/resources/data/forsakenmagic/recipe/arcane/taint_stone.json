@@ -12,7 +12,21 @@
   ],
   "key": {
     "S": "minecraft:stone",
-    "X": "#forsakenmagic:taint_resource"
+    "X": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:vitium"
+            }
+          }
+        },
+        "#forsakenmagic:taint_resource"
+      ]
+    }
   },
   "pattern": [
     "SSS",

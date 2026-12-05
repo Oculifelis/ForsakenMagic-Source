@@ -24,11 +24,39 @@
   "components": [
     "minecraft:gold_ingot",
     "aerialhell:ruby",
-    "forsakenmagic:greed_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        "forsakenmagic:greed_shard"
+      ]
+    },
     "thaumaturge:salis_mundus",
     "minecraft:gold_ingot",
     "aerialhell:ruby",
-    "forsakenmagic:greed_shard"
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        "forsakenmagic:greed_shard"
+      ]
+    }
   ],
   "instability": 3,
   "research": {

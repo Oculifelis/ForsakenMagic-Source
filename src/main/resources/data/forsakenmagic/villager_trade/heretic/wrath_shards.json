@@ -1,10 +1,15 @@
 {
   "wants": {
-    "id": "forsakenmagic:wrath_shard",
+    "id": "thaumaturge:essentia_crystal",
     "count": {
       "type": "minecraft:uniform",
       "min": 4.0,
       "max": 9.0
+    },
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "forsakenmagic:ira"
+      }
     }
   },
   "gives": {

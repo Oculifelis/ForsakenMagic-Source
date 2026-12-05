@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:taint_log",
+    "forsakenmagic:taint_wood",
+    "forsakenmagic:stripped_taint_log",
+    "forsakenmagic:stripped_taint_wood",
+    "forsakenmagic:taint_leaves",
+    "forsakenmagic:taint_stone",
+    "forsakenmagic:taint_stone_bricks"
+  ]
+}

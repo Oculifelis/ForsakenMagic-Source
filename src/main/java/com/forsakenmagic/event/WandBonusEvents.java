@@ -168,9 +168,13 @@ public final class WandBonusEvents {
         }
         double share = amount * FMTuning.get("golden_beech_core.xp_share");
         int taken = (int) share + (player.getRandom().nextDouble() < share - (int) share ? 1 : 0);
+        int visPerXp = (int) FMTuning.get("golden_beech_core.vis_per_xp");
+        if (taken <= 0 || visPerXp <= 0) {
+            return;
+        }
         int max = WandVisHelper.capacityOf(wand);
         int given = 0;
-        for (int i = 0; i < taken * (int) FMTuning.get("golden_beech_core.vis_per_xp"); i++) {
+        for (int i = 0; i < taken * visPerXp; i++) {
             ResourceKey<IAspect> lowest = null;
             for (ResourceKey<IAspect> primal : PartRules.rod(wand).aspects()) {
                 if (lowest == null || WandVisHelper.storedIn(wand, primal) < WandVisHelper.storedIn(wand, lowest)) {
@@ -184,7 +188,8 @@ public final class WandBonusEvents {
             given++;
         }
         if (given > 0) {
-            event.setAmount(amount - taken);
+            int spent = Math.min(taken, (given + visPerXp - 1) / visPerXp);
+            event.setAmount(amount - spent);
         }
     }
 
@@ -210,7 +215,7 @@ public final class WandBonusEvents {
         for (ResourceKey<IAspect> primal : PartRules.rod(wand).aspects()) {
             int room = max - WandVisHelper.storedIn(wand, primal);
             if (room > 0 && amount > 0) {
-                WandVisHelper.topUp(wand, primal, Math.min(amount, room), true);
+                WandVisHelper.topUpCentivis(wand, primal, Math.min(amount * 100, room), true);
             }
         }
     }

@@ -6,8 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "forsakenmagic:envy_shard",
+          "name": "thaumaturge:essentia_crystal",
           "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "forsakenmagic:invidia"
+                }
+              }
+            },
             {
               "function": "minecraft:set_count",
               "count": 1

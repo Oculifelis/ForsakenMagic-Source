@@ -70,7 +70,7 @@ public final class ManaDrainEffect extends AbstractEffectBehavior {
         FMSpell.play(ctx, sound, victim.position(), 0.8F, 1.4F);
     }
 
-    /** Botania's ManaItemHandler, found by name; every call fails quietly if Botania is absent or changed. */
+    /** Botania's (or Botania Revived's) ManaItemHandler, found by name; every call fails quietly if Botania is absent or changed. */
     static final class Botania {
         private static boolean looked;
         private static Object handler;
@@ -80,16 +80,29 @@ public final class ManaDrainEffect extends AbstractEffectBehavior {
         private static boolean ready() {
             if (!looked) {
                 looked = true;
-                try {
-                    Class<?> c = Class.forName("vazkii.botania.api.mana.ManaItemHandler");
-                    handler = c.getMethod("instance").invoke(null);
-                    request = c.getMethod("requestMana", ItemStack.class, Player.class, int.class, boolean.class);
-                    dispatch = c.getMethod("dispatchMana", ItemStack.class, Player.class, int.class, boolean.class);
-                } catch (ReflectiveOperationException | LinkageError e) {
-                    handler = null;
+                Class<?> c = load("vazkii.botania.api.mana.ManaItemHandler");
+                if (c == null) {
+                    c = load("velrondevs.botania.api.mana.ManaItemHandler");
+                }
+                if (c != null) {
+                    try {
+                        handler = c.getMethod("instance").invoke(null);
+                        request = c.getMethod("requestMana", ItemStack.class, Player.class, int.class, boolean.class);
+                        dispatch = c.getMethod("dispatchMana", ItemStack.class, Player.class, int.class, boolean.class);
+                    } catch (ReflectiveOperationException | LinkageError e) {
+                        handler = null;
+                    }
                 }
             }
             return handler != null;
+        }
+
+        private static Class<?> load(String name) {
+            try {
+                return Class.forName(name);
+            } catch (ClassNotFoundException | LinkageError e) {
+                return null;
+            }
         }
 
         static int request(Player player, int amount) {
