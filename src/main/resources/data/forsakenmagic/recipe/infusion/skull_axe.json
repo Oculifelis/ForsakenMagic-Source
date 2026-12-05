@@ -16,8 +16,36 @@
   ],
   "catalyst": "thaumaturge:thaumium_axe",
   "components": [
-    "forsakenmagic:wrath_shard",
-    "forsakenmagic:wrath_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:ira"
+            }
+          }
+        },
+        "forsakenmagic:wrath_shard"
+      ]
+    },
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:ira"
+            }
+          }
+        },
+        "forsakenmagic:wrath_shard"
+      ]
+    },
     "minecraft:diamond",
     "minecraft:wither_skeleton_skull"
   ],

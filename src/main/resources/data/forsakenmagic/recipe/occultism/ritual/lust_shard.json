@@ -17,8 +17,13 @@
     "minecraft:golden_carrot"
   ],
   "result": {
-    "id": "forsakenmagic:lust_shard",
-    "count": 2
+    "id": "thaumaturge:essentia_crystal",
+    "count": 2,
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "forsakenmagic:luxuria"
+      }
+    }
   },
   "ritual_dummy": {
     "id": "occultism:ritual_dummy/custom_ritual_craft"

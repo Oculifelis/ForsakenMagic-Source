@@ -67,9 +67,9 @@ public final class WarpTransferEffect extends AbstractEffectBehavior {
             return;
         }
         int want = Math.round(warp + perPower * power);
-        int moved = take(own, WarpType.TEMPORARY, want);
+        int moved = take(caster, own, WarpType.TEMPORARY, want);
         if (normalToo && moved < want) {
-            moved += take(own, WarpType.NORMAL, want - moved);
+            moved += take(caster, own, WarpType.NORMAL, want - moved);
         }
         if (moved <= 0) {
             return;
@@ -83,11 +83,11 @@ public final class WarpTransferEffect extends AbstractEffectBehavior {
         FMSpell.play(ctx, sound, victim.position(), 0.9F, 0.5F);
     }
 
-    private static int take(IPlayerWarp warp, WarpType type, int amount) {
+    private static int take(ServerPlayer caster, IPlayerWarp warp, WarpType type, int amount) {
         int before = warp.get(type);
         int n = Math.min(before, amount);
         if (n > 0) {
-            warp.set(type, before - n);
+            WarpHelper.addWarp(caster, -n, type);
         }
         return n;
     }

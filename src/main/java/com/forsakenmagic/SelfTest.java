@@ -1,21 +1,36 @@
 package com.forsakenmagic;
 
 import com.forsakenmagic.block.WrathCageBlockEntity;
+import com.forsakenmagic.data.FMTuning;
+import com.forsakenmagic.wand.BalanceCore;
+import com.forsakenmagic.wand.PartRules;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess;
+import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
+import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
- * Save/load round trips of the block entities' state machines, run once the dev server has started when the JVM has
- * {@code -Dforsakenmagic.selftest=true} (only the Gradle server run sets it). Each check loads a saved form into a fresh
- * block entity, saves it, loads that into another fresh one and saves again: both saves must hold the expected values,
- * and keys that belong to another state must be gone. Logs one {@code SELFTEST PASS} or {@code SELFTEST FAIL} line each.
+ * Runtime self-checks, run once the dev server has started when the JVM has {@code -Dforsakenmagic.selftest=true}
+ * (only the Gradle server run sets it). Logs one {@code SELFTEST PASS} or {@code SELFTEST FAIL} line per check.
  */
 final class SelfTest {
     private SelfTest() {
@@ -35,9 +50,75 @@ final class SelfTest {
             check(reg, "wrath_cage spent fuel drops slothful", cage, tag("Mode", "ira", "Fuel", 0, "Slothful", true),
                     tag("Mode", "ira"), "Fuel", "Slothful");
             check(reg, "wrath_cage default", cage, tag(), tag("Mode", "mob", "Delay", 20), "Fuel", "Slothful");
+
+            // Primewell must stay at 0 damage even when Thaumaturge calls setDamageValue directly.
+            ItemStack primewell = new ItemStack(FMRegistry.PRIMEWELL.get());
+            primewell.setDamageValue(50);
+            report(primewell.getDamageValue() == 0, "primewell stays full ink", "damage=" + primewell.getDamageValue());
+
+            // BalanceCore centivis math: no oscillation below 200 cv, exact 100 cv transfer above 200 cv, exact ceiling clamp.
+            var wandItem = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("thaumaturge", "wand"));
+            ItemStack rubeus = ItemWand.create(wandItem, FMRegistry.CAP_ALCHEMICAL.get(), FMRegistry.ROD_RUBEUS.get(), false);
+            int ceiling = (int) (WandVisHelper.capacityOf(rubeus) * FMTuning.get("rubeus_core.fill"));
+            for (var p : TTAspects.PRIMALS) WandVisHelper.setStored(rubeus, p, ceiling + 500);
+            WandVisHelper.setStored(rubeus, TTAspects.IGNIS, ceiling + 650);
+            BalanceCore.balance(rubeus);
+            boolean noOsc = WandVisHelper.storedIn(rubeus, TTAspects.IGNIS) == ceiling + 650
+                    && WandVisHelper.storedIn(rubeus, TTAspects.AER) == ceiling + 500;
+            WandVisHelper.setStored(rubeus, TTAspects.IGNIS, ceiling + 750);
+            BalanceCore.balance(rubeus);
+            boolean xfer = WandVisHelper.storedIn(rubeus, TTAspects.IGNIS) == ceiling + 650
+                    && WandVisHelper.storedIn(rubeus, TTAspects.AER) == ceiling + 600;
+            for (var p : TTAspects.PRIMALS) WandVisHelper.setStored(rubeus, p, ceiling - 25);
+            BalanceCore.balance(rubeus);
+            boolean clamp = WandVisHelper.storedIn(rubeus, TTAspects.AER) == ceiling;
+            report(noOsc && xfer && clamp, "balance_core centivis math",
+                    "ceiling=" + ceiling + " noOsc=" + noOsc + " xfer=" + xfer + " clamp=" + clamp);
+
+            // PartRules resolves Infernal passive Ignis.
+            ItemStack infernal = ItemWand.create(wandItem, FMRegistry.CAP_ALCHEMICAL.get(), FMRegistry.ROD_INFERNAL.get(), false);
+            boolean infernalPassive = PartRules.rod(infernal).passive()
+                    .map(p -> p.aspect().equals(TTAspects.IGNIS)).orElse(false);
+            report(infernalPassive, "part_rules infernal passive ignis", "passive=" + PartRules.rod(infernal).passive());
+
+            // All 8 vice crystals resolve to valid essentia crystal stacks.
+            var aspectReg = reg.lookupOrThrow(IAspect.REGISTRY_KEY);
+            List<ResourceKey<IAspect>> vices = List.of(
+                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("ira")),
+                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("invidia")),
+                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("superbia")),
+                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("luxuria")),
+                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("desidia")),
+                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("gula")),
+                    TTAspects.DESIDERIUM, TTAspects.VITIUM);
+            int validCrystals = 0;
+            for (var key : vices) {
+                var holder = aspectReg.get(key).orElse(null);
+                if (holder != null && !EssentiaCrystalAccess.create(holder, 1).isEmpty()) validCrystals++;
+            }
+            report(validCrystals == 8, "vice crystals resolve all 8 aspects", validCrystals + "/8");
+
+            // Taint tag integration with Thaumaturge.
+            var ttBlocks = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("thaumaturge", "taint_blocks"));
+            var ttTools = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("thaumaturge", "taint_tools"));
+            boolean tagsOk = BuiltInRegistries.BLOCK.wrapAsHolder(FMBlocks.TAINT_LOG.get()).is(ttBlocks)
+                    && BuiltInRegistries.ITEM.wrapAsHolder(FMRegistry.TAINT_SHOVEL.get()).is(ttTools)
+                    && BuiltInRegistries.ITEM.wrapAsHolder(FMRegistry.TAINT_PICKAXE.get()).is(ttTools);
+            report(tagsOk, "taint tags wired to thaumaturge", "ok=" + tagsOk);
+
+            // Dragonsteel cap research entry exists when Ice and Fire is loaded.
+            if (ModList.get().isLoaded("iceandfire")) {
+                boolean hasDragonsteel = reg.lookupOrThrow(IResearchEntry.REGISTRY_KEY)
+                        .get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, ForsakenMagic.id("cap_dragonsteel"))).isPresent();
+                report(hasDragonsteel, "dragonsteel cap research entry exists", "present=" + hasDragonsteel);
+            }
         } catch (Exception ex) {
             ForsakenMagic.LOG.error("SELFTEST FAIL crashed", ex);
         }
+    }
+
+    private static void report(boolean ok, String name, String detail) {
+        ForsakenMagic.LOG.info("SELFTEST {} {}: {}", ok ? "PASS" : "FAIL", name, detail);
     }
 
     /** Loads {@code in}, saves, loads that save into a fresh one and saves again; both saves must match. */

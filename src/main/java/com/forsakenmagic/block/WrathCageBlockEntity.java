@@ -172,7 +172,7 @@ public class WrathCageBlockEntity extends BlockEntity {
         if (!level.hasNeighborSignal(pos)) {
             be.spawnerTick(server, pos, type, cost);
         }
-        if (cost > 0 && level.getGameTime() % 5 == 0 && be.special < BUCKET && be.wrath < BUCKET && be.sloth < BUCKET) {
+        if (cost > 0 && level.getGameTime() % 5 == 0 && (be.special < BUCKET || be.wrath < BUCKET || be.sloth < BUCKET)) {
             be.draw(server, pos, cost);
         }
         if ((be.fuel > 0 || cost <= 0) && level.getGameTime() % 10 == 0) {
@@ -268,10 +268,10 @@ public class WrathCageBlockEntity extends BlockEntity {
             level.gameEvent(entity, GameEvent.ENTITY_PLACE, entity.blockPosition());
             if (entity instanceof Mob spawned) {
                 spawned.spawnAnim();
-                delay(level); // the wait after a spawn still follows the fuel that paid for it
+            }
+            delay(level); // the wait after a spawn still follows the fuel that paid for it
+            if (cost > 0) {
                 setFuel(fuel - 1, slothful);
-            } else {
-                delay(level);
             }
         }
     }

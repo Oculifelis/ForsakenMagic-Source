@@ -21,11 +21,53 @@
   "catalyst": "minecraft:ender_pearl",
   "components": [
     "minecraft:quartz",
-    "forsakenmagic:sloth_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:desidia"
+            }
+          }
+        },
+        "forsakenmagic:sloth_shard"
+      ]
+    },
     "minecraft:quartz",
-    "forsakenmagic:sloth_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:desidia"
+            }
+          }
+        },
+        "forsakenmagic:sloth_shard"
+      ]
+    },
     "minecraft:quartz",
-    "forsakenmagic:sloth_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:desidia"
+            }
+          }
+        },
+        "forsakenmagic:sloth_shard"
+      ]
+    },
     "thaumaturge:focus_1"
   ],
   "instability": 3,

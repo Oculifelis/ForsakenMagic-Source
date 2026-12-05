@@ -17,7 +17,21 @@
   "catalyst": "thaumaturge:thaumium_pickaxe",
   "components": [
     "thaumaturge:crystal_perditio",
-    "forsakenmagic:taint_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:vitium"
+            }
+          }
+        },
+        "forsakenmagic:taint_shard"
+      ]
+    },
     "minecraft:diamond",
     "thaumaturge:log_greatwood"
   ],

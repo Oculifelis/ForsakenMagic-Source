@@ -18,8 +18,36 @@
   "components": [
     "minecraft:golden_sword",
     "minecraft:diamond",
-    "forsakenmagic:greed_shard",
-    "forsakenmagic:greed_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        "forsakenmagic:greed_shard"
+      ]
+    },
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        "forsakenmagic:greed_shard"
+      ]
+    },
     "thaumaturge:salis_mundus"
   ],
   "instability": 4,

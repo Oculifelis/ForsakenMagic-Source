@@ -6,7 +6,17 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "forsakenmagic:tainted_blood_shard"
+          "name": "thaumaturge:essentia_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "thaumaturge:vitium"
+                }
+              }
+            }
+          ]
         }
       ]
     }

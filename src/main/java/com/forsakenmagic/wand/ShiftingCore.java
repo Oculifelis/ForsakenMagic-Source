@@ -36,8 +36,8 @@ public final class ShiftingCore implements IWandRodOnUpdate {
         }
         if (!low.isEmpty()) {
             ResourceKey<IAspect> primal = low.get(player.getRandom().nextInt(low.size()));
-            WandVisHelper.topUp(wand, primal,
-                    Math.min((int) FMTuning.get(key + ".vis"), ceiling - WandVisHelper.storedIn(wand, primal)), true);
+            WandVisHelper.topUpCentivis(wand, primal,
+                    Math.min((int) FMTuning.get(key + ".vis") * 100, ceiling - WandVisHelper.storedIn(wand, primal)), true);
         }
     }
 }

@@ -2,6 +2,8 @@ package com.forsakenmagic.item;
 
 import com.forsakenmagic.FMComponents;
 import com.forsakenmagic.FMComponents.Morph;
+import com.forsakenmagic.FMEnchantments;
+import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
@@ -42,6 +44,12 @@ public final class MorphTools {
             Morph morph = stack.getOrDefault(FMComponents.MORPH.get(), Morph.EMPTY);
             Morph next = morph.shift(stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
             stack.set(DataComponents.ENCHANTMENTS, next.stored().get(next.phase()));
+            var repair = FMEnchantments.find(stack, FMEnchantments.SELF_REPAIR.get());
+            if (repair != null && repair.value().warp() > 0) {
+                stack.set(TTDataComponents.STACK_WARP.get(), repair.value().warp());
+            } else {
+                stack.remove(TTDataComponents.STACK_WARP.get());
+            }
             stack.set(FMComponents.MORPH.get(), next);
             stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(),
                     List.of(COLOURS[next.phase()])));
@@ -90,9 +98,14 @@ public final class MorphTools {
         }
     }
 
+    /** True when {@code stack} is one of the four morphic tools. */
+    public static boolean isMorphic(ItemStack stack) {
+        Item item = stack.getItem();
+        return item instanceof Plain || item instanceof Axe || item instanceof Shovel;
+    }
+
     /** True while {@code entity} holds a morphic tool in its main hand. */
     public static boolean holding(LivingEntity entity) {
-        Item item = entity.getMainHandItem().getItem();
-        return item instanceof Plain || item instanceof Axe || item instanceof Shovel;
+        return isMorphic(entity.getMainHandItem());
     }
 }

@@ -17,8 +17,13 @@
     "minecraft:fermented_spider_eye"
   ],
   "result": {
-    "id": "forsakenmagic:envy_shard",
-    "count": 2
+    "id": "thaumaturge:essentia_crystal",
+    "count": 2,
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "forsakenmagic:invidia"
+      }
+    }
   },
   "ritual_dummy": {
     "id": "occultism:ritual_dummy/custom_ritual_craft"

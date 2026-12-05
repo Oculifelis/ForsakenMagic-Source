@@ -37,7 +37,7 @@ dependencies {
     runtimeOnly files('libs/lithostitched-1.8.1-neoforge-26.1.jar')
     // Optional: Occultism and Witchery compat is all data plus registry lookups by id, so neither is on the compile
     // classpath. Both load in the dev server for the boot test; ORG_GRADLE_PROJECT_fm_bare=1 boots without them.
-    // A fix jar for the test run only, e.g. ORG_GRADLE_PROJECT_fm_extra=H:/AI_MC_Modding/Sutura/build/libs/sutura-0.1.9.jar
+    // A fix jar for the test run only, e.g. ORG_GRADLE_PROJECT_fm_extra=libs/fix.jar
     if (project.hasProperty('fm_extra')) {
         runtimeOnly files(project.property('fm_extra').toString())
     }
@@ -52,7 +52,7 @@ dependencies {
         runtimeOnly files('libs/sutura-0.1.9.jar')
         runtimeOnly files('libs/cyclopscore-26.1.2-neoforge-1.31.3-1207.jar')
         runtimeOnly files('libs/thaumaturgictinkerer-26.1.2-1.0.0.jar')
-        runtimeOnly files('libs/aerialhell-0.7.8_neoforge26.1.2.jar')
+        runtimeOnly files('libs/aerialhell-0.7.9_neoforge26.1.2.jar')
         runtimeOnly files('libs/the_undergarden-26.1.2-0.9.8.jar')
         runtimeOnly files('libs/voidscape-26.1.2-1.10.654.jar')
         runtimeOnly files('libs/rootsclassic-26.1.2-1.6.7.jar')
@@ -174,4 +174,11 @@ if (project.hasProperty('parttests')) {
     sourceSets.main.java.srcDir new File(wandTestRoot, 'java')
     sourceSets.main.java.srcDir 'src/parttest/java'
     apply from: new File(wandTestRoot, 'pack-tests.gradle')
+}
+
+// Release jar name, the same format for every mod and MC version: <modid>-<mc>-<version>.jar
+afterEvaluate {
+    def releaseVersion = project.version.toString().replaceFirst(/\+(?:mc)?\d+(?:\.\d+)*/, '').replaceFirst(/-(?:neoforge|forge|fabric)$/, '')
+    def releaseJar = ['remapJar', 'reobfJar', 'jar'].collect { tasks.findByName(it) }.find { it instanceof AbstractArchiveTask }
+    if (releaseJar != null) releaseJar.archiveFileName.set("${project.mod_id}-${project.minecraft_version}-${releaseVersion}.jar")
 }

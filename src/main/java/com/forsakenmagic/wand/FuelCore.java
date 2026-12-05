@@ -44,7 +44,7 @@ public final class FuelCore implements IWandRodOnUpdate {
         for (ResourceKey<IAspect> primal : PartRules.rod(wand).aspects()) {
             int room = ceiling - WandVisHelper.storedIn(wand, primal);
             if (room > 0) {
-                WandVisHelper.topUp(wand, primal, Math.min(gain, room), true);
+                WandVisHelper.topUpCentivis(wand, primal, Math.min(gain * 100, room), true);
             }
         }
     }

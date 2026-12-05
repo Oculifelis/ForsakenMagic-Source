@@ -17,8 +17,13 @@
     "occultism:marid_essence"
   ],
   "result": {
-    "id": "forsakenmagic:pride_shard",
-    "count": 3
+    "id": "thaumaturge:essentia_crystal",
+    "count": 3,
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "forsakenmagic:superbia"
+      }
+    }
   },
   "ritual_dummy": {
     "id": "occultism:ritual_dummy/custom_ritual_craft"

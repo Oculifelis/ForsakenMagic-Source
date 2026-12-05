@@ -1,5 +1,9 @@
 package com.forsakenmagic;
 
+import com.forsakenmagic.item.MorphTools;
+import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -7,10 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -77,13 +83,14 @@ public final class FMEnchantments {
                 Codec.floatRange(0.0F, 1.0F).fieldOf("monster_odds").forGetter(Greed::monsterOdds)).apply(i, Greed::new));
     }
 
-    /** Corrupting: from {@code blocks}, each drop in {@code drops} becomes a random deadly shard, {@code chance} of the time. */
-    public record Corruption(TagKey<Block> blocks, TagKey<Item> drops, float chance, List<Item> shards) {
+    /** Corrupting: from {@code blocks}, each drop in {@code drops} becomes a random vice crystal ({@code aspects}) or legacy shard ({@code shards}), {@code chance} of the time. */
+    public record Corruption(TagKey<Block> blocks, TagKey<Item> drops, float chance, List<Item> shards, List<ResourceKey<IAspect>> aspects) {
         public static final Codec<Corruption> CODEC = RecordCodecBuilder.create(i -> i.group(
                 TagKey.codec(Registries.BLOCK).fieldOf("blocks").forGetter(Corruption::blocks),
                 TagKey.codec(Registries.ITEM).fieldOf("drops").forGetter(Corruption::drops),
                 Codec.floatRange(0.0F, 1.0F).fieldOf("chance").forGetter(Corruption::chance),
-                BuiltInRegistries.ITEM.byNameCodec().listOf().fieldOf("shards").forGetter(Corruption::shards))
+                BuiltInRegistries.ITEM.byNameCodec().listOf().optionalFieldOf("shards", List.of()).forGetter(Corruption::shards),
+                ResourceKey.codec(IAspect.REGISTRY_KEY).listOf().optionalFieldOf("aspects", List.of()).forGetter(Corruption::aspects))
                 .apply(i, Corruption::new));
     }
 
@@ -175,18 +182,33 @@ public final class FMEnchantments {
         }
         Found<Corruption> corruption = find(tool, CORRUPTION.get());
         if (corruption != null && event.getState().is(corruption.value().blocks()) && rand.nextFloat() < corruption.value().chance()) {
+            List<ResourceKey<IAspect>> aspects = corruption.value().aspects();
             List<Item> shards = corruption.value().shards();
-            List<ItemEntity> extra = new ArrayList<>();
-            event.getDrops().removeIf(e -> {
-                if (!e.getItem().is(corruption.value().drops())) {
-                    return false;
-                }
-                for (int n = 0; n < e.getItem().getCount(); n++) {
-                    extra.add(new ItemEntity(level, e.getX(), e.getY(), e.getZ(), new ItemStack(shards.get(rand.nextInt(shards.size())))));
-                }
-                return true;
-            });
-            event.getDrops().addAll(extra);
+            if (!aspects.isEmpty() || !shards.isEmpty()) {
+                List<ItemEntity> extra = new ArrayList<>();
+                event.getDrops().removeIf(e -> {
+                    if (!e.getItem().is(corruption.value().drops())) {
+                        return false;
+                    }
+                    for (int n = 0; n < e.getItem().getCount(); n++) {
+                        ItemStack out = ItemStack.EMPTY;
+                        if (!aspects.isEmpty()) {
+                            Holder<IAspect> picked = Aspects.resolve(level, aspects.get(rand.nextInt(aspects.size())));
+                            if (picked != null) {
+                                out = EssentiaCrystalAccess.create(picked, 1);
+                            }
+                        }
+                        if (out.isEmpty() && !shards.isEmpty()) {
+                            out = new ItemStack(shards.get(rand.nextInt(shards.size())));
+                        }
+                        if (!out.isEmpty()) {
+                            extra.add(new ItemEntity(level, e.getX(), e.getY(), e.getZ(), out));
+                        }
+                    }
+                    return true;
+                });
+                event.getDrops().addAll(extra);
+            }
         }
     }
 
@@ -235,11 +257,14 @@ public final class FMEnchantments {
         var inventory = player.getInventory();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack stack = inventory.getItem(slot);
-            if (stack.isEmpty() || !stack.isEnchanted()) {
+            if (stack.isEmpty()) {
                 continue;
             }
-            Found<SelfRepair> repair = find(stack, SELF_REPAIR.get());
+            Found<SelfRepair> repair = stack.isEnchanted() ? find(stack, SELF_REPAIR.get()) : null;
             if (repair == null) {
+                if (MorphTools.isMorphic(stack) && stack.has(TTDataComponents.STACK_WARP.get())) {
+                    stack.remove(TTDataComponents.STACK_WARP.get());
+                }
                 continue;
             }
             SelfRepair r = repair.value();
@@ -254,7 +279,8 @@ public final class FMEnchantments {
 
     /** FM ItemMorphPickaxe/Shovel onBlockDestroyed impact: the 3x3 face around the block, as far as the tool can mine. */
     private static void onBreak(BreakBlockEvent event) {
-        if (AREA_BUSY.get() || !(event.getPlayer() instanceof ServerPlayer player) || player instanceof FakePlayer) {
+        if (event.isCanceled() || AREA_BUSY.get() || !(event.getPlayer() instanceof ServerPlayer player)
+                || player instanceof FakePlayer || player.isShiftKeyDown()) {
             return;
         }
         ItemStack tool = player.getMainHandItem();
@@ -262,8 +288,10 @@ public final class FMEnchantments {
         if (find(tool, AREA_MINING.get()) == null || !tool.isCorrectToolForDrops(state)) {
             return;
         }
-        Direction face = hitFace(player);
         BlockPos centre = event.getPos();
+        float centreHardness = state.getDestroySpeed(player.level(), centre);
+        float maxHardness = centreHardness > 0.0F ? Math.max(centreHardness * 2.0F, 5.0F) : 5.0F;
+        Direction face = hitFace(player);
         AREA_BUSY.set(true);
         try {
             for (int a = -1; a <= 1; a++) {
@@ -277,7 +305,8 @@ public final class FMEnchantments {
                         case X -> centre.offset(0, b, a);
                     };
                     BlockState other = player.level().getBlockState(p);
-                    if (tool.isEmpty() || other.isAir() || other.getDestroySpeed(player.level(), p) < 0.0F
+                    float otherHardness = other.getDestroySpeed(player.level(), p);
+                    if (tool.isEmpty() || other.isAir() || otherHardness < 0.0F || otherHardness > maxHardness
                             || !tool.isCorrectToolForDrops(other)) {
                         continue;
                     }

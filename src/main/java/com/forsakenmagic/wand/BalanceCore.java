@@ -19,6 +19,10 @@ public final class BalanceCore implements IWandRodOnUpdate {
         if (player.level().isClientSide() || player.tickCount % (int) FMTuning.get("rubeus_core.interval_ticks") != 0) {
             return;
         }
+        balance(wand);
+    }
+
+    public static void balance(ItemStack wand) {
         ResourceKey<IAspect> low = null;
         ResourceKey<IAspect> high = null;
         for (ResourceKey<IAspect> primal : PartRules.rod(wand).aspects()) {
@@ -32,13 +36,15 @@ public final class BalanceCore implements IWandRodOnUpdate {
         }
         if (low == null) return;
         int lowVis = WandVisHelper.storedIn(wand, low);
-        if (WandVisHelper.storedIn(wand, high) - lowVis >= 2) {
-            WandVisHelper.topUp(wand, high, -1, true);
-            WandVisHelper.topUp(wand, low, 1, true);
-            lowVis++;
+        int highVis = WandVisHelper.storedIn(wand, high);
+        if (highVis - lowVis >= 200) {
+            WandVisHelper.topUpCentivis(wand, high, -100, true);
+            WandVisHelper.topUpCentivis(wand, low, 100, true);
+            lowVis += 100;
         }
-        if (lowVis < (int) (WandVisHelper.capacityOf(wand) * FMTuning.get("rubeus_core.fill"))) {
-            WandVisHelper.topUp(wand, low, 1, true);
+        int ceiling = (int) (WandVisHelper.capacityOf(wand) * FMTuning.get("rubeus_core.fill"));
+        if (lowVis < ceiling) {
+            WandVisHelper.topUpCentivis(wand, low, Math.min(100, ceiling - lowVis), true);
         }
     }
 }

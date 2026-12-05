@@ -6,6 +6,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 /** Neo Vitae (the Blood Magic successor) soul network. Safe to call without Neo Vitae: every call checks first. */
 public final class NeoVitaeCompat {
@@ -28,6 +31,8 @@ public final class NeoVitaeCompat {
     public static void register(IEventBus bus) {
         if (loaded()) {
             NeoVitaeContent.register(bus);
+            NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> SEALED.clear());
+            NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SEALED.remove(e.getEntity().getUUID()));
         }
     }
 
@@ -93,7 +98,7 @@ public final class NeoVitaeCompat {
             }
             int ev = anima.getCurrentEV();
             long[] last = SEALED.get(player.getUUID());
-            if (last == null || gameTime - last[1] > 1) {
+            if (last == null || gameTime < last[1] || gameTime - last[1] > 1) {
                 SEALED.put(player.getUUID(), new long[] {ev, gameTime});  // a fresh seal: freeze what is there now
                 return;
             }

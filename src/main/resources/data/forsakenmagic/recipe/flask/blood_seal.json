@@ -10,7 +10,21 @@
   "effect": "forsakenmagic:blood_seal",
   "input": [
     "neovitae:simple_catalyst",
-    "forsakenmagic:tainted_blood_shard"
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:vitium"
+            }
+          }
+        },
+        "forsakenmagic:tainted_blood_shard"
+      ]
+    }
   ],
   "syphon": 500,
   "ticks": 200,

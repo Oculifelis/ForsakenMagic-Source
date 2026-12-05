@@ -6,6 +6,11 @@ import com.forsakenmagic.FMDataMaps;
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.ForsakenMagic;
 import com.forsakenmagic.data.FMTuning;
+import com.forsakenmagic.item.MorphTools;
+import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess;
 import com.leclowndu93150.thaumaturge.api.infusion.InfusionCraftedEvent;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
@@ -14,6 +19,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -21,10 +27,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -42,7 +48,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -60,6 +68,15 @@ public final class FMEvents {
     public static final TagKey<Item> GRIM_TREATS = TagKey.create(Registries.ITEM, ForsakenMagic.id("grim_treats"));
     public static final TagKey<Block> TAINT_MATERIAL = TagKey.create(Registries.BLOCK, ForsakenMagic.id("taint_material"));
 
+    public static final ResourceKey<IAspect> DESIDERIUM = ResourceKey.create(IAspect.REGISTRY_KEY,
+            Identifier.fromNamespaceAndPath("thaumaturge", "desiderium"));
+    public static final ResourceKey<IAspect> DESIDIA = ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("desidia"));
+    public static final ResourceKey<IAspect> GULA = ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("gula"));
+    public static final ResourceKey<IAspect> INVIDIA = ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("invidia"));
+    public static final ResourceKey<IAspect> IRA = ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("ira"));
+    public static final ResourceKey<IAspect> LUXURIA = ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("luxuria"));
+    public static final ResourceKey<IAspect> SUPERBIA = ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("superbia"));
+
     private FMEvents() {
     }
 
@@ -69,9 +86,20 @@ public final class FMEvents {
         NeoForge.EVENT_BUS.addListener(FMEvents::onBlockDrops);
         NeoForge.EVENT_BUS.addListener(FMEvents::onEat);
         NeoForge.EVENT_BUS.addListener(FMEvents::onJoin);
+        NeoForge.EVENT_BUS.addListener(FMEvents::onBabySpawn);
         NeoForge.EVENT_BUS.addListener(FMEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(FMEvents::onWandHit);
         NeoForge.EVENT_BUS.addListener(FMEvents::onInfusion);
+        NeoForge.EVENT_BUS.addListener(FMEvents::onAnvil);
+    }
+
+    public static ItemStack viceCrystal(Level level, ResourceKey<IAspect> aspect, int count) {
+        Holder<IAspect> resolved = Aspects.resolve(level, aspect);
+        return resolved == null ? ItemStack.EMPTY : EssentiaCrystalAccess.create(resolved, count);
+    }
+
+    private static boolean isCrystalOf(ItemStack stack, ResourceKey<IAspect> aspect) {
+        return EssentiaCrystalAccess.isConfigured(stack) && EssentiaCrystalAccess.aspect(stack).is(aspect);
     }
 
     static Holder<Enchantment> enchantment(Level level, ResourceKey<Enchantment> key) {
@@ -89,8 +117,8 @@ public final class FMEvents {
         if (held.is(FMRegistry.TAINT_PICKAXE.get())) {
             // FM: the taint pick is useless on soft blocks and fast on hard ones (obsidian, reinforced stone).
             float hardness = state.getDestroySpeed(player.level(), event.getPosition().orElse(player.blockPosition()));
-            if (hardness == 0.0F) {
-                event.setNewSpeed(0.0F);
+            if (hardness <= 0.0F) {
+                return;
             } else if (hardness < 5.0F) {
                 event.setNewSpeed(0.1F);
             } else if (hardness < 20.0F) {
@@ -112,18 +140,24 @@ public final class FMEvents {
         RandomSource rand = level.getRandom();
         BlockState state = event.getState();
         int fortune = level(level, Enchantments.FORTUNE, tool);
-        // FM: taint (not tainted leaves) dug with the taint shovel that dropped nothing yields a taint shard, (1 + 2 fortune, +6 silk) in 31.
+        // FM: taint (not tainted leaves) dug with the taint shovel that dropped nothing yields a vitium crystal, (1 + 2 fortune, +6 silk) in 31.
         if (tool.is(FMRegistry.TAINT_SHOVEL.get()) && state.is(TAINT_MATERIAL) && !state.is(FMBlocks.TAINT_LEAVES.get())
                 && event.getDrops().isEmpty()) {
             int odds = 1 + 2 * fortune + (level(level, Enchantments.SILK_TOUCH, tool) > 0 ? 6 : 0);
             if (rand.nextInt((int) FMTuning.get("taint_shovel.shard_in")) < odds) {
-                drop(event, level, new ItemStack(FMRegistry.shard("taint")));
+                ItemStack crystal = viceCrystal(level, TTAspects.VITIUM, 1);
+                if (!crystal.isEmpty()) {
+                    drop(event, level, crystal);
+                }
             }
         }
-        // FM: nether quartz mined with Fortune in the Nether, fortune in 61, yields a greed shard.
+        // FM: nether quartz mined with Fortune in the Nether, fortune in 61, yields a desiderium crystal.
         if (level.dimension() == Level.NETHER && state.is(Blocks.NETHER_QUARTZ_ORE) && fortune > 0
                 && rand.nextInt((int) FMTuning.get("greed.quartz_in")) < fortune) {
-            drop(event, level, new ItemStack(FMRegistry.shard("greed")));
+            ItemStack crystal = viceCrystal(level, DESIDERIUM, 1);
+            if (!crystal.isEmpty()) {
+                drop(event, level, crystal);
+            }
         }
     }
 
@@ -140,14 +174,22 @@ public final class FMEvents {
         RandomSource rand = level.getRandom();
         Player killer = event.getSource().getEntity() instanceof Player p && !(p instanceof FakePlayer) ? p : null;
         if (level.dimension() == Level.NETHER) {
-            // FM: anything in the Nether that dies without a player's hand on it sheds 1-3 sloth shards, 4 in 30.
+            // FM: anything in the Nether that dies without a player's hand on it sheds 1-3 desidia crystals, 4 in 30.
             if (killer == null && rand.nextFloat() < FMTuning.get("sloth.chance")) {
-                add(event, new ItemStack(FMRegistry.shard("sloth"), 1 + rand.nextInt((int) FMTuning.get("sloth.max_count"))));
+                ItemStack crystal = viceCrystal(level, DESIDIA, 1 + rand.nextInt((int) FMTuning.get("sloth.max_count")));
+                if (!crystal.isEmpty()) {
+                    add(event, crystal);
+                }
             }
-            // FM: a zombified piglin carrying an envy shard always gives it up to the player who kills it.
-            if (killer != null && victim.getType() == EntityType.ZOMBIFIED_PIGLIN && victim.getMainHandItem().is(FMRegistry.shard("envy"))) {
-                event.getDrops().removeIf(e -> e.getItem().is(FMRegistry.shard("envy")));
-                add(event, new ItemStack(FMRegistry.shard("envy")));
+            // FM: a zombified piglin carrying an invidia crystal (or legacy envy shard) always gives it up to the player who kills it.
+            ItemStack held = victim.getMainHandItem();
+            if (killer != null && victim.getType() == EntityType.ZOMBIFIED_PIGLIN
+                    && (isCrystalOf(held, INVIDIA) || held.is(FMRegistry.shard("envy")))) {
+                event.getDrops().removeIf(e -> isCrystalOf(e.getItem(), INVIDIA) || e.getItem().is(FMRegistry.shard("envy")));
+                ItemStack crystal = viceCrystal(level, INVIDIA, 1);
+                if (!crystal.isEmpty()) {
+                    add(event, crystal);
+                }
             }
         }
         if (killer == null) {
@@ -220,17 +262,20 @@ public final class FMEvents {
         float chance = food.is(GRIM_TREATS) ? 1 : food.is(GLUTTONY_TREATS) ? (float) FMTuning.get("gluttony_treats.chance")
                 : level.dimension() == Level.NETHER ? (float) FMTuning.get("gluttony.chance") : 0;
         if (level.getRandom().nextFloat() < chance) {
-            ItemEntity shard = player.drop(new ItemStack(FMRegistry.GLUTTONY_SHARD.get()), false, false);
-            if (shard != null) {
-                shard.setDeltaMovement(shard.getDeltaMovement().add((level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.1,
-                        level.getRandom().nextFloat() * 0.05, (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.1));
+            ItemStack crystal = viceCrystal(level, GULA, 1);
+            if (!crystal.isEmpty()) {
+                ItemEntity drop = player.drop(crystal, false, false);
+                if (drop != null) {
+                    drop.setDeltaMovement(drop.getDeltaMovement().add((level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.1,
+                            level.getRandom().nextFloat() * 0.05, (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.1));
+                }
             }
         }
     }
 
     /**
-     * FM onBabySpawn: a baby animal born (or spawned) in the Nether leaves a lust shard behind, 1 in 3. FM onSpawn: one
-     * zombified piglin in 175 enters the Nether clutching an envy shard (checked on joining, after its own gear is set).
+     * FM onSpawn: one zombified piglin in 175 enters the Nether clutching an invidia crystal (checked on joining, after
+     * its own gear is set).
      */
     private static void onJoin(EntityJoinLevelEvent event) {
         if (event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.NETHER) {
@@ -238,17 +283,31 @@ public final class FMEvents {
         }
         if (event.getEntity() instanceof LivingEntity piglin && piglin.getType() == EntityType.ZOMBIFIED_PIGLIN) {
             if (level.getRandom().nextFloat() < FMTuning.get("envy.spawn_chance")) {
-                piglin.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(FMRegistry.shard("envy")));
+                ItemStack crystal = viceCrystal(level, INVIDIA, 1);
+                if (!crystal.isEmpty()) {
+                    piglin.setItemSlot(EquipmentSlot.MAINHAND, crystal);
+                }
             }
+        }
+    }
+
+    /** FM onBabySpawn: a baby animal bred in the Nether leaves a luxuria crystal behind, 1 in 3. */
+    private static void onBabySpawn(BabyEntitySpawnEvent event) {
+        if (event.isCanceled()) {
             return;
         }
-        if (!(event.getEntity() instanceof Animal baby) || !baby.isBaby()) {
+        AgeableMob child = event.getChild();
+        if (child == null || !(event.getParentA().level() instanceof ServerLevel level) || level.dimension() != Level.NETHER) {
             return;
         }
         if (level.getRandom().nextFloat() < FMTuning.get("lust.chance")) {
-            ItemEntity shard = new ItemEntity(level, baby.getX(), baby.getY(), baby.getZ(), new ItemStack(FMRegistry.shard("lust")));
-            shard.setPickUpDelay(10);
-            level.addFreshEntity(shard);
+            ItemStack crystal = viceCrystal(level, LUXURIA, 1);
+            if (!crystal.isEmpty()) {
+                var parent = event.getParentA();
+                ItemEntity drop = new ItemEntity(level, parent.getX(), parent.getY(), parent.getZ(), crystal);
+                drop.setPickUpDelay(10);
+                level.addFreshEntity(drop);
+            }
         }
     }
 
@@ -297,12 +356,49 @@ public final class FMEvents {
 
     /** FM onCrafting: the infusion that makes the Eldritch Blood Orb gives its primordial pearl back. */
     private static void onInfusion(InfusionCraftedEvent event) {
+        Player player = event.getPlayer();
+        if (player == null) {
+            return;
+        }
         if (BuiltInRegistries.ITEM.getKey(event.getResult().getItem()).equals(ForsakenMagic.id("eldritch_orb"))) {
             ItemStack pearl = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("thaumaturge",
                     "primordial_pearl")));
-            if (!event.getPlayer().getInventory().add(pearl)) {
-                event.getPlayer().drop(pearl, false);
+            if (!player.getInventory().add(pearl)) {
+                player.drop(pearl, false);
             }
         }
+    }
+
+    /** Anvil repair for morphic tools using Invidia essentia crystals (legacy envy shards still work via repairs_morphic). */
+    private static void onAnvil(AnvilUpdateEvent event) {
+        ItemStack left = event.getLeft();
+        ItemStack right = event.getRight();
+        if (!(left.getItem() instanceof MorphTools.Plain || left.getItem() instanceof MorphTools.Axe
+                || left.getItem() instanceof MorphTools.Shovel) || !left.isDamaged() || !isCrystalOf(right, INVIDIA)) {
+            return;
+        }
+        int step = Math.max(1, left.getMaxDamage() / 4);
+        int damage = left.getDamageValue();
+        int used = 0;
+        while (damage > 0 && used < right.getCount()) {
+            damage = Math.max(0, damage - step);
+            used++;
+        }
+        if (used <= 0) {
+            return;
+        }
+        ItemStack out = left.copy();
+        out.setDamageValue(damage);
+        String name = event.getName();
+        int renameCost = 0;
+        if (name != null && !name.isBlank() && !name.equals(left.getHoverName().getString())) {
+            out.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+            renameCost = 1;
+        }
+        int baseCost = left.getOrDefault(DataComponents.REPAIR_COST, 0);
+        out.set(DataComponents.REPAIR_COST, baseCost * 2 + 1);
+        event.setOutput(out);
+        event.setMaterialCost(used);
+        event.setXpCost(baseCost + used + renameCost);
     }
 }

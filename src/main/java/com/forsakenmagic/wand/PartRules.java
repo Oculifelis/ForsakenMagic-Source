@@ -114,10 +114,15 @@ public final class PartRules {
 
     public static void reload(DataMapsUpdatedEvent event) {
         event.ifRegistry(WandRod.REGISTRY_KEY, registry -> {
-            for (var entry : FMRegistry.RODS.getEntries()) {
-                Rod rules = entry.getData(FMDataMaps.CORE_RULES);
-                if (rules == null) rules = Bundled.RODS.get(entry.getId().toString());
-                var part = (RodAccess) (Object) entry.get();
+            for (var entry : registry.entrySet()) {
+                if (!ForsakenMagic.MODID.equals(entry.getKey().identifier().getNamespace())) {
+                    continue;
+                }
+                var holder = registry.wrapAsHolder(entry.getValue());
+                Rod rules = holder.getData(FMDataMaps.CORE_RULES);
+                if (rules == null) rules = Bundled.RODS.get(entry.getKey().identifier().toString());
+                if (rules == null) continue;
+                var part = (RodAccess) (Object) entry.getValue();
                 part.forsakenmagic$setCapacity(rules.capacity());
                 part.forsakenmagic$setCraftCost(rules.craftCost());
             }
@@ -125,6 +130,7 @@ public final class PartRules {
         event.ifRegistry(WandCap.REGISTRY_KEY, registry -> {
             for (var entry : FMRegistry.CAPS.getEntries()) {
                 Cap rules = cap(entry.get());
+                if (rules == null) continue;
                 var part = (CapAccess) (Object) entry.get();
                 part.forsakenmagic$setBase(rules.base());
                 part.forsakenmagic$setSpecial(rules.special());
