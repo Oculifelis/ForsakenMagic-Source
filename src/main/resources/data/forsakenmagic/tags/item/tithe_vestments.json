@@ -1,51 +1,51 @@
 {
   "values": [
     {
-      "id": "sanguinerevelations:ancient_crimson_helmet",
+      "id": "thaumaturgicconcilium:ancient_crimson_helmet",
       "required": false
     },
     {
-      "id": "sanguinerevelations:ancient_crimson_chestplate",
+      "id": "thaumaturgicconcilium:ancient_crimson_chestplate",
       "required": false
     },
     {
-      "id": "sanguinerevelations:ancient_crimson_leggings",
+      "id": "thaumaturgicconcilium:ancient_crimson_leggings",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_paladin_helmet",
+      "id": "thaumaturgicconcilium:crimson_paladin_helmet",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_paladin_chestplate",
+      "id": "thaumaturgicconcilium:crimson_paladin_chestplate",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_paladin_leggings",
+      "id": "thaumaturgicconcilium:crimson_paladin_leggings",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_ranger_helmet",
+      "id": "thaumaturgicconcilium:crimson_ranger_helmet",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_ranger_chestplate",
+      "id": "thaumaturgicconcilium:crimson_ranger_chestplate",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_ranger_leggings",
+      "id": "thaumaturgicconcilium:crimson_ranger_leggings",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_archer_helmet",
+      "id": "thaumaturgicconcilium:crimson_archer_helmet",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_archer_chestplate",
+      "id": "thaumaturgicconcilium:crimson_archer_chestplate",
       "required": false
     },
     {
-      "id": "sanguinerevelations:crimson_archer_leggings",
+      "id": "thaumaturgicconcilium:crimson_archer_leggings",
       "required": false
     }
   ]

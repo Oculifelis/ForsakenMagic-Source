@@ -28,9 +28,7 @@
     },
     {
       "text": "research.forsakenmagic.focus_hellblink.stage_1",
-      "recipes": [
-        "forsakenmagic:infusion/focus_hellblink"
-      ]
+      "recipes": []
     }
   ],
   "note_aspects": [

@@ -15,11 +15,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 
 /**
- * Tithe (with Sanguine Revelations): the caster pays {@code health_per_level} health per level of the part, and the
+ * Tithe (with Thaumaturgic Concilium): the caster pays {@code health_per_level} health per level of the part, and the
  * spell's power is multiplied by {@code 1 + power_per_level * level}. Each worn piece in the {@code vestments} tag
  * (the Crimson Cult's robes and armour by default) cuts the price by {@code discount_per_piece}, down to
  * {@code min_fraction} of it. A caster too weak to pay casts the spell unchanged. The spell part file only loads when
- * Sanguine Revelations is installed.
+ * Thaumaturgic Concilium is installed.
  */
 public final class TitheModifier extends AbstractModifierBehavior {
     public static final MapCodec<TitheModifier> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(

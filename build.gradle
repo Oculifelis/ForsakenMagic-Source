@@ -42,6 +42,8 @@ dependencies {
         runtimeOnly files(project.property('fm_extra').toString())
     }
     if (!project.hasProperty('fm_bare')) {
+        // Full JEI for the test runs: Occultism's recipe sync errors without it, and our JEI page gets loaded too.
+        runtimeOnly files('libs/jei-26.1.2-neoforge-29.47.0.111.jar')
         runtimeOnly files('libs/occultism-26.1.2-neoforge-1.259.0.jar')
         runtimeOnly files('libs/witchery-0.5.36-mc26.1.2.jar')
         runtimeOnly files('libs/kotlinforforge-6.4.0-all.jar')
@@ -130,6 +132,10 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+// ORG_GRADLE_PROJECT_fm_baseline=1: the dev server with the same test mods but without this one, to show which
+// log errors are theirs (playtest.json log_allow_baseline).
+def baselineRun = project.hasProperty('fm_baseline')
+
 // Development checks have their own mod and output; the ordinary jar contains main only.
 sourceSets {
     verification {
@@ -147,7 +153,8 @@ neoForge.runs {
         loadedMods = [checkedMod]
     }
     server {
-        loadedMods = [checkedMod]
+        loadedMods = baselineRun ? [] : [checkedMod]
+        if (baselineRun) gameDirectory = project.file('run/baseline-server')
     }
     gameTestServer {
         type = 'gameTestServer'
