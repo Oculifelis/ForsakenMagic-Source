@@ -2,6 +2,7 @@ package com.forsakenmagic.event;
 
 import com.forsakenmagic.FMBlocks;
 import com.forsakenmagic.FMComponents;
+import com.forsakenmagic.item.MobCrystalItem;
 import com.forsakenmagic.FMDataMaps;
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.ForsakenMagic;
@@ -323,7 +324,8 @@ public final class FMEvents {
             return;
         }
         EntityType<?> type = victim.getType();
-        boolean listed = type.builtInRegistryHolder().getData(FMDataMaps.CAGE_ASPECT) != null;
+        boolean tainted = MobCrystalItem.canImprintTaint(victim);
+        boolean listed = tainted || type.builtInRegistryHolder().getData(FMDataMaps.CAGE_ASPECT) != null;
         if (!listed && (FMTuning.get("wrath_cage.any_mob") <= 0 || type.builtInRegistryHolder().is(Tags.EntityTypes.BOSSES))) {
             return;
         }
@@ -331,7 +333,7 @@ public final class FMEvents {
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
             if (stack.is(FMRegistry.MOB_CRYSTAL.get()) && !stack.has(FMComponents.MOB.get())) {
-                stack.set(FMComponents.MOB.get(), BuiltInRegistries.ENTITY_TYPE.getKey(type));
+                MobCrystalItem.imprint(stack, type, tainted);
                 return;
             }
         }

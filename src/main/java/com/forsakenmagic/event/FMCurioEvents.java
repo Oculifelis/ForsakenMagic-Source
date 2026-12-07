@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.HashMap;
@@ -121,8 +122,8 @@ public final class FMCurioEvents {
             if (held <= 0) {
                 continue;
             }
-            ItemStack wand = WandVisHelper.findWandInHotbarWithRoom(player, primal, 1);
-            if (wand == null || wand.isEmpty()) {
+            ItemStack wand = wandWithRoom(player, primal);
+            if (wand.isEmpty()) {
                 continue;
             }
             int before = WandVisHelper.storedIn(wand, primal);
@@ -136,6 +137,26 @@ public final class FMCurioEvents {
         if (changed) {
             collar.set(FMComponents.COLLAR_VIS.get(), Map.copyOf(next));
         }
+    }
+
+    /**
+     * The first hotbar wand with room for at least one centivis of {@code primal}. The host's finder only offers whole
+     * vis on newer Thaumaturge builds, so a wand short by less than one vis would never be topped up. Same items as the
+     * host's finder: anything that is an ItemWand, staves and subclasses included.
+     */
+    private static ItemStack wandWithRoom(Player player, ResourceKey<IAspect> primal) {
+        for (int slot = 0; slot < 9; slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            if (hasRoom(stack, primal)) {
+                return stack;
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /** True for a wand that would take one more centivis of {@code primal} (the simulated top-up leaves nothing over). */
+    public static boolean hasRoom(ItemStack stack, ResourceKey<IAspect> primal) {
+        return stack.getItem() instanceof ItemWand && WandVisHelper.topUpCentivis(stack, primal, 1, false) == 0;
     }
 
     private static void onUseBlock(PlayerInteractEvent.RightClickBlock event) {
