@@ -17,10 +17,15 @@ public final class FMDataMaps {
      * FM Config.spawnerMobs: the mobs a Wrath Cage can spawn (and a Diabolist Fork can imprint), each with the essentia
      * that fuels it best. Synced so the mob crystal's tooltip can show it.
      */
-    public static final DataMapType<EntityType<?>, ResourceKey<IAspect>> CAGE_ASPECT = DataMapType.builder(ForsakenMagic.id("cage_aspect"),
+    public static final DataMapType<EntityType<?>, ResourceKey<IAspect>> CAGE_ASPECT = cageAspect("cage_aspect");
+    public static final DataMapType<EntityType<?>, ResourceKey<IAspect>> TAINTED_CAGE_ASPECT = cageAspect("tainted_cage_aspect");
+
+    private static DataMapType<EntityType<?>, ResourceKey<IAspect>> cageAspect(String name) {
+        return DataMapType.builder(ForsakenMagic.id(name),
                     Registries.ENTITY_TYPE, ResourceKey.codec(IAspect.REGISTRY_KEY))
             .synced(ResourceKey.codec(IAspect.REGISTRY_KEY), false)
             .build();
+    }
 
     public static final DataMapType<WandRod, PartRules.Rod> CORE_RULES = DataMapType.builder(ForsakenMagic.id("core_rules"),
             WandRod.REGISTRY_KEY, PartRules.Rod.CODEC).synced(PartRules.Rod.CODEC, false).build();
@@ -33,6 +38,7 @@ public final class FMDataMaps {
     static void register(IEventBus bus) {
         bus.addListener((RegisterDataMapTypesEvent e) -> {
             e.register(CAGE_ASPECT);
+            e.register(TAINTED_CAGE_ASPECT);
             e.register(CORE_RULES);
             e.register(CAP_RULES);
         });

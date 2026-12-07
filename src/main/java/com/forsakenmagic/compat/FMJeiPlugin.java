@@ -1,6 +1,7 @@
 package com.forsakenmagic.compat;
 
 import com.forsakenmagic.FMBlocks;
+import com.forsakenmagic.FMComponents;
 import com.forsakenmagic.FMDataMaps;
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.ForsakenMagic;
@@ -15,12 +16,15 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -38,7 +42,7 @@ import net.minecraft.world.item.ItemStack;
  */
 @JeiPlugin
 public final class FMJeiPlugin implements IModPlugin {
-    record Cage(EntityType<?> mob, Holder<IAspect> fuel) {
+    record Cage(EntityType<?> mob, Holder<IAspect> fuel, boolean tainted) {
     }
 
     static final RecipeType<Cage> WRATH_CAGE = RecipeType.create(ForsakenMagic.MODID, "wrath_cage", Cage.class);
@@ -71,6 +75,24 @@ public final class FMJeiPlugin implements IModPlugin {
         return ForsakenMagic.id("jei");
     }
 
+    /** Mob crystals differ only by their mob and taint, so JEI keeps each imprint apart. */
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        registration.registerSubtypeInterpreter(FMRegistry.MOB_CRYSTAL.get(), new ISubtypeInterpreter<ItemStack>() {
+            @Override
+            public Object getSubtypeData(ItemStack stack, UidContext context) {
+                ResourceLocation mob = stack.get(FMComponents.MOB.get());
+                return mob == null ? null : mob + (MobCrystalItem.isTainted(stack) ? "/tainted" : "");
+            }
+
+            @Override
+            public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+                Object data = getSubtypeData(stack, context);
+                return data == null ? "" : data.toString();
+            }
+        });
+    }
+
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new WrathCageCategory(registration.getJeiHelpers().getGuiHelper()));
@@ -87,9 +109,12 @@ public final class FMJeiPlugin implements IModPlugin {
         var level = Minecraft.getInstance().level;
         if (level != null) {
             HolderLookup.RegistryLookup<IAspect> aspects = level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
-            Map<ResourceKey<EntityType<?>>, ResourceKey<IAspect>> table = BuiltInRegistries.ENTITY_TYPE.getDataMap(FMDataMaps.CAGE_ASPECT);
-            table.forEach((mob, aspect) -> BuiltInRegistries.ENTITY_TYPE.getOptional(mob).ifPresent(type ->
-                    aspects.get(aspect).ifPresent(fuel -> cages.add(new Cage(type, fuel)))));
+            for (var map : List.of(FMDataMaps.CAGE_ASPECT, FMDataMaps.TAINTED_CAGE_ASPECT)) {
+                boolean tainted = map == FMDataMaps.TAINTED_CAGE_ASPECT;
+                BuiltInRegistries.ENTITY_TYPE.getDataMap(map).forEach((mob, aspect) ->
+                        BuiltInRegistries.ENTITY_TYPE.getOptional(mob).ifPresent(type ->
+                                aspects.get(aspect).ifPresent(fuel -> cages.add(new Cage(type, fuel, tainted)))));
+            }
         }
         cages.sort((a, b) -> BuiltInRegistries.ENTITY_TYPE.getKey(a.mob()).compareTo(BuiltInRegistries.ENTITY_TYPE.getKey(b.mob())));
         registration.addRecipes(WRATH_CAGE, cages);
@@ -104,13 +129,13 @@ public final class FMJeiPlugin implements IModPlugin {
 
         @Override
         public void setRecipe(IRecipeLayoutBuilder builder, Cage recipe, IFocusGroup focuses) {
-            builder.addInputSlot(4, 4).setStandardSlotBackground().addItemStack(MobCrystalItem.of(FMRegistry.MOB_CRYSTAL.get(), recipe.mob()));
+            builder.addInputSlot(4, 4).setStandardSlotBackground().addItemStack(MobCrystalItem.of(FMRegistry.MOB_CRYSTAL.get(), recipe.mob(), recipe.tainted()));
             builder.addInputSlot(24, 4).setStandardSlotBackground().addItemStack(EssentiaCrystalAccess.create(recipe.fuel(), 1));
         }
 
         @Override
         public void createRecipeExtras(IRecipeExtrasBuilder builder, Cage recipe, IFocusGroup focuses) {
-            builder.addText(Component.translatable("jei.forsakenmagic.wrath_cage.spawns", recipe.mob().getDescription()), 106, 10)
+            builder.addText(Component.translatable("jei.forsakenmagic.wrath_cage.spawns", MobCrystalItem.mobName(recipe.mob(), recipe.tainted())), 106, 10)
                     .setPosition(46, 8).setColor(0xFF404040);
             ResourceKey<IAspect> key = recipe.fuel().unwrapKey().orElseThrow();
             builder.addText(Component.translatable("jei.forsakenmagic.wrath_cage.fuel",

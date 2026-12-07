@@ -1,10 +1,12 @@
 package com.forsakenmagic.block;
 
 import com.forsakenmagic.FMBlocks;
+import com.forsakenmagic.FMDataMaps;
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.item.MobCrystalItem;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
@@ -65,8 +67,15 @@ public class WrathCageBlock extends BaseEntityBlock {
             if (type.isEmpty()) {
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }
+            // A tainted crystal only fits when the tainted_cage_aspect data names its mob; otherwise the cage would sit idle.
+            if (MobCrystalItem.isTainted(stack) && type.get().builtInRegistryHolder().getData(FMDataMaps.TAINTED_CAGE_ASPECT) == null) {
+                if (!level.isClientSide()) {
+                    player.displayClientMessage(Component.translatable("message.forsakenmagic.wrath_cage.tainted_refused", MobCrystalItem.mobName(type.get(), true)), true);
+                }
+                return ItemInteractionResult.FAIL;
+            }
             if (!level.isClientSide()) {
-                player.setItemInHand(hand, cage.swapMob(type.get()));
+                player.setItemInHand(hand, cage.swapMob(type.get(), MobCrystalItem.isTainted(stack)));
                 level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 0.6F);
                 player.displayClientMessage(cage.status(), true);
             }

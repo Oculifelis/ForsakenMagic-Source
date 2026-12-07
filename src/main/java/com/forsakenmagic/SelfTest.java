@@ -1,7 +1,11 @@
 package com.forsakenmagic;
 
 import com.forsakenmagic.block.WrathCageBlockEntity;
+import com.forsakenmagic.item.MobCrystalItem;
+import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
+import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
 import com.forsakenmagic.data.FMTuning;
+import com.forsakenmagic.event.FMCurioEvents;
 import com.forsakenmagic.wand.BalanceCore;
 import com.forsakenmagic.wand.PartRules;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -19,6 +23,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.fml.ModList;
@@ -35,7 +41,10 @@ final class SelfTest {
 
     static void register() {
         if (Boolean.getBoolean("forsakenmagic.selftest")) {
-            NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> run(e.getServer().registryAccess()));
+            NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
+                run(e.getServer().registryAccess());
+                runAuditFixes(e.getServer().overworld());
+            });
         }
     }
 
@@ -46,6 +55,9 @@ final class SelfTest {
                     tag("Mode", "desidia", "Fuel", 3, "Slothful", true, "Delay", 250));
             check(reg, "wrath_cage spent fuel drops slothful", cage, tag("Mode", "ira", "Fuel", 0, "Slothful", true),
                     tag("Mode", "ira"), "Fuel", "Slothful");
+            check(reg, "wrath_cage tainted imprint survives save and reload", cage, tag("Mob", "minecraft:pig", "Tainted", true),
+                    tag("Mob", "minecraft:pig", "Tainted", true));
+            check(reg, "wrath_cage old imprint stays ordinary", cage, tag("Mob", "minecraft:pig"), tag("Mob", "minecraft:pig"), "Tainted");
             check(reg, "wrath_cage default", cage, tag(), tag("Mode", "mob", "Delay", 20), "Fuel", "Slothful");
 
             // Primewell must stay at 0 damage even when Thaumaturge calls setDamageValue directly.
@@ -115,6 +127,43 @@ final class SelfTest {
             }
         } catch (Exception ex) {
             ForsakenMagic.LOG.error("SELFTEST FAIL crashed", ex);
+        }
+    }
+
+    /** Educational pays only for monsters; the Collar of Pain tops up a wand short by less than one vis. */
+    private static void runAuditFixes(ServerLevel level) {
+        try {
+            for (var type : List.of(EntityType.PIG, EntityType.SHEEP, EntityType.COW, EntityType.CHICKEN, EntityType.VILLAGER)) {
+                var animal = type.create(level);
+                var cage = new WrathCageBlockEntity(BlockPos.ZERO, FMBlocks.WRATH_CAGE.get().defaultBlockState());
+                boolean healthy = animal != null && !MobCrystalItem.canImprintTaint(animal);
+                boolean infected = healthy && MobTraits.add(animal, TTMobTraits.TAINTED) && MobCrystalItem.canImprintTaint(animal);
+                cage.swapMob(type, infected);
+                boolean vitium = cage.mobAspect().equals(TTAspects.VITIUM);
+                ItemStack returned = cage.swapMob(type);
+                report(infected && vitium && MobCrystalItem.isTainted(returned) && MobCrystalItem.mob(returned).orElse(null) == type,
+                        "tainted cage imprint", type.toString());
+            }
+            var zombie = EntityType.ZOMBIE.create(level);
+            var cow = EntityType.COW.create(level);
+            var villager = EntityType.VILLAGER.create(level);
+            boolean edu = FMEnchantments.paysEducational(zombie) && !FMEnchantments.paysEducational(cow)
+                    && !FMEnchantments.paysEducational(villager);
+            report(edu, "educational pays only for monsters", "zombie/cow/villager=" + FMEnchantments.paysEducational(zombie)
+                    + "/" + FMEnchantments.paysEducational(cow) + "/" + FMEnchantments.paysEducational(villager));
+
+            var wandItem = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("thaumaturge", "wand"));
+            ItemStack wand = ItemWand.create(wandItem, FMRegistry.CAP_ALCHEMICAL.get(), FMRegistry.ROD_RUBEUS.get(), false);
+            int cap = WandVisHelper.getMaxVis(wand);
+            WandVisHelper.storeVis(wand, TTAspects.AER, cap - 50);
+            boolean shortHalf = FMCurioEvents.hasRoom(wand, TTAspects.AER);
+            WandVisHelper.storeVis(wand, TTAspects.AER, cap);
+            boolean full = FMCurioEvents.hasRoom(wand, TTAspects.AER);
+            boolean plain = FMCurioEvents.hasRoom(new ItemStack(FMRegistry.PRIMEWELL.get()), TTAspects.AER);
+            report(shortHalf && !full && !plain, "sub_collar finds wand short by half a vis",
+                    "cap=" + cap + " short50=" + shortHalf + " full=" + full + " nonWand=" + plain);
+        } catch (Exception ex) {
+            ForsakenMagic.LOG.error("SELFTEST FAIL audit fixes crashed", ex);
         }
     }
 

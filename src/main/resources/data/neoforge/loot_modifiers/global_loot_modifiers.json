@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "entries": [
+    "forsakenmagic:envy_shard_compat",
+    "forsakenmagic:gluttony_shard_compat",
+    "forsakenmagic:greed_shard",
+    "forsakenmagic:greed_shard_compat",
+    "forsakenmagic:lust_shard_compat",
+    "forsakenmagic:lust_shard_lilith",
+    "forsakenmagic:pride_shard",
+    "forsakenmagic:silverfish_emerald",
+    "forsakenmagic:sloth_shard_compat",
+    "forsakenmagic:taint_shard",
+    "forsakenmagic:taint_shard_compat",
+    "forsakenmagic:tainted_blood_shard",
+    "forsakenmagic:wrath_shard"
+  ]
+}

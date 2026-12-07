@@ -1,6 +1,8 @@
 package com.forsakenmagic.block;
 
 import com.forsakenmagic.FMBlocks;
+import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
+import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
 import com.forsakenmagic.FMDataMaps;
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.ForsakenMagic;
@@ -79,6 +81,7 @@ public class WrathCageBlockEntity extends BlockEntity {
     }
 
     private @Nullable ResourceLocation mob;
+    private boolean tainted;
     private int special;
     private int wrath;
     private int sloth;
@@ -111,15 +114,20 @@ public class WrathCageBlockEntity extends BlockEntity {
     /** The mob's fuel aspect: FM's spawnerMobs entry, or greed. */
     public ResourceKey<IAspect> mobAspect() {
         EntityType<?> type = type();
-        ResourceKey<IAspect> key = type == null ? null : BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).getData(FMDataMaps.CAGE_ASPECT);
+        ResourceKey<IAspect> key = type == null ? null : BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).getData(tainted ? FMDataMaps.TAINTED_CAGE_ASPECT : FMDataMaps.CAGE_ASPECT);
         return key == null ? FALLBACK : key;
     }
 
     /** Sets the cage's mob and returns the crystal of the one it had, or empty. FM empties the special bucket on a new aspect. */
     public ItemStack swapMob(EntityType<?> type) {
+        return swapMob(type, false);
+    }
+
+    public ItemStack swapMob(EntityType<?> type, boolean tainted) {
         ItemStack old = mobCrystal();
         ResourceKey<IAspect> before = mobAspect();
         mob = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        this.tainted = tainted;
         if (!before.equals(mobAspect())) {
             special = 0;
         }
@@ -129,7 +137,7 @@ public class WrathCageBlockEntity extends BlockEntity {
 
     ItemStack mobCrystal() {
         EntityType<?> type = type();
-        return type == null ? ItemStack.EMPTY : MobCrystalItem.of(FMRegistry.MOB_CRYSTAL.get(), type);
+        return type == null ? ItemStack.EMPTY : MobCrystalItem.of(FMRegistry.MOB_CRYSTAL.get(), type, tainted);
     }
 
     public void cycleMode() {
@@ -159,7 +167,7 @@ public class WrathCageBlockEntity extends BlockEntity {
 
     public Component status() {
         EntityType<?> type = type();
-        Component name = type == null ? Component.translatable("message.forsakenmagic.wrath_cage.empty") : type.getDescription();
+        Component name = type == null ? Component.translatable("message.forsakenmagic.wrath_cage.empty") : MobCrystalItem.mobName(type, tainted);
         return Component.translatable("message.forsakenmagic.wrath_cage.status", name, aspectName(modeAspect()), aspectName(mobAspect()),
                 special, wrath, sloth);
     }
@@ -167,7 +175,7 @@ public class WrathCageBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, WrathCageBlockEntity be) {
         ServerLevel server = (ServerLevel) level;
         EntityType<?> type = be.type();
-        if (type == null) {
+        if (type == null || (be.tainted && type.builtInRegistryHolder().getData(FMDataMaps.TAINTED_CAGE_ASPECT) == null)) {
             return;
         }
         int cost = cost();
@@ -263,6 +271,11 @@ public class WrathCageBlockEntity extends BlockEntity {
             if (entity instanceof Mob spawned) {
                 spawned.finalizeSpawn(level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.SPAWNER, null);
             }
+            if (tainted && (!(entity instanceof Mob living)
+                    || (!MobTraits.isTainted(living) && !MobTraits.add(living, TTMobTraits.TAINTED)))) {
+                delay(level);
+                return;
+            }
             if (!level.tryAddFreshEntityWithPassengers(entity)) {
                 continue;
             }
@@ -300,6 +313,9 @@ public class WrathCageBlockEntity extends BlockEntity {
         if (mob != null) {
             out.putString("Mob", mob.toString());
         }
+        if (tainted) {
+            out.putBoolean("Tainted", true);
+        }
         out.putInt("Special", special);
         out.putInt("Wrath", wrath);
         out.putInt("Sloth", sloth);
@@ -315,6 +331,7 @@ public class WrathCageBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
         super.loadAdditional(in, registries);
         mob = in.contains("Mob", Tag.TAG_STRING) ? ResourceLocation.tryParse(in.getString("Mob")) : null;
+        tainted = in.getBoolean("Tainted");
         special = in.getInt("Special");
         wrath = in.getInt("Wrath");
         sloth = in.getInt("Sloth");

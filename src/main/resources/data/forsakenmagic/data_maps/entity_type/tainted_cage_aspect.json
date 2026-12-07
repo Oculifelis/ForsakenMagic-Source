@@ -1,0 +1,9 @@
+{
+  "values": {
+    "minecraft:chicken": "thaumaturge:vitium",
+    "minecraft:cow": "thaumaturge:vitium",
+    "minecraft:pig": "thaumaturge:vitium",
+    "minecraft:sheep": "thaumaturge:vitium",
+    "minecraft:villager": "thaumaturge:vitium"
+  }
+}

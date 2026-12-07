@@ -37,6 +37,9 @@ public final class FMComponents {
                     Codec.intRange(0, Integer.MAX_VALUE))).networkSynchronized(ByteBufCodecs.map(HashMap::new,
                     ResourceKey.streamCodec(IAspect.REGISTRY_KEY), ByteBufCodecs.VAR_INT)));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> TAINTED_IMPRINT =
+            COMPONENTS.registerComponentType("tainted_imprint", b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
     /** FM ItemMobCrystal "mob": the entity type a mob crystal holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> MOB = COMPONENTS.registerComponentType("mob",
             b -> b.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));

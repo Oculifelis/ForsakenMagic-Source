@@ -235,10 +235,13 @@ public final class FMEnchantments {
         }
     }
 
-    /** FM onLivingDrops educational: 3 x level times the victim's experience, on top. */
+    /**
+     * FM onLivingDrops educational: 3 x level times the victim's experience, on top. The original multiplied the mob's
+     * base experienceValue, which animals, villagers and other non-hostile creatures left at 0, so only monsters pay more.
+     */
     private static void onExperience(LivingExperienceDropEvent event) {
         Player player = event.getAttackingPlayer();
-        if (player == null || player instanceof FakePlayer || event.getEntity() instanceof Player) {
+        if (player == null || player instanceof FakePlayer || !paysEducational(event.getEntity())) {
             return;
         }
         Found<LevelBasedValue> bonus = find(player.getMainHandItem(), BONUS_EXPERIENCE.get());
@@ -246,6 +249,11 @@ public final class FMEnchantments {
             event.setDroppedExperience(event.getDroppedExperience()
                     + Math.round(event.getOriginalExperience() * bonus.value().calculate(bonus.level())));
         }
+    }
+
+    /** Educational only pays for monsters, the only mobs whose base experience the original multiplied. */
+    static boolean paysEducational(LivingEntity victim) {
+        return victim instanceof Enemy;
     }
 
     /** FM ItemMorph* onUpdate / getWarp: Voidtouched tools mend themselves anywhere in the inventory and carry warp. */
