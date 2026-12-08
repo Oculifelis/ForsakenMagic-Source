@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "chestplates": [
+    {
+      "stack": {
+        "count": 1,
+        "id": "minecraft:leather_chestplate"
+      },
+      "weight": 10
+    }
+  ],
+  "leggings": [
+    {
+      "stack": {
+        "count": 1,
+        "id": "minecraft:leather_leggings"
+      },
+      "weight": 10
+    }
+  ],
+  "weight": 10
+}

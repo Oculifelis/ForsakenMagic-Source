@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.trophy_naga.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:infusion"
+  ],
+  "column": -4,
+  "row": 24,
+  "icons": [
+    "focus:forsakenmagic:naga_dash"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.trophy_naga.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.trophy_naga.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/trophy_charge_naga"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

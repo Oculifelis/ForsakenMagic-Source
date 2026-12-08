@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumaturge:seal_blank",
+    "forsakenmagic:envy_shard"
+  ],
+  "result": {
+    "id": "forsakenmagic:seal_envy",
+    "count": 1
+  }
+}

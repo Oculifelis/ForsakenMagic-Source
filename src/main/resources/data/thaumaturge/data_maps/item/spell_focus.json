@@ -1,0 +1,46 @@
+{
+  "values": {
+    "forsakenmagic:sin_focus_wrath": {
+      "branches": 2,
+      "complexity": 40,
+      "depth": 10,
+      "repeats": 4
+    },
+    "forsakenmagic:sin_focus_envy": {
+      "branches": 2,
+      "complexity": 40,
+      "depth": 10,
+      "repeats": 2
+    },
+    "forsakenmagic:sin_focus_pride": {
+      "branches": 2,
+      "complexity": 40,
+      "depth": 14,
+      "repeats": 2
+    },
+    "forsakenmagic:sin_focus_lust": {
+      "branches": 2,
+      "complexity": 40,
+      "depth": 10,
+      "repeats": 2
+    },
+    "forsakenmagic:sin_focus_sloth": {
+      "branches": 2,
+      "complexity": 40,
+      "depth": 10,
+      "repeats": 2
+    },
+    "forsakenmagic:sin_focus_greed": {
+      "branches": 2,
+      "complexity": 40,
+      "depth": 10,
+      "repeats": 2
+    },
+    "forsakenmagic:sin_focus_gluttony": {
+      "branches": 2,
+      "complexity": 40,
+      "depth": 10,
+      "repeats": 2
+    }
+  }
+}

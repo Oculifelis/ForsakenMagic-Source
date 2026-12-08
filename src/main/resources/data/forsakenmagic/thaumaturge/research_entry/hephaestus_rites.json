@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "forbidden_arcanus"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.hephaestus_rites.title",
+  "parents": [
+    "forsakenmagic:reaper_of_sins",
+    "forsakenmagic:primewell"
+  ],
+  "column": -4,
+  "row": 32,
+  "icons": [
+    "forsakenmagic:reaper_of_sins"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.hephaestus_rites.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.hephaestus_rites.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

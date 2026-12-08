@@ -31,6 +31,14 @@ public final class FMComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CONTRACT = COMPONENTS.registerComponentType("contract",
             b -> b.persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Free casts left in a wand whose core came from a Twilight Forest scepter (new, 0.17). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SCEPTER_CHARGES = COMPONENTS.registerComponentType("scepter_charges",
+            b -> b.persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Utheric charges a grongle-cored wand holds (new, 0.17): each makes one cast rot its targets (compat/UndergardenCompat). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> UTHERIC_CHARGE = COMPONENTS.registerComponentType("utheric_charge",
+            b -> b.persistent(Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** FM ItemSubCollar: vis the collar holds, per primal, in hundredths (TC4 centivis). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Map<ResourceKey<IAspect>, Integer>>> COLLAR_VIS =
             COMPONENTS.registerComponentType("collar_vis", b -> b.persistent(Codec.unboundedMap(ResourceKey.codec(IAspect.REGISTRY_KEY),
@@ -39,6 +47,11 @@ public final class FMComponents {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> TAINTED_IMPRINT =
             COMPONENTS.registerComponentType("tainted_imprint", b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    /** Apothic Spawners upgrades a Wrath Cage item carries (new, 0.17); see block.CageUpgrades. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Map<String, Float>>> CAGE_UPGRADES =
+            COMPONENTS.registerComponentType("cage_upgrades", b -> b.persistent(com.forsakenmagic.block.CageUpgrades.CODEC)
+                    .networkSynchronized(com.forsakenmagic.block.CageUpgrades.STREAM_CODEC));
 
     /** FM ItemMobCrystal "mob": the entity type a mob crystal holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> MOB = COMPONENTS.registerComponentType("mob",

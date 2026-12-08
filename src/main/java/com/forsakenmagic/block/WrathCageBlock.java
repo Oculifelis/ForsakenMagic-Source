@@ -3,6 +3,8 @@ package com.forsakenmagic.block;
 import com.forsakenmagic.FMBlocks;
 import com.forsakenmagic.FMDataMaps;
 import com.forsakenmagic.FMRegistry;
+import com.forsakenmagic.compat.TinkererCompat;
+import com.forsakenmagic.compat.apothicspawners.ApothicSpawnersCompat;
 import com.forsakenmagic.item.MobCrystalItem;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -86,6 +88,21 @@ public class WrathCageBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
+        // Apothic Spawners modifier items (sugar, clocks, chorus fruit...), with quartz in the off hand for the inverse.
+        if (hand == InteractionHand.MAIN_HAND) {
+            Boolean upgraded = ApothicSpawnersCompat.useOnCage(stack, player.getOffhandItem(), level, pos, player, cage);
+            if (upgraded != null) {
+                return upgraded ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+            }
+        }
+        Boolean djinni = CageDjinni.useOnCage(stack, level, pos, player, cage);
+        if (djinni != null) {
+            return djinni ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+        }
+        Boolean tinkerer = TinkererCompat.useOnCage(stack, level, pos, player, cage);
+        if (tinkerer != null) {
+            return tinkerer ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+        }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
@@ -93,6 +110,11 @@ public class WrathCageBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof WrathCageBlockEntity cage) {
             player.sendOverlayMessage(cage.status());
+            var lines = CageUpgrades.lines(cage.upgrades());
+            if (!lines.isEmpty()) {
+                player.sendSystemMessage(Component.translatable("tooltip.forsakenmagic.wrath_cage.upgrades").append(" ")
+                        .append(net.minecraft.network.chat.ComponentUtils.formatList(lines, Component.literal(", "))));
+            }
         }
         return InteractionResult.SUCCESS;
     }

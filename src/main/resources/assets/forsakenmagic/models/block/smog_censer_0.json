@@ -1,0 +1,6 @@
+{
+  "parent": "forsakenmagic:block/smog_censer",
+  "textures": {
+    "tank": "forsakenmagic:block/smog_censer_tank_0"
+  }
+}

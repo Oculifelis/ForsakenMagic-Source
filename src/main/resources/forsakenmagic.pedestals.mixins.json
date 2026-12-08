@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.forsakenmagic.compatmixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "InfusionMatrixMixin",
+    "IngredientStageMixin",
+    "MatrixEnvironmentMixin",
+    "MatrixPullEffectsMixin"
+  ]
+}

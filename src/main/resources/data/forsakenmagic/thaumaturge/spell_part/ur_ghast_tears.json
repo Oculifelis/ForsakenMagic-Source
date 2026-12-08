@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "aspect": "thaumaturge:ignis",
+  "behavior": {
+    "type": "forsakenmagic:trophy_trait",
+    "trait": "burst",
+    "charge": "forsakenmagic:trophy_charge_ur_ghast",
+    "strength": 2,
+    "strength_per_power": 0.75,
+    "radius": 5,
+    "seconds": 8,
+    "reach": 24,
+    "sound": "minecraft:entity.ghast.shoot"
+  },
+  "color": 14711354,
+  "complexity": 4,
+  "fx": "thaumaturge:flame",
+  "icon": "forsakenmagic:textures/foci/ur_ghast_tears.png",
+  "research": {
+    "entry": "forsakenmagic:trophy_ur_ghast"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

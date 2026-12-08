@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturgictinkerer"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.ichorium_skull_axe.title",
+  "parents": [
+    "forsakenmagic:skull_axe"
+  ],
+  "column": -2,
+  "row": 22,
+  "icons": [
+    "forsakenmagic:ichorium_skull_axe"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.ichorium_skull_axe.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ],
+      "warp": 2
+    },
+    {
+      "text": "research.forsakenmagic.ichorium_skull_axe.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/ichorium_skull_axe"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forsakenmagic:ira",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

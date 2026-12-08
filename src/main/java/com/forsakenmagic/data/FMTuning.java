@@ -76,6 +76,60 @@ public final class FMTuning {
         DEFAULTS.put("wildwood_core.interval_ticks", new Spec(100, 1, 1200));
         DEFAULTS.put("wildwood_core.fill", new Spec(0.5, 0, 1));
         DEFAULTS.put("wildwood_core.vis_per_item", new Spec(5, 1, 1000));
+        // Thaumaturgic Tinkerer (new, 0.17): Wrath Cage spawns bought with soul aspects, and the Ichorium Skulltaker.
+        DEFAULTS.put("tinkerer.soul_spawns", new Spec(1, 0, 64));
+        DEFAULTS.put("tinkerer.condensed_soul_spawns", new Spec(9, 0, 576));
+        DEFAULTS.put("tinkerer.cage_max_spawns", new Spec(64, 1, 4096));
+        DEFAULTS.put("tinkerer.ichorium_skull_bonus", new Spec(2, 0, 64));
+        DEFAULTS.put("sinwoven_cap.per_warp", new Spec(1, 0, 100));
+        DEFAULTS.put("sinwoven_cap.max_discount", new Spec(30, 0, 100));
+        // Twilight Forest compat (new, 0.17).
+        DEFAULTS.put("fiery_cap.refund_vis", new Spec(3, 0, 100));
+        DEFAULTS.put("fiery_cap.window_ticks", new Spec(100, 1, 1200));
+        DEFAULTS.put("knightmetal_cap.per_armor", new Spec(0.025, 0, 1));
+        DEFAULTS.put("knightmetal_cap.max_bonus", new Spec(0.5, 0, 10));
+        DEFAULTS.put("utheric_rot.charges_per_shard", new Spec(8, 0, 10000));
+        DEFAULTS.put("utheric_rot.caster_damage", new Spec(1, 0, 100));
+        DEFAULTS.put("utheric_rot.window_ticks", new Spec(100, 1, 12000));
+        DEFAULTS.put("utheric_rot.virulence_ticks", new Spec(100, 1, 12000));
+        DEFAULTS.put("utheric_rot.virulence_level", new Spec(0, 0, 9));
+        DEFAULTS.put("steeleaf_cap.interval_ticks", new Spec(100, 1, 12000));
+        DEFAULTS.put("steeleaf_cap.vis_per_pulse", new Spec(1, 0, 100));
+        DEFAULTS.put("steeleaf_cap.max_fill", new Spec(0.25, 0, 1));
+        DEFAULTS.put("scepter_cores.charges", new Spec(16, 0, 10000));
+        DEFAULTS.put("scepter_cores.charges_per_fuel", new Spec(4, 0, 10000));
+        DEFAULTS.put("twilight_ward.interval_ticks", new Spec(10, 1, 1200));
+        DEFAULTS.put("twilight_ward.vis_cost", new Spec(0.25, 0, 100));
+        DEFAULTS.put("sin_log_core.interval_ticks", new Spec(100, 20, 12000));
+        DEFAULTS.put("sin_log_core.radius", new Spec(6, 1, 16));
+        DEFAULTS.put("sin_log_core.vis_drain", new Spec(1, 0, 100));
+        DEFAULTS.put("sin_log_core.cage_spawns", new Spec(1, 0, 64));
+        DEFAULTS.put("sin_log_core.cage_max_spawns", new Spec(64, 1, 4096));
+        DEFAULTS.put("sin_log_core.growth_tries", new Spec(4, 0, 64));
+        // Integrations 0.17: Wyrmheart Brazier, dragon heart golem cores, tainted golems, sin seals.
+        DEFAULTS.put("wyrmheart_brazier.fuel_ticks", new Spec(2400, 20, 72000));
+        DEFAULTS.put("wyrmheart_brazier.forge_power", new Spec(1, 0, 1000));
+        DEFAULTS.put("wyrmheart_brazier.vis_interval", new Spec(100, 20, 12000));
+        DEFAULTS.put("wyrmheart_brazier.vis_drain", new Spec(0.5, 0, 100));
+        DEFAULTS.put("heart_core.cooldown_ticks", new Spec(40, 1, 1200));
+        DEFAULTS.put("heart_core.range", new Spec(6, 1, 32));
+        DEFAULTS.put("heart_core.fire_seconds", new Spec(4, 0, 60));
+        DEFAULTS.put("heart_core.fire_damage", new Spec(2, 0, 100));
+        DEFAULTS.put("heart_core.ice_slow_ticks", new Spec(60, 0, 1200));
+        DEFAULTS.put("heart_core.ice_damage", new Spec(2, 0, 100));
+        DEFAULTS.put("heart_core.freeze_radius", new Spec(2, 0, 6));
+        DEFAULTS.put("heart_core.lightning_damage", new Spec(3, 0, 100));
+        DEFAULTS.put("heart_core.chain_targets", new Spec(2, 0, 16));
+        DEFAULTS.put("heart_core.chain_range", new Spec(4, 0, 16));
+        DEFAULTS.put("taint_golem.rot_interval", new Spec(200, 20, 72000));
+        DEFAULTS.put("taint_golem.rot_damage", new Spec(1, 0, 100));
+        DEFAULTS.put("sin_seals.greed_reach", new Spec(2, 0, 16));
+        DEFAULTS.put("sin_seals.wrath_memory_ticks", new Spec(600, 20, 72000));
+        DEFAULTS.put("sin_seals.sloth_player_range", new Spec(16, 0, 64));
+        DEFAULTS.put("sin_seals.pride_radius", new Spec(8, 1, 32));
+        DEFAULTS.put("sin_seals.pride_buff_ticks", new Spec(100, 20, 1200));
+        DEFAULTS.put("sin_seals.envy_scan_range", new Spec(8, 1, 32));
+        DEFAULTS.put("sin_seals.feed_stack", new Spec(16, 1, 64));
         // Situational caps (new, 0.10.0): extra vis discount in percent while the condition holds.
         DEFAULTS.put("utherium_cap.discount", new Spec(25, 0, 100));
         DEFAULTS.put("voidic_cap.discount", new Spec(35, 0, 100));
@@ -89,6 +143,9 @@ public final class FMTuning {
         // Phase 9 (new, 0.11.0).
         DEFAULTS.put("rubeus_core.interval_ticks", new Spec(100, 1, 1200));
         DEFAULTS.put("rubeus_core.fill", new Spec(0.33, 0, 1));
+        DEFAULTS.put("witch_brew.interval_ticks", new Spec(100, 1, 1200));
+        DEFAULTS.put("witch_brew.fill", new Spec(0.5, 0, 1));
+        DEFAULTS.put("witch_brew.vis_per_item", new Spec(15, 0, 1000));
         DEFAULTS.put("jellyshroom_core.blocks_per_vis", new Spec(2, 0.1, 100));
         DEFAULTS.put("jellyshroom_core.max_vis", new Spec(20, 0, 1000));
         DEFAULTS.put("jellyshroom_core.cushion", new Spec(0.5, 0, 1));
@@ -103,6 +160,7 @@ public final class FMTuning {
         DEFAULTS.put("cincinnasite_cap.discount", new Spec(20, 0, 100));
         DEFAULTS.put("cincinnasite_cap.min_light", new Spec(12, 0, 15));
         DEFAULTS.put("terminite_cap.max_discount", new Spec(30, 0, 100));
+        DEFAULTS.put("titanite_cap.max_discount", new Spec(30, 0, 100));
         DEFAULTS.put("thallasium_cap.discount", new Spec(25, 0, 100));
         DEFAULTS.put("luminous_cap.per_luck", new Spec(5, 0, 100));
         DEFAULTS.put("luminous_cap.max_discount", new Spec(30, 0, 100));
@@ -138,6 +196,8 @@ public final class FMTuning {
         DEFAULTS.put("wrath_cage.cost", new Spec(5, 0, 64));
         DEFAULTS.put("wrath_cage.spawns_per_fuel", new Spec(4, 1, 1000));
         DEFAULTS.put("wrath_cage.any_mob", new Spec(0, 0, 1));
+        // Apothic Spawners Burning upgrade on the Wrath Cage (new, 0.17): how long each spawn burns.
+        DEFAULTS.put("apothic_spawners.burning_seconds", new Spec(30, 1, 3600));
 
         DEFAULTS.put("profane_core.contract", new Spec(25000, 0, 10_000_000));
         DEFAULTS.put("profane_core.warp_in", new Spec(2501, 1, 10_000_000));
@@ -154,12 +214,50 @@ public final class FMTuning {
         DEFAULTS.put("bloodwell.health_cost", new Spec(2, 0, 1000));
         DEFAULTS.put("bloodwell.health_floor", new Spec(6, 0, 1000));
         DEFAULTS.put("boundwell.lp", new Spec(10000, 0, 10_000_000));
+        // Corrupted Primewell (new, 0.17): research table save chance added (total capped), and per aspect drawn a chance of
+        // normal warp. Thaumaturge's own table aids cap at 0.5 and Research Mastery adds a flat 0.1 free stroke.
+        DEFAULTS.put("corrupted_primewell.save_chance", new Spec(0.2, 0, 1));
+        DEFAULTS.put("corrupted_primewell.save_cap", new Spec(0.7, 0, 1));
+        DEFAULTS.put("corrupted_primewell.warp_chance", new Spec(0.03, 0, 1));
+        DEFAULTS.put("corrupted_primewell.warp", new Spec(1, 0, 100));
         // FM ItemBloodRapier: drains max(4000, a quarter) LP, Blood Seal for 1200 ticks.
         DEFAULTS.put("blood_rapier.drain_floor", new Spec(4000, 0, 10_000_000));
         DEFAULTS.put("blood_rapier.seal_ticks", new Spec(1200, 0, 72000));
         // FM onGetHurt: an alchemical-capped blood wand inflicts Weakness III for 60 ticks.
         DEFAULTS.put("alchemical_cap.weakness_ticks", new Spec(60, 0, 72000));
         DEFAULTS.put("alchemical_cap.weakness_amplifier", new Spec(2, 0, 255));
+        // Sin Censer (new, 0.17): burn time of one crystal, crystals held per sin, reach to the matrix, flux multiplier while
+        // burning, and the per-sin bonuses (Wrath speed divisor, Greed cost multiplier, Pride stability, Sloth fizzle chance,
+        // Envy extra-item chance, Gluttony flux eaten, Lust experience).
+        DEFAULTS.put("sin_censer.burn_ticks", new Spec(6000, 20, 720000));
+        DEFAULTS.put("sin_censer.max_stock", new Spec(16, 1, 64));
+        DEFAULTS.put("sin_censer.range", new Spec(4, 0, 16));
+        DEFAULTS.put("sin_censer.range_y", new Spec(3, 0, 16));
+        DEFAULTS.put("sin_censer.flux_mult", new Spec(1.2, 0, 10));
+        DEFAULTS.put("sin_censer.wrath_speed", new Spec(1.2, 0.1, 10));
+        DEFAULTS.put("sin_censer.greed_cost", new Spec(0.9, 0, 10));
+        DEFAULTS.put("sin_censer.pride_stability", new Spec(0.1, -10, 10));
+        DEFAULTS.put("sin_censer.sloth_fizzle", new Spec(0.25, 0, 1));
+        DEFAULTS.put("sin_censer.envy_chance", new Spec(0.08, 0, 1));
+        DEFAULTS.put("sin_censer.gluttony_flux", new Spec(5, 0, 1000));
+        DEFAULTS.put("sin_censer.lust_xp", new Spec(5, 0, 10000));
+        // Twilight Taint Wall (new, 0.17): ticks before a signalled wall vanishes and passes it on, ticks it stays gone, and the last
+        // ticks of that time it glows before it returns. Twilight Forest reappearing block timing.
+        DEFAULTS.put("twilight_taint_wall.chain_delay", new Spec(2, 1, 200));
+        DEFAULTS.put("twilight_taint_wall.vanish_ticks", new Spec(80, 2, 72000));
+        DEFAULTS.put("twilight_taint_wall.warn_ticks", new Spec(15, 1, 1200));
+        // Smog Censer (new, 0.17): ticks between fills on a smog vent, Perditio and Vitium added each fill, and the most of each it holds.
+        DEFAULTS.put("smog_censer.interval_ticks", new Spec(200, 1, 72000));
+        DEFAULTS.put("smog_censer.essentia_per_fill", new Spec(1, 0, 64));
+        DEFAULTS.put("smog_censer.capacity", new Spec(32, 1, 1024));
+        // Warp Pact (Witchery): how long a signed pact holds warp still, and how far demons sense the holder.
+        DEFAULTS.put("warp_pact.duration_ticks", new Spec(24000, 20, 1000000));
+        DEFAULTS.put("warp_pact.hunt_range", new Spec(24, 0, 128));
+        // Moonworm Lantern (Twilight Forest): how far and how wide it looks, how many blocks it lights, and its cooldown.
+        DEFAULTS.put("moonworm_lantern.range", new Spec(16, 1, 48));
+        DEFAULTS.put("moonworm_lantern.cone_degrees", new Spec(30, 1, 90));
+        DEFAULTS.put("moonworm_lantern.max_marks", new Spec(64, 0, 512));
+        DEFAULTS.put("moonworm_lantern.cooldown_ticks", new Spec(100, 1, 6000));
     }
 
     private static volatile Map<String, Double> values = Map.of();

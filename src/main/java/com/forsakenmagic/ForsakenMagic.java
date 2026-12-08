@@ -34,9 +34,25 @@ public final class ForsakenMagic {
         FMEnchantments.register(modBus);
         FMSpellBehaviors.register(modBus);
         com.forsakenmagic.compat.castersgauntlet.GauntletCompat.init(modBus);
+        com.forsakenmagic.compat.FundamentumContent.init(modBus);
         FMEvents.register();
         FMCurioEvents.register();
         WandBonusEvents.register();
+        com.forsakenmagic.compat.TinkererCompat.register();
+        com.forsakenmagic.compat.TwilightCompat.register();
+        com.forsakenmagic.compat.UndergardenCompat.register();
+        com.forsakenmagic.compat.WitcheryCompat.register();
+        com.forsakenmagic.item.WarpPactItem.register();
+        com.forsakenmagic.compat.apotheosis.ApotheosisCompat.register(modBus);
+        com.forsakenmagic.compat.apothicspawners.ApothicSpawnersCompat.register();
+        com.forsakenmagic.block.CageDjinni.register();
+        com.forsakenmagic.item.CorruptedPrimewell.register();
+        com.forsakenmagic.compat.VoidscapeCompat.register();
+        com.forsakenmagic.spell.SpellParts.register();
+        com.forsakenmagic.golem.FMGolems.register(modBus);
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT) {
+            com.forsakenmagic.client.FMGolemClient.init(modBus);
+        }
         NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent e) -> e.addListener(id("tuning"), new FMTuning.Listener()));
     }
 

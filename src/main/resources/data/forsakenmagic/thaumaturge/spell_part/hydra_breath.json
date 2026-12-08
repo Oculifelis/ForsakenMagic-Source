@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "aspect": "thaumaturge:ignis",
+  "behavior": {
+    "type": "forsakenmagic:trophy_trait",
+    "trait": "burst",
+    "charge": "forsakenmagic:trophy_charge_hydra",
+    "strength": 4,
+    "strength_per_power": 1.5,
+    "radius": 2.5,
+    "seconds": 4,
+    "reach": 16,
+    "sound": "minecraft:entity.blaze.shoot"
+  },
+  "color": 12075036,
+  "complexity": 4,
+  "fx": "thaumaturge:flame",
+  "icon": "forsakenmagic:textures/foci/hydra_breath.png",
+  "research": {
+    "entry": "forsakenmagic:trophy_hydra"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

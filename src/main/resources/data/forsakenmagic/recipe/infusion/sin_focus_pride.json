@@ -1,0 +1,43 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 25
+    },
+    {
+      "aspect": "forsakenmagic:superbia",
+      "amount": 40
+    }
+  ],
+  "catalyst": "thaumaturge:focus_2",
+  "components": [
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:superbia"
+        }
+      }
+    },
+    "forsakenmagic:pride_shard",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:superbia"
+        }
+      }
+    },
+    "forsakenmagic:pride_shard"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:sin_foci"
+  },
+  "result": {
+    "id": "forsakenmagic:sin_focus_pride"
+  }
+}

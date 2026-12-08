@@ -1,6 +1,7 @@
 package com.forsakenmagic.block;
 
 import com.forsakenmagic.FMBlocks;
+import com.forsakenmagic.FMComponents;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
 import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
 import com.forsakenmagic.FMDataMaps;
@@ -15,7 +16,10 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -36,6 +40,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * FM TileEntityWrathCage + WrathSpawnerLogic: a spawner for the mob in its crystal, fuelled by essentia. Every
@@ -50,11 +56,8 @@ public class WrathCageBlockEntity extends BlockEntity {
     public static final ResourceKey<IAspect> FALLBACK = ResourceKey.create(IAspect.REGISTRY_KEY,
             Identifier.fromNamespaceAndPath("thaumaturge", "desiderium"));
     private static final int BUCKET = 64;
-    private static final int MIN_DELAY = 200;
-    private static final int MAX_DELAY = 300;
-    private static final int SPAWN_TRIES = 3;
-    private static final int MAX_NEARBY = 6;
-    private static final int RANGE = 4;
+    // The spawner's own delay, spawn count, mob cap and range live in CageUpgrades.CAGE_DEFAULTS (200-300, 3, 6, 4);
+    // Apothic Spawners upgrades change them per cage.
 
     /** Which essentia the Diabolist Fork has the cage ask tubes for. Saved by name. */
     public enum Mode {
@@ -91,6 +94,10 @@ public class WrathCageBlockEntity extends BlockEntity {
     private int fuel;
     private boolean slothful;
     private int spawnDelay = 20;
+    /** Apothic Spawners upgrades (new, 0.17), stat path to value; see {@link CageUpgrades}. */
+    private final Map<String, Float> upgrades = new HashMap<>();
+    /** A Bound Djinni gathers the drops of this cage's spawns (new, 0.17); see {@link CageDjinni}. Ends when the cage breaks. */
+    private boolean djinni;
     private final Sink sink = new Sink();
 
     public WrathCageBlockEntity(BlockPos pos, BlockState state) {
@@ -138,6 +145,30 @@ public class WrathCageBlockEntity extends BlockEntity {
         return type == null ? ItemStack.EMPTY : MobCrystalItem.of(FMRegistry.MOB_CRYSTAL.get(), type, tainted);
     }
 
+    public Map<String, Float> upgrades() {
+        return java.util.Collections.unmodifiableMap(upgrades);
+    }
+
+    public void setUpgrades(Map<String, Float> next) {
+        upgrades.clear();
+        upgrades.putAll(next);
+        setChanged();
+    }
+
+    public boolean djinni() {
+        return djinni;
+    }
+
+    /** False when a djinni already serves this cage. */
+    public boolean bindDjinni() {
+        if (djinni) {
+            return false;
+        }
+        djinni = true;
+        setChanged();
+        return true;
+    }
+
     public void cycleMode() {
         mode = mode.next();
         setChanged();
@@ -166,8 +197,9 @@ public class WrathCageBlockEntity extends BlockEntity {
     public Component status() {
         EntityType<?> type = type();
         Component name = type == null ? Component.translatable("message.forsakenmagic.wrath_cage.empty") : MobCrystalItem.mobName(type, tainted);
-        return Component.translatable("message.forsakenmagic.wrath_cage.status", name, aspectName(modeAspect()), aspectName(mobAspect()),
+        Component line = Component.translatable("message.forsakenmagic.wrath_cage.status", name, aspectName(modeAspect()), aspectName(mobAspect()),
                 special, wrath, sloth);
+        return djinni ? Component.empty().append(line).append(Component.translatable("message.forsakenmagic.wrath_cage.djinni_line")) : line;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WrathCageBlockEntity be) {
@@ -177,7 +209,8 @@ public class WrathCageBlockEntity extends BlockEntity {
             return;
         }
         int cost = cost();
-        if (!level.hasNeighborSignal(pos)) {
+        // A redstone signal stops the cage; with the Redstone Control upgrade it runs only while powered.
+        if (level.hasNeighborSignal(pos) == CageUpgrades.flag(be.upgrades, CageUpgrades.REDSTONE_CONTROL)) {
             be.spawnerTick(server, pos, type, cost);
         }
         if (cost > 0 && level.getGameTime() % 5 == 0 && (be.special < BUCKET || be.wrath < BUCKET || be.sloth < BUCKET)) {
@@ -187,6 +220,10 @@ public class WrathCageBlockEntity extends BlockEntity {
             RandomSource r = level.getRandom();
             server.sendParticles(new DustParticleOptions(0x870404, 1.0F), pos.getX() + r.nextDouble(), pos.getY() + r.nextDouble(),
                     pos.getZ() + r.nextDouble(), 2, 0.1, 0.1, 0.1, 0.0);
+        }
+        // A bound djinni shows as a slow curl of blue flame over the cage.
+        if (be.djinni && level.getGameTime() % 20 == 0) {
+            server.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);
         }
     }
 
@@ -247,15 +284,18 @@ public class WrathCageBlockEntity extends BlockEntity {
             return;
         }
         RandomSource random = level.getRandom();
-        for (int i = 0; i < SPAWN_TRIES && (fuel > 0 || cost <= 0); i++) {
-            AABB around = new AABB(pos).inflate(RANGE * 2, 4, RANGE * 2);
-            if (level.getEntities(type, around, e -> true).size() >= MAX_NEARBY) {
+        int tries = Math.max(1, CageUpgrades.getInt(upgrades, CageUpgrades.SPAWN_COUNT));
+        int range = Math.max(0, CageUpgrades.getInt(upgrades, CageUpgrades.SPAWN_RANGE));
+        int maxNearby = Math.max(1, CageUpgrades.getInt(upgrades, CageUpgrades.MAX_NEARBY));
+        for (int i = 0; i < tries && (fuel > 0 || cost <= 0); i++) {
+            AABB around = new AABB(pos).inflate(range * 2, 4, range * 2);
+            if (level.getEntities(type, around, e -> true).size() >= maxNearby) {
                 delay(level);
                 return;
             }
-            double x = pos.getX() + (random.nextDouble() - random.nextDouble()) * RANGE + 0.5;
+            double x = pos.getX() + (random.nextDouble() - random.nextDouble()) * range + 0.5;
             double y = pos.getY() + random.nextInt(3) - 1;
-            double z = pos.getZ() + (random.nextDouble() - random.nextDouble()) * RANGE + 0.5;
+            double z = pos.getZ() + (random.nextDouble() - random.nextDouble()) * range + 0.5;
             AABB box = type.getSpawnAABB(x, y, z);
             if (!level.noCollision(box) || level.containsAnyLiquid(box)) {
                 continue;
@@ -273,6 +313,10 @@ public class WrathCageBlockEntity extends BlockEntity {
                     || (!MobTraits.isTainted(living) && !MobTraits.add(living, TTMobTraits.TAINTED)))) {
                 delay(level);
                 return;
+            }
+            CageUpgrades.applyToSpawn(upgrades, entity);
+            if (djinni) {
+                entity.getPersistentData().putLong(CageDjinni.TAG, pos.asLong());
             }
             if (!level.tryAddFreshEntityWithPassengers(entity)) {
                 continue;
@@ -293,6 +337,18 @@ public class WrathCageBlockEntity extends BlockEntity {
         setFuel((int) FMTuning.get("wrath_cage.spawns_per_fuel"), sloth);
     }
 
+    /**
+     * Thaumaturgic Tinkerer soul aspects (new, 0.17): spawns on top of the fuel left, up to {@code max}. False when the
+     * cage is already that full.
+     */
+    public boolean addSpawns(int spawns, int max) {
+        if (spawns <= 0 || fuel >= max) {
+            return false;
+        }
+        setFuel(Math.min(max, fuel + spawns), slothful);
+        return true;
+    }
+
     /** The one place the fuel changes: spent fuel is never slothful. */
     private void setFuel(int spawns, boolean sloth) {
         fuel = Math.max(0, spawns);
@@ -301,7 +357,8 @@ public class WrathCageBlockEntity extends BlockEntity {
     }
 
     private void delay(Level level) {
-        spawnDelay = MIN_DELAY + level.getRandom().nextInt(MAX_DELAY - MIN_DELAY) + (slothful ? 200 : 0);
+        int min = CageUpgrades.minDelay(upgrades);
+        spawnDelay = min + level.getRandom().nextInt(CageUpgrades.maxDelay(upgrades) - min) + (slothful ? 200 : 0);
         setChanged();
     }
 
@@ -332,6 +389,12 @@ public class WrathCageBlockEntity extends BlockEntity {
             out.putBoolean("Slothful", slothful);
         }
         out.putInt("Delay", spawnDelay);
+        if (!upgrades.isEmpty()) {
+            out.store("Upgrades", CageUpgrades.CODEC, upgrades);
+        }
+        if (djinni) {
+            out.putBoolean("Djinni", true);
+        }
     }
 
     @Override
@@ -346,6 +409,34 @@ public class WrathCageBlockEntity extends BlockEntity {
         fuel = Math.max(0, in.getIntOr("Fuel", 0));
         slothful = fuel > 0 && in.getBooleanOr("Slothful", false);
         spawnDelay = in.getIntOr("Delay", 20);
+        upgrades.clear();
+        in.read("Upgrades", CageUpgrades.CODEC).ifPresent(upgrades::putAll);
+        djinni = in.getBooleanOr("Djinni", false);
+    }
+
+    /** Upgrades ride on the dropped cage (loot table copy_components) and come back when it is placed. */
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        if (!upgrades.isEmpty()) {
+            components.set(FMComponents.CAGE_UPGRADES.get(), Map.copyOf(upgrades));
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        super.applyImplicitComponents(components);
+        Map<String, Float> held = components.get(FMComponents.CAGE_UPGRADES.get());
+        if (held != null) {
+            upgrades.clear();
+            upgrades.putAll(held);
+        }
+    }
+
+    @Override
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        output.discard("Upgrades");
     }
 
     /** What tubes see: an input-only end asking for the essentia the fork picked, while that bucket has room. */

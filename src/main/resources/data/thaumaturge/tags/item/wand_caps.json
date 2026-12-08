@@ -19,6 +19,13 @@
     "forsakenmagic:wand_cap_dragonsteel_ice",
     "forsakenmagic:wand_cap_dragonsteel_lightning",
     "forsakenmagic:wand_cap_luminous",
-    "forsakenmagic:wand_cap_sunstone"
+    "forsakenmagic:wand_cap_sunstone",
+    "forsakenmagic:wand_cap_sinwoven",
+    "forsakenmagic:wand_cap_fiery",
+    "forsakenmagic:wand_cap_knightmetal",
+    "forsakenmagic:wand_cap_steeleaf",
+    "forsakenmagic:wand_cap_froststeel",
+    "forsakenmagic:wand_cap_ichor",
+    "forsakenmagic:wand_cap_titanite"
   ]
 }

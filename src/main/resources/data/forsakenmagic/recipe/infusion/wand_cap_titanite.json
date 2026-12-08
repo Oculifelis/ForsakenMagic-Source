@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "voidscape"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_thaumium_inert",
+  "components": [
+    "voidscape:titanite_shard",
+    "voidscape:titanite_shard",
+    "voidscape:titanite_chunk"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:caps_voidscape"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_titanite"
+  }
+}

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "forsakenmagic:bled_dry"
+    "forsakenmagic:bled_dry",
+    "forsakenmagic:shadow_magic",
+    "forsakenmagic:arcane_magic"
   ]
 }

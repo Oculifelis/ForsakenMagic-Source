@@ -1,0 +1,108 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "affix_data": {
+    "affix_chance": 0.3
+  },
+  "basic_data": {
+    "bonus_loot": [
+      "forsakenmagic:entity/sin_champion/pride"
+    ],
+    "constraints": {
+      "dimensions": [
+        "minecraft:the_nether"
+      ]
+    },
+    "name": {
+      "translate": "elite.forsakenmagic.pride_champion",
+      "color": "gold"
+    },
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_item_use",
+            "spawner",
+            "mob_summoned"
+          ]
+        }
+      }
+    ],
+    "valid_gear_sets": {
+      "frontier": "#forsakenmagic:sin_pride",
+      "ascent": "#forsakenmagic:sin_pride",
+      "summit": "#forsakenmagic:sin_pride",
+      "pinnacle": "#forsakenmagic:sin_pride"
+    },
+    "weights": {
+      "frontier": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "ascent": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "summit": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "pinnacle": {
+        "quality": 0.1,
+        "weight": 100
+      }
+    }
+  },
+  "entities": [
+    "minecraft:skeleton"
+  ],
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:max_health",
+        "operation": "add_value",
+        "value": 40.0
+      },
+      {
+        "attribute": "minecraft:armor_toughness",
+        "operation": "add_value",
+        "value": 4.0
+      },
+      {
+        "attribute": "apothic_attributes:arrow_damage",
+        "operation": "add_multiplied_total",
+        "value": {
+          "min": 0.3,
+          "max": 0.6
+        }
+      },
+      {
+        "attribute": "minecraft:knockback_resistance",
+        "operation": "add_value",
+        "value": 1.0
+      }
+    ],
+    "effects": [
+      {
+        "amplifier": 0.0,
+        "effect": "minecraft:resistance"
+      },
+      {
+        "amplifier": 0.0,
+        "effect": "minecraft:glowing"
+      }
+    ],
+    "enchant_chance": 0.5,
+    "enchantment_levels": {
+      "primary": 25,
+      "secondary": 15
+    }
+  },
+  "success_chance": 0.008
+}

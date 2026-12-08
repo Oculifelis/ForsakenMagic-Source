@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "voidscape"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.caps_voidscape.title",
+  "parents": [
+    "forsakenmagic:cap_voidic",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": -4,
+  "row": 30,
+  "icons": [
+    "forsakenmagic:wand_cap_ichor",
+    "forsakenmagic:wand_cap_titanite"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.caps_voidscape.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.caps_voidscape.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_ichor",
+        "forsakenmagic:infusion/wand_cap_titanite"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

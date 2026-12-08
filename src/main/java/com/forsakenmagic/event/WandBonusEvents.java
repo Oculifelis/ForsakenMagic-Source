@@ -5,6 +5,7 @@ import com.forsakenmagic.ForsakenMagic;
 import com.forsakenmagic.data.FMTuning;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.forsakenmagic.wand.PartRules;
+import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
@@ -22,7 +23,19 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import com.leclowndu93150.thaumaturge.api.spell.event.SpellEffectEvent;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
@@ -39,7 +52,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * while burning or in the Nether, lunatic crystal under the night sky (most at full moon), shadow crystal in the dark.
  *
  * <p>Phase 9 caps (0.11.0): cincinnasite in bright light, terminite the lower your health, thallasium in water or rain,
- * luminous crystal with Luck, sunstone by day under open sky.
+ * luminous crystal with Luck, sunstone by day under open sky, sinwoven (Thaumaturgic Tinkerer) with warp.
  *
  * <p>Cores fed by events rather than by ticking: the golden beech core takes a share of the experience its holder gains,
  * the jellyshroom core turns falls into vis and softens them, the dreadwood core feeds on undead kills and the nebulous
@@ -57,6 +70,8 @@ public final class WandBonusEvents {
         NeoForge.EVENT_BUS.addListener(WandBonusEvents::onFall);
         NeoForge.EVENT_BUS.addListener(WandBonusEvents::onKill);
         NeoForge.EVENT_BUS.addListener(WandBonusEvents::onTeleport);
+        NeoForge.EVENT_BUS.addListener(WandBonusEvents::onSpellEffect);
+        NeoForge.EVENT_BUS.addListener(WandBonusEvents::onSpellDamage);
     }
 
     private static void onTick(PlayerTickEvent.Post event) {
@@ -120,8 +135,16 @@ public final class WandBonusEvents {
         if (cap == FMRegistry.CAP_TERMINITE.get()) {
             return FMTuning.get("terminite_cap.max_discount") * (1 - player.getHealth() / player.getMaxHealth());
         }
+        if (cap == FMRegistry.CAP_TITANITE.get()) {
+            return FMTuning.get("titanite_cap.max_discount") * com.forsakenmagic.compat.VoidscapeCompat.paranoia(player)
+                    / com.forsakenmagic.compat.VoidscapeCompat.MAX_METER;
+        }
         if (cap == FMRegistry.CAP_THALLASIUM.get()) {
             return player.isInWaterOrRain() ? FMTuning.get("thallasium_cap.discount") : 0;
+        }
+        if (cap == FMRegistry.CAP_SINWOVEN.get()) {
+            return Math.min(FMTuning.get("sinwoven_cap.max_discount"),
+                    WarpHelper.getActualWarp(player) * FMTuning.get("sinwoven_cap.per_warp"));
         }
         if (cap == FMRegistry.CAP_LUMINOUS.get()) {
             return Math.min(FMTuning.get("luminous_cap.max_discount"),
@@ -256,6 +279,95 @@ public final class WandBonusEvents {
         if (!wand.isEmpty()) {
             fillAll(wand, (int) Math.min(FMTuning.get("nebulous_core.max_vis"),
                     event.getPrev().distanceTo(event.getTarget()) / FMTuning.get("nebulous_core.blocks_per_vis")));
+        }
+    }
+
+    /** A creature a spell from a capped wand was just aimed at; the cap's element lands only if that spell hurts it. */
+    private record SpellMark(UUID caster, long tick, PartRules.HitEffect effect) {
+    }
+
+    private static final Map<LivingEntity, SpellMark> SPELL_MARKS = new WeakHashMap<>();
+
+    /** Elemental caps: note each creature a spell from the wand is about to touch, never the caster or its allies. */
+    private static void onSpellEffect(SpellEffectEvent event) {
+        var ctx = event.context();
+        LivingEntity caster = ctx.caster();
+        if (caster == null || !(event.target().entity().orElse(null) instanceof LivingEntity victim) || victim == caster
+                || ctx.isAlly(victim) || victim.isAlliedTo(caster)
+                || victim instanceof OwnableEntity pet && pet.getOwner() == caster) {
+            return;
+        }
+        ItemStack wand = caster.getMainHandItem().getItem() instanceof ItemWand ? caster.getMainHandItem()
+                : caster.getOffhandItem().getItem() instanceof ItemWand ? caster.getOffhandItem() : ItemStack.EMPTY;
+        if (wand.isEmpty()) {
+            return;
+        }
+        PartRules.Cap rules = PartRules.cap(WandVisHelper.partsOf(wand).cap());
+        if (rules != null && rules.hitEffect().isPresent()) {
+            SPELL_MARKS.put(victim, new SpellMark(caster.getUUID(), ctx.level().getGameTime(), rules.hitEffect().get()));
+        }
+    }
+
+    /** The marked spell did damage: burn, freeze or shock the creature once. Heals and buffs never get here. */
+    private static void onSpellDamage(LivingDamageEvent.Post event) {
+        LivingEntity victim = event.getEntity();
+        if (!(victim.level() instanceof ServerLevel level) || event.getInflictedDamage() <= 0) {
+            return;
+        }
+        SpellMark mark = SPELL_MARKS.get(victim);
+        if (mark == null) {
+            return;
+        }
+        if (level.getGameTime() - mark.tick() > 1) {
+            SPELL_MARKS.remove(victim);
+            return;
+        }
+        var attacker = event.getSource().getEntity();
+        if (attacker != null && !attacker.getUUID().equals(mark.caster())) {
+            return;
+        }
+        SPELL_MARKS.remove(victim);
+        if (!(level.getEntity(mark.caster()) instanceof LivingEntity caster)) {
+            return;
+        }
+        PartRules.HitEffect effect = mark.effect();
+        float factor = effect.factorIn(level);
+        int ticks = Math.round(effect.duration() * factor);
+        float strength = effect.strength() * factor;
+        switch (effect.type()) {
+            case FIRE -> {
+                victim.setRemainingFireTicks(Math.max(victim.getRemainingFireTicks(), ticks));
+                extraHit(level, victim, level.damageSources().source(DamageTypes.ON_FIRE, caster), strength);
+                level.sendParticles(ParticleTypes.FLAME, victim.getX(), victim.getY(0.5), victim.getZ(), 12, 0.3, 0.4, 0.3, 0.02);
+            }
+            case ICE -> {
+                if (victim.canFreeze()) {
+                    victim.setTicksFrozen(Math.max(victim.getTicksFrozen(), victim.getTicksRequiredToFreeze() + 2 * ticks));
+                }
+                int level0 = Math.max(0, Math.round(strength) - 1);
+                victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, level0), caster);
+                level.sendParticles(ParticleTypes.SNOWFLAKE, victim.getX(), victim.getY(0.5), victim.getZ(), 16, 0.3, 0.5, 0.3, 0.02);
+            }
+            case LIGHTNING -> {
+                victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, 3), caster);
+                extraHit(level, victim, level.damageSources().source(DamageTypes.LIGHTNING_BOLT, caster), strength);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, victim.getX(), victim.getY(0.5), victim.getZ(), 20, 0.3, 0.5, 0.3, 0.2);
+            }
+            case VOID -> {
+                extraHit(level, victim, com.forsakenmagic.compat.VoidscapeCompat.voidicSource(level, caster), strength);
+                level.sendParticles(ParticleTypes.REVERSE_PORTAL, victim.getX(), victim.getY(0.5), victim.getZ(), 16, 0.3, 0.5, 0.3, 0.05);
+            }
+        }
+        effect.mobEffect().flatMap(BuiltInRegistries.MOB_EFFECT::get)
+                .ifPresent(extra -> victim.addEffect(new MobEffectInstance(extra, ticks), caster));
+    }
+
+    /** A small extra hit right after the spell's own, past the hurt cooldown it just started. */
+    private static void extraHit(ServerLevel level, LivingEntity victim, net.minecraft.world.damagesource.DamageSource source,
+                                 float amount) {
+        if (amount > 0 && victim.isAlive()) {
+            victim.invulnerableTime = 0;
+            victim.hurtServer(level, source, amount);
         }
     }
 }

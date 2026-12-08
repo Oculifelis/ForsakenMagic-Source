@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "evilcraft"
+    }
+  ],
+  "type": "evilcraft:environmental_accumulator",
+  "input_item": "forsakenmagic:sloth_shard",
+  "input_weather": "LIGHTNING",
+  "output_item": {
+    "id": "thaumaturge:essentia_crystal",
+    "count": 2,
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "forsakenmagic:desidia"
+      }
+    }
+  },
+  "output_weather": "RAIN"
+}

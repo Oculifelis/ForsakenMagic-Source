@@ -62,8 +62,47 @@ public final class FMSpellBehaviors {
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<LifeEssenceModifier>> LIFE_ESSENCE = BEHAVIORS.register("life_essence",
             () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, LifeEssenceModifier.CODEC));
 
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<ViceBrandEffect>> VICE_BRAND = BEHAVIORS.register("vice_brand",
+            () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, ViceBrandEffect.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<BloodPriceModifier>> BLOOD_PRICE = BEHAVIORS.register("blood_price",
+            () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, BloodPriceModifier.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<WarpSurgeModifier>> WARP_SURGE = BEHAVIORS.register("warp_surge",
+            () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, WarpSurgeModifier.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<PossessionDelivery>> POSSESSION = BEHAVIORS.register("possession",
+            () -> new SpellBehaviorType<>(SpellPartKind.DELIVERY, PossessionDelivery.CODEC));
+
     private FMSpellBehaviors() {
     }
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<TrophyTraitEffect>> TROPHY_TRAIT = BEHAVIORS.register("trophy_trait",
+            () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, TrophyTraitEffect.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<RotbaneModifier>> ROTBANE = BEHAVIORS.register("rotbane",
+            () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, RotbaneModifier.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<VoidBargainEffect>> VOID_BARGAIN = BEHAVIORS.register("void_bargain",
+            () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, VoidBargainEffect.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<TomeBindingModifier>> TOME_BINDING = BEHAVIORS.register("tome_binding",
+            () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, TomeBindingModifier.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<TaglockHexModifier>> TAGLOCK_HEX = BEHAVIORS.register("taglock_hex",
+            () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, TaglockHexModifier.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<CovetEffect>> COVET = BEHAVIORS.register("covet",
+            () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, CovetEffect.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<SlothfulSigilDelivery>> SLOTHFUL_SIGIL = BEHAVIORS.register("slothful_sigil",
+            () -> new SpellBehaviorType<>(SpellPartKind.DELIVERY, SlothfulSigilDelivery.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<EchoOfEnvyEffect>> ECHO_OF_ENVY = BEHAVIORS.register("echo_of_envy",
+            () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, EchoOfEnvyEffect.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<FeastModifier>> FEAST = BEHAVIORS.register("feast",
+            () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, FeastModifier.CODEC));
 
     public static void register(IEventBus bus) {
         BEHAVIORS.register(bus);

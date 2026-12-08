@@ -1,0 +1,94 @@
+{
+  "values": {
+    "forsakenmagic:sin_focus_wrath": {
+      "aspect": "forsakenmagic:ira",
+      "other_sin_vis": 1.25,
+      "rules": [
+        {
+          "extra_max": 1
+        }
+      ]
+    },
+    "forsakenmagic:sin_focus_envy": {
+      "aspect": "forsakenmagic:invidia",
+      "other_sin_vis": 1.25,
+      "rules": [
+        {
+          "parts": [
+            "thaumaturge:echo",
+            "forsakenmagic:echo_of_envy",
+            "forsakenmagic:siphon"
+          ],
+          "complexity": 0.5,
+          "extra_max": 1
+        }
+      ]
+    },
+    "forsakenmagic:sin_focus_pride": {
+      "aspect": "forsakenmagic:superbia",
+      "other_sin_vis": 1.25,
+      "rules": []
+    },
+    "forsakenmagic:sin_focus_lust": {
+      "aspect": "forsakenmagic:luxuria",
+      "other_sin_vis": 1.25,
+      "rules": [
+        {
+          "parts": [
+            "forsakenmagic:decoy",
+            "forsakenmagic:gravitas",
+            "forsakenmagic:recall"
+          ],
+          "complexity": 0.5,
+          "extra_max": 1
+        }
+      ]
+    },
+    "forsakenmagic:sin_focus_sloth": {
+      "aspect": "forsakenmagic:desidia",
+      "other_sin_vis": 1.25,
+      "rules": [
+        {
+          "parts": [
+            "thaumaturge:delay",
+            "thaumaturge:ward",
+            "thaumaturge:wall",
+            "forsakenmagic:slothful_sigil",
+            "forsakenmagic:lich_ward"
+          ],
+          "setting_complexity": 0.0
+        }
+      ]
+    },
+    "forsakenmagic:sin_focus_greed": {
+      "aspect": "thaumaturge:desiderium",
+      "other_sin_vis": 1.25,
+      "rules": [
+        {
+          "parts": [
+            "forsakenmagic:covet",
+            "thaumaturge:harvest",
+            "thaumaturge:fortune"
+          ],
+          "vis": 0.5
+        }
+      ]
+    },
+    "forsakenmagic:sin_focus_gluttony": {
+      "aspect": "forsakenmagic:gula",
+      "other_sin_vis": 1.25,
+      "rules": [
+        {
+          "parts": [
+            "forsakenmagic:feast",
+            "forsakenmagic:siphon",
+            "forsakenmagic:mana_drain",
+            "forsakenmagic:life_essence"
+          ],
+          "complexity": 0.5,
+          "extra_max": 1
+        }
+      ]
+    }
+  }
+}

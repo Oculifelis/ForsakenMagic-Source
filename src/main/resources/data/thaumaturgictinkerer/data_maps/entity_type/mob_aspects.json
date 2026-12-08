@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturgictinkerer"
+    }
+  ],
+  "values": {
+    "minecraft:piglin": [
+      "humanus",
+      "ignis",
+      "metallum"
+    ],
+    "minecraft:piglin_brute": [
+      "humanus",
+      "humanus",
+      "ignis"
+    ],
+    "minecraft:hoglin": [
+      "bestia",
+      "bestia",
+      "ignis"
+    ],
+    "minecraft:zoglin": [
+      "bestia",
+      "exanimis",
+      "ignis"
+    ]
+  }
+}

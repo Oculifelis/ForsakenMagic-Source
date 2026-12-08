@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "active=false,vanished=false": {
+      "model": "forsakenmagic:block/twilight_taint_wall"
+    },
+    "active=false,vanished=true": {
+      "model": "forsakenmagic:block/twilight_taint_wall_gone"
+    },
+    "active=true,vanished=false": {
+      "model": "forsakenmagic:block/twilight_taint_wall_on"
+    },
+    "active=true,vanished=true": {
+      "model": "forsakenmagic:block/twilight_taint_wall_gone_on"
+    }
+  }
+}

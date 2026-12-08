@@ -77,7 +77,7 @@ public final class WarpTransferEffect extends AbstractEffectBehavior {
         if (victim instanceof ServerPlayer other) {
             WarpHelper.addWarp(other, moved, WarpType.TEMPORARY);
         } else {
-            victim.hurtServer(ctx.level(), FMSpell.magic(ctx), moved * damagePerWarp);
+            victim.hurtServer(ctx.level(), FMSpell.arcane(ctx), moved * damagePerWarp);
         }
         ctx.level().sendParticles(ParticleTypes.WITCH, victim.getX(), victim.getY(0.6), victim.getZ(), 8 + moved * 2, 0.3, 0.4, 0.3, 0.05);
         FMSpell.play(ctx, sound, victim.position(), 0.9F, 0.5F);

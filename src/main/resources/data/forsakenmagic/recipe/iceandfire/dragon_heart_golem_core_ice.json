@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "IHI",
+    " I "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "H": "iceandfire:ice_dragon_heart"
+  },
+  "result": {
+    "id": "forsakenmagic:dragon_heart_golem_core_ice",
+    "count": 1
+  }
+}

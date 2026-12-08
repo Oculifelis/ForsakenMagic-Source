@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": "twilightforest:hydra_trophy",
+  "components": [
+    "twilightforest:hydra_chop",
+    "twilightforest:fiery_blood",
+    "minecraft:gold_ingot",
+    "thaumaturge:salis_mundus"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:trophy_hydra"
+  },
+  "result": {
+    "id": "forsakenmagic:trophy_charge_hydra"
+  }
+}

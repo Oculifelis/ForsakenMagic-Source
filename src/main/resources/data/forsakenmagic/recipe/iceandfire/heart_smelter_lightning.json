@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H",
+    "S"
+  ],
+  "key": {
+    "H": "iceandfire:lightning_dragon_heart",
+    "S": "thaumaturge:smelter_basic"
+  },
+  "result": {
+    "id": "forsakenmagic:heart_smelter_lightning",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "block": "forsakenmagic:wrath_cage",
+  "bonus": {
+    "head_bonus": 2.0
+  },
+  "category": "head"
+}

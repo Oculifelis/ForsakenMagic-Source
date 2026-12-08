@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "voidscape"
+    }
+  ],
+  "aspect": "thaumaturge:alienis",
+  "behavior": {
+    "type": "forsakenmagic:tome_binding",
+    "tome": "voidscape:voidic_tome",
+    "color": 6962078,
+    "caster_effect": "voidscape:aura",
+    "seconds": 10
+  },
+  "color": 6962078,
+  "complexity": 3,
+  "icon": "forsakenmagic:textures/foci/tome_binding.png",
+  "max_per_spell": 1,
+  "research": {
+    "entry": "forsakenmagic:focus_tome_binding"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "values": {
+    "forsakenmagic:dragon_heart_golem_core_fire": {
+      "accessory": "forsakenmagic:heart_core_fire"
+    },
+    "forsakenmagic:dragon_heart_golem_core_ice": {
+      "accessory": "forsakenmagic:heart_core_ice"
+    },
+    "forsakenmagic:dragon_heart_golem_core_lightning": {
+      "accessory": "forsakenmagic:heart_core_lightning"
+    }
+  }
+}
