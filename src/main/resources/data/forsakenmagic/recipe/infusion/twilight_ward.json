@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "twilightforest:charm_of_life_1"
+  },
+  "components": [
+    {
+      "item": "twilightforest:lamp_of_cinders"
+    },
+    {
+      "item": "twilightforest:torchberries"
+    },
+    {
+      "item": "twilightforest:liveroot"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:twilight_ward"
+  },
+  "result": {
+    "id": "forsakenmagic:twilight_ward"
+  }
+}

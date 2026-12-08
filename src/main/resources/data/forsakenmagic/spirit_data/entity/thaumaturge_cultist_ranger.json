@@ -1,0 +1,18 @@
+{
+  "registry_name": "thaumaturge:cultist_ranger",
+  "primary_type": "malum:wicked",
+  "spirits": [
+    {
+      "spirit": "malum:wicked",
+      "count": 1
+    },
+    {
+      "spirit": "malum:aerial",
+      "count": 1
+    },
+    {
+      "spirit": "malum:eldritch",
+      "count": 1
+    }
+  ]
+}

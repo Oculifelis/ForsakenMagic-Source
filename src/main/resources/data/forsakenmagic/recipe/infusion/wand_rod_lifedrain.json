@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "twilightforest:lifedrain_scepter"
+  },
+  "components": [
+    {
+      "item": "twilightforest:raven_feather"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:scepter_cores"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_lifedrain"
+  }
+}

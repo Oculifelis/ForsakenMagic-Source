@@ -32,5 +32,11 @@
     "max_burn": 4000,
     "mana_per_2_ticks": 3,
     "max_mana": 150
+  },
+  "mana_inkwell": {
+    "mana_per_ink": 500
+  },
+  "everfull_urn": {
+    "fills_apothecary": 1
   }
 }

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "type": "undergarden:infuser_conversion",
+  "category": "corrupting",
+  "experience": 0.2,
+  "infusing_time": 200,
+  "ingredient": {
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "forsakenmagic:desidia"
+      }
+    },
+    "type": "neoforge:components"
+  },
+  "result": {
+    "count": 1,
+    "id": "forsakenmagic:rotten_sloth_crystal"
+  },
+  "slot_type": "utherium"
+}

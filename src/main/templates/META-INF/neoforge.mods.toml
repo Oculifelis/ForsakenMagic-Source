@@ -33,6 +33,12 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
     ordering="AFTER"
     side="BOTH"
 [[dependencies.${mod_id}]]
+    modId="fundamentum"
+    type="required"
+    versionRange="[2.4.2,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.${mod_id}]]
     modId="curios"
     type="required"
     versionRange="[9,)"
@@ -193,3 +199,23 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
 
 [[mixins]]
 config="forsakenmagic.parts.mixins.json"
+
+# Forbidden & Arcanus darkstone pedestals on the infusion matrix. Not required: a changed Thaumaturge only turns them off.
+[[mixins]]
+config="forsakenmagic.pedestals.mixins.json"
+
+# Corrupted Primewell bonus at the research table. Not required: a changed Thaumaturge only turns it off.
+[[mixins]]
+config="forsakenmagic.research.mixins.json"
+
+# Sin foci reprice spells built in them. Not required: a changed Thaumaturge only turns them back into plain foci.
+[[mixins]]
+config="forsakenmagic.foci.mixins.json"
+
+# Sin Censer bonuses at the infusion matrix. Not required: a changed Thaumaturge only turns them off.
+[[mixins]]
+config="forsakenmagic.censer.mixins.json"
+
+# Botania Exoflame heat for the Crucible, Thaumatorium and Advanced Alchemical Furnace. Not required: a changed Thaumaturge only turns it off.
+[[mixins]]
+config="forsakenmagic.exoflame.mixins.json"

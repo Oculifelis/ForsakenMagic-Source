@@ -6,6 +6,10 @@ import com.mojang.serialization.Codec;
 import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.damagesource.DamageType;
+import com.forsakenmagic.ForsakenMagic;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -32,6 +36,19 @@ final class FMSpell {
     /** Magic damage from the caster: ignores armour. */
     static net.minecraft.world.damagesource.DamageSource magic(CastContext ctx) {
         return ctx.level().damageSources().indirectMagic(ctx.caster(), ctx.caster());
+    }
+
+    /** Shadow spell damage: magic in Fundamentum's shadow element (ignores armour, as {@link #magic} does). */
+    static final ResourceKey<DamageType> SHADOW = ResourceKey.create(Registries.DAMAGE_TYPE, ForsakenMagic.id("shadow_magic"));
+    /** Arcane spell damage: magic in Fundamentum's arcane element. */
+    static final ResourceKey<DamageType> ARCANE = ResourceKey.create(Registries.DAMAGE_TYPE, ForsakenMagic.id("arcane_magic"));
+
+    static net.minecraft.world.damagesource.DamageSource shadow(CastContext ctx) {
+        return ctx.level().damageSources().source(SHADOW, ctx.caster(), ctx.caster());
+    }
+
+    static net.minecraft.world.damagesource.DamageSource arcane(CastContext ctx) {
+        return ctx.level().damageSources().source(ARCANE, ctx.caster(), ctx.caster());
     }
 
     /** Pushes an entity along {@code velocity}, making sure players get the motion too. */

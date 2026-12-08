@@ -1,0 +1,20 @@
+{
+  "aspect": "forsakenmagic:desidia",
+  "behavior": {
+    "type": "forsakenmagic:slothful_sigil",
+    "charges": 1,
+    "charges_per_power": 0.5,
+    "max_charges": 4,
+    "lifetime_seconds": 600,
+    "cooldown_ticks": 20,
+    "max_sigils": 3,
+    "reach": 16.0,
+    "sound": "minecraft:block.enchantment_table.use"
+  },
+  "color": 6062954,
+  "complexity": 4,
+  "icon": "forsakenmagic:textures/foci/slothful_sigil.png",
+  "research": {
+    "entry": "forsakenmagic:focus_slothful_sigil"
+  }
+}

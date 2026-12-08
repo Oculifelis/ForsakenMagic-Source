@@ -1,0 +1,18 @@
+{
+  "registry_name": "thaumaturge:taint_seed_prime",
+  "primary_type": "malum:eldritch",
+  "spirits": [
+    {
+      "spirit": "malum:wicked",
+      "count": 4
+    },
+    {
+      "spirit": "malum:eldritch",
+      "count": 4
+    },
+    {
+      "spirit": "malum:earthen",
+      "count": 3
+    }
+  ]
+}

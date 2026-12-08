@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.cap_froststeel.title",
+  "parents": [
+    "forsakenmagic:cap_utherium",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": -4,
+  "row": 28,
+  "icons": [
+    "forsakenmagic:wand_cap_froststeel"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.cap_froststeel.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.cap_froststeel.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_froststeel"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:gelum",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

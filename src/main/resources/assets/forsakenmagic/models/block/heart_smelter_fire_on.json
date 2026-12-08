@@ -1,0 +1,6 @@
+{
+  "parent": "thaumaturge:block/smelter_basic_off",
+  "textures": {
+    "north": "forsakenmagic:block/heart_smelter_front_fire_on"
+  }
+}

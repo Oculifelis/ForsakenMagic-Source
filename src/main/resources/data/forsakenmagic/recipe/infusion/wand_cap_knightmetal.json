@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:wand_cap_thaumium_inert"
+  },
+  "components": [
+    {
+      "item": "twilightforest:knightmetal_ingot"
+    },
+    {
+      "item": "twilightforest:knightmetal_ingot"
+    },
+    {
+      "item": "twilightforest:armor_shard_cluster"
+    },
+    {
+      "item": "twilightforest:armor_shard_cluster"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:caps_twilight"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_knightmetal"
+  }
+}

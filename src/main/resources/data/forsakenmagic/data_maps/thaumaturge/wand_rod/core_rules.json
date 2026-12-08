@@ -411,6 +411,54 @@
         "thaumaturge:ordo",
         "thaumaturge:perditio"
       ]
+    },
+    "forsakenmagic:soulwood": {
+      "capacity": 100,
+      "craft_cost": 8,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:lifedrain": {
+      "capacity": 50,
+      "craft_cost": 6,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:twilight": {
+      "capacity": 50,
+      "craft_cost": 6,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
+    },
+    "forsakenmagic:zombie": {
+      "capacity": 50,
+      "craft_cost": 6,
+      "aspects": [
+        "thaumaturge:aer",
+        "thaumaturge:ignis",
+        "thaumaturge:aqua",
+        "thaumaturge:terra",
+        "thaumaturge:ordo",
+        "thaumaturge:perditio"
+      ]
     }
   }
 }

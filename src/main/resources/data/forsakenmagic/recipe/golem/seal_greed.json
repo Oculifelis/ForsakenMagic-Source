@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumaturge:seal_blank"
+    },
+    {
+      "item": "forsakenmagic:greed_shard"
+    }
+  ],
+  "result": {
+    "id": "forsakenmagic:seal_greed",
+    "count": 1
+  }
+}

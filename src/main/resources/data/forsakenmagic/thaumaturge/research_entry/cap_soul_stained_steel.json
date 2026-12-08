@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.cap_soul_stained_steel.title",
+  "parents": [
+    "forsakenmagic:focus_spirit_reap",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": 4,
+  "row": -12,
+  "icons": [
+    "forsakenmagic:wand_cap_soul_stained_steel"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.cap_soul_stained_steel.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.cap_soul_stained_steel.stage_1",
+      "recipes": [
+        "forsakenmagic:spirit_infusion/wand_cap_soul_stained_steel"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

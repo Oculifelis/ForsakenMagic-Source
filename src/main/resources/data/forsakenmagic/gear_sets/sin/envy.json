@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "placebo:gear_set",
+  "mainhands": [
+    {
+      "stack": {
+        "count": 1,
+        "id": "minecraft:golden_sword"
+      },
+      "weight": 10
+    }
+  ],
+  "chestplates": [
+    {
+      "stack": {
+        "count": 1,
+        "id": "minecraft:chainmail_chestplate"
+      },
+      "weight": 10
+    }
+  ],
+  "leggings": [
+    {
+      "stack": {
+        "count": 1,
+        "id": "minecraft:chainmail_leggings"
+      },
+      "weight": 10
+    }
+  ],
+  "tags": [
+    "forsakenmagic_sin_envy"
+  ],
+  "weight": 10
+}

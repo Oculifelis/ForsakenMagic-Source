@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "type": "malum:spirit_infusion",
+  "input": {
+    "count": 1,
+    "item": "thaumaturge:wand_cap_thaumium_inert"
+  },
+  "extraInputs": [
+    {
+      "count": 2,
+      "item": "malum:soul_stained_steel_ingot"
+    },
+    {
+      "count": 2,
+      "item": "malum:refined_soulstone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "forsakenmagic:wand_cap_soul_stained_steel"
+  },
+  "spirits": [
+    {
+      "type": "malum:earthen",
+      "count": 4
+    },
+    {
+      "type": "malum:wicked",
+      "count": 4
+    },
+    {
+      "type": "malum:arcane",
+      "count": 4
+    }
+  ]
+}

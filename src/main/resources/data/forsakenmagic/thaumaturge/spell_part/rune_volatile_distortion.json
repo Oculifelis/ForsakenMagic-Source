@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "aspect": "thaumaturge:perditio",
+  "behavior": {
+    "type": "forsakenmagic:rune",
+    "power": 1.15,
+    "power_spread": 0.5
+  },
+  "color": 5592405,
+  "complexity": 2,
+  "icon": "malum:textures/item/runes/rune_of_volatile_distortion.png",
+  "max_per_spell": 1,
+  "research": {
+    "entry": "forsakenmagic:focus_malum_runes"
+  }
+}

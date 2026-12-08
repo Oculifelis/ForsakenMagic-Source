@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "malum:sacred_spirit",
+      "required": false
+    },
+    {
+      "id": "malum:arcane_spirit",
+      "required": false
+    }
+  ]
+}

@@ -66,7 +66,10 @@ public final class FMJeiPlugin implements IModPlugin {
             Map.entry("taint_shovel", "taint_shovel"), Map.entry("taint_pickaxe", "taint_pickaxe"),
             Map.entry("skull_axe", "skull_axe"), Map.entry("riding_crop", "riding_crop"),
             Map.entry("sub_collar", "sub_collar"), Map.entry("ring_nutrition", "ring_nutrition"),
+            Map.entry("ring_wrath", "sin_rings"), Map.entry("ring_envy", "sin_rings"), Map.entry("ring_pride", "sin_rings"), Map.entry("ring_lust", "sin_rings"),
+            Map.entry("ring_sloth", "sin_rings"), Map.entry("ring_greed", "sin_rings"), Map.entry("ring_gluttony", "sin_rings"), Map.entry("reaper_of_sins", "reaper_of_sins"),
             Map.entry("crystalwell", "crystalwell"), Map.entry("primewell", "primewell"),
+            Map.entry("corrupted_primewell", "hephaestus_rites"),
             Map.entry("bloodwell", "bloodwell"), Map.entry("boundwell", "bloodwell"),
             Map.entry("eldritch_orb", "eldritch_orb"), Map.entry("wand_rod_blood_inert", "rod_blood"));
 

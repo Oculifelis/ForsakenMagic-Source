@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "aspect": "thaumaturge:praemunio",
+  "behavior": {
+    "type": "forsakenmagic:trophy_trait",
+    "trait": "shield",
+    "charge": "forsakenmagic:trophy_charge_lich",
+    "strength": 1,
+    "strength_per_power": 1,
+    "sound": "minecraft:block.enchantment_table.use"
+  },
+  "color": 13218904,
+  "complexity": 4,
+  "fx": "thaumaturge:ward",
+  "icon": "forsakenmagic:textures/foci/lich_ward.png",
+  "research": {
+    "entry": "forsakenmagic:trophy_lich"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

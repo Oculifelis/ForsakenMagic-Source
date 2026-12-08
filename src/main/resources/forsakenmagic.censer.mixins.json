@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.forsakenmagic.compatmixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SinCenserMixin",
+    "SinCenserInstabilityMixin",
+    "SinCenserFluxMixin"
+  ]
+}

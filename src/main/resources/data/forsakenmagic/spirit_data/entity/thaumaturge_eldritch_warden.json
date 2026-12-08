@@ -1,0 +1,18 @@
+{
+  "registry_name": "thaumaturge:eldritch_warden",
+  "primary_type": "malum:eldritch",
+  "spirits": [
+    {
+      "spirit": "malum:eldritch",
+      "count": 6
+    },
+    {
+      "spirit": "malum:umbral",
+      "count": 3
+    },
+    {
+      "spirit": "malum:arcane",
+      "count": 4
+    }
+  ]
+}

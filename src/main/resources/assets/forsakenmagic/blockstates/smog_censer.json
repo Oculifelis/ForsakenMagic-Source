@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "fill=0": {
+      "model": "forsakenmagic:block/smog_censer_0"
+    },
+    "fill=1": {
+      "model": "forsakenmagic:block/smog_censer_1"
+    },
+    "fill=2": {
+      "model": "forsakenmagic:block/smog_censer_2"
+    },
+    "fill=3": {
+      "model": "forsakenmagic:block/smog_censer_3"
+    }
+  }
+}

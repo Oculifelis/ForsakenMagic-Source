@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "twilightforest:moonworm_queen"
+    },
+    {
+      "item": "forsakenmagic:ink_flower"
+    }
+  ],
+  "result": {
+    "id": "forsakenmagic:moonworm_lantern",
+    "count": 1
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.caps_twilight.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": -6,
+  "row": 24,
+  "icons": [
+    "forsakenmagic:wand_cap_fiery"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.caps_twilight.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.caps_twilight.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_fiery",
+        "forsakenmagic:infusion/wand_cap_knightmetal",
+        "forsakenmagic:infusion/wand_cap_steeleaf"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

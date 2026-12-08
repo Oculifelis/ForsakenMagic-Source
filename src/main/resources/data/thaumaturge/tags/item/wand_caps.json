@@ -22,6 +22,12 @@
     "forsakenmagic:wand_cap_sunstone",
     "forsakenmagic:wand_cap_manasteel",
     "forsakenmagic:wand_cap_elementium",
-    "forsakenmagic:wand_cap_terrasteel"
+    "forsakenmagic:wand_cap_terrasteel",
+    "forsakenmagic:wand_cap_soul_stained_steel",
+    "forsakenmagic:wand_cap_sinwoven",
+    "forsakenmagic:wand_cap_fiery",
+    "forsakenmagic:wand_cap_knightmetal",
+    "forsakenmagic:wand_cap_steeleaf",
+    "forsakenmagic:wand_cap_froststeel"
   ]
 }

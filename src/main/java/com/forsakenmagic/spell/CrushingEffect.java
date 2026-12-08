@@ -65,7 +65,7 @@ public final class CrushingEffect extends AbstractEffectBehavior {
             if (!ctx.budget().claim(victim)) {
                 return;
             }
-            victim.hurt(FMSpell.magic(ctx), damage + perPower * power);
+            victim.hurt(FMSpell.arcane(ctx), damage + perPower * power);
             int wear = Math.round(armorWear * Math.max(1, power));
             if (wear > 0) {
                 for (EquipmentSlot slot : EquipmentSlot.values()) {

@@ -1,0 +1,15 @@
+{
+  "aspect": "thaumaturge:alienis",
+  "behavior": {
+    "type": "forsakenmagic:warp_surge",
+    "power_multiplier": 2.0,
+    "temporary_warp": 2
+  },
+  "color": 6697932,
+  "complexity": 4,
+  "icon": "forsakenmagic:textures/foci/warp_surge.png",
+  "max_per_spell": 1,
+  "research": {
+    "entry": "forsakenmagic:focus_warp_surge"
+  }
+}

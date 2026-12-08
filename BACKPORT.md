@@ -1,8 +1,7 @@
 # Forsaken Magic for Minecraft 1.21.1
 
 Same mod id (forsakenmagic) and version (0.13.0) as the 26.1.2 build at the repo root. NeoForge 21.1.259,
-Thaumaturge 1.21.1 1.1.0, Curios 9.5.1, lithostitched 1.8.1. JEI 19.64 support kept. No Fundamentum (the root build
-does not use it either).
+Thaumaturge 1.21.1 1.1.0, Curios 9.5.1, lithostitched 1.8.1. JEI 19.64 support kept. Fundamentum 2.4.2 is required, as at the root.
 
 Compat kept: Neo Vitae (Eldritch Orb, ritual, Life Essence focus, blood rods), EvilCraft blood, Botania (Mana Drain, and the
 Botania content below),

@@ -18,6 +18,9 @@ public final class FMMaterials {
     /** Taint shovel and pickaxe, Axe of the Skulltaker: elemental numbers, repaired with thaumium. */
     public static final Tier TAINTED = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1500, 10.0F, 3.0F, 18,
             repair("repairs_thaumium"));
+    /** Ichorium Skulltaker (Thaumaturgic Tinkerer compat): Tinkerer's ichorium numbers, repaired with ichorium ingots. */
+    public static final Tier ICHORIUM = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2500, 10.0F, 4.0F, 25,
+            repair("repairs_ichorium"));
     /** Morphic tools: elemental numbers, repaired with envy shards. */
     public static final Tier MORPHIC = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1500, 10.0F, 3.0F, 18,
             repair("repairs_morphic"));

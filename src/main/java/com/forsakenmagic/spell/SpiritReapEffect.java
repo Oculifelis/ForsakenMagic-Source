@@ -1,5 +1,6 @@
 package com.forsakenmagic.spell;
 
+import com.forsakenmagic.compat.MalumCompat;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.AbstractEffectBehavior;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
@@ -21,10 +22,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Spirit Reap (with Malum): {@code damage + damage_per_power * power} magic damage, and a creature it kills leaves
- * spirits behind from the {@code drops} list. Each drop names an item id, a count range, a chance and whether only
- * hostile creatures give it. Ids that are not installed are skipped. The spell part file only loads when Malum is
- * installed.
+ * Spirit Reap (with Malum): {@code damage + damage_per_power * power} magic damage. Its damage shatters souls
+ * (data/malum/tags/damage_type/can_soul_shatter.json), so a creature it kills drops its own Malum spirits. Only a
+ * creature Malum has no spirit data for falls back to the {@code drops} list: each drop names an item id, a count range,
+ * a chance and whether only hostile creatures give it. Ids that are not installed are skipped. The spell part file only
+ * loads when Malum is installed.
  */
 public final class SpiritReapEffect extends AbstractEffectBehavior {
     public record Drop(ResourceLocation item, int min, int max, float chance, boolean hostileOnly) {
@@ -39,7 +41,7 @@ public final class SpiritReapEffect extends AbstractEffectBehavior {
     public static final MapCodec<SpiritReapEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.floatRange(0, 100).optionalFieldOf("damage", 3.0F).forGetter(e -> e.damage),
             Codec.floatRange(0, 100).optionalFieldOf("damage_per_power", 1.5F).forGetter(e -> e.perPower),
-            Drop.CODEC.listOf().fieldOf("drops").forGetter(e -> e.drops),
+            Drop.CODEC.listOf().optionalFieldOf("drops", List.of()).forGetter(e -> e.drops),
             Codec.floatRange(1, 64).optionalFieldOf("reach", 16.0F).forGetter(e -> e.reach),
             FMSpell.SOUND.optionalFieldOf("sound").forGetter(e -> e.sound)).apply(i, SpiritReapEffect::new));
 
@@ -69,12 +71,13 @@ public final class SpiritReapEffect extends AbstractEffectBehavior {
             return;
         }
         boolean wasAlive = victim.isAlive();
-        victim.hurt(FMSpell.magic(ctx), damage + perPower * power);
+        boolean ownSpirits = MalumCompat.hasSpirits(victim);
+        victim.hurt(FMSpell.shadow(ctx), damage + perPower * power);
         if (!wasAlive || victim.isAlive() || victim instanceof Player) {
             return;
         }
         boolean hostile = victim instanceof Enemy;
-        for (Drop drop : drops) {
+        for (Drop drop : ownSpirits ? List.<Drop>of() : drops) {
             if ((drop.hostileOnly() && !hostile) || ctx.random().nextFloat() >= drop.chance()) {
                 continue;
             }

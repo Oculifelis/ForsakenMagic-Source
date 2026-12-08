@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "witchery:spirit_of_otherwhere",
+      "required": false
+    },
+    {
+      "id": "witchery:ghost_of_the_light",
+      "required": false
+    }
+  ]
+}

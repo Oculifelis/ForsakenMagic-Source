@@ -1,0 +1,18 @@
+{
+  "registry_name": "thaumaturge:brainy_zombie",
+  "primary_type": "malum:arcane",
+  "spirits": [
+    {
+      "spirit": "malum:wicked",
+      "count": 1
+    },
+    {
+      "spirit": "malum:earthen",
+      "count": 1
+    },
+    {
+      "spirit": "malum:arcane",
+      "count": 1
+    }
+  ]
+}

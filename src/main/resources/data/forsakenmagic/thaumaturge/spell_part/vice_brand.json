@@ -1,0 +1,66 @@
+{
+  "aspect": "forsakenmagic:superbia",
+  "behavior": {
+    "type": "forsakenmagic:vice_brand",
+    "seconds": 30,
+    "seconds_per_power": 30,
+    "max_seconds": 300,
+    "shard_chance": 1.0,
+    "vis": 2,
+    "glowing": true,
+    "sins": [
+      {
+        "sources": "forsakenmagic:wrath_sources",
+        "shard": "forsakenmagic:shards/wrath_shard",
+        "primal": "thaumaturge:ignis"
+      },
+      {
+        "sources": "forsakenmagic:envy_sources",
+        "shard": "forsakenmagic:shards/envy_shard_compat",
+        "primal": "thaumaturge:perditio"
+      },
+      {
+        "sources": "forsakenmagic:pride_sources",
+        "shard": "forsakenmagic:shards/pride_shard",
+        "primal": "thaumaturge:aer"
+      },
+      {
+        "sources": "forsakenmagic:lust_sources",
+        "shard": "forsakenmagic:shards/lust_shard_compat",
+        "primal": "thaumaturge:ignis"
+      },
+      {
+        "sources": "forsakenmagic:sloth_sources",
+        "shard": "forsakenmagic:shards/sloth_shard_compat",
+        "primal": "thaumaturge:terra"
+      },
+      {
+        "sources": "forsakenmagic:greed_sources",
+        "shard": "forsakenmagic:shards/greed_shard",
+        "primal": "thaumaturge:ordo"
+      },
+      {
+        "sources": "forsakenmagic:gluttony_sources",
+        "shard": "forsakenmagic:shards/gluttony_shard_compat",
+        "primal": "thaumaturge:aqua"
+      }
+    ],
+    "sound": "minecraft:entity.evoker.prepare_wololo"
+  },
+  "color": 11546150,
+  "complexity": 3,
+  "fx": "thaumaturge:curse",
+  "icon": "forsakenmagic:textures/foci/vice_brand.png",
+  "research": {
+    "entry": "forsakenmagic:focus_vice_brand"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ]
+}

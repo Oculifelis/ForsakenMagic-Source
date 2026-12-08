@@ -34,6 +34,10 @@
     "forsakenmagic:wand_rod_nebulous",
     "forsakenmagic:wand_rod_livingwood",
     "forsakenmagic:wand_rod_dreamwood",
-    "forsakenmagic:staff_rod_dreamwood"
+    "forsakenmagic:staff_rod_dreamwood",
+    "forsakenmagic:wand_rod_soulwood",
+    "forsakenmagic:wand_rod_lifedrain",
+    "forsakenmagic:wand_rod_twilight",
+    "forsakenmagic:wand_rod_zombie"
   ]
 }

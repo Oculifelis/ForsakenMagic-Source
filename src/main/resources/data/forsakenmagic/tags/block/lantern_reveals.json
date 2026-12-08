@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#forsakenmagic:taint_material",
+    {
+      "id": "#c:ores/amber",
+      "required": false
+    },
+    {
+      "id": "#c:ores/cinnabar",
+      "required": false
+    }
+  ]
+}

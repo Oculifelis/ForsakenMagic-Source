@@ -1,0 +1,14 @@
+{
+  "registry_name": "thaumaturge:wisp",
+  "primary_type": "malum:arcane",
+  "spirits": [
+    {
+      "spirit": "malum:arcane",
+      "count": 2
+    },
+    {
+      "spirit": "malum:aerial",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "values": {
+    "forsakenmagic:taint_stone": {
+      "crumble_chance": 0.2,
+      "crumble_to": "minecraft:cobblestone"
+    },
+    "forsakenmagic:taint_stone_bricks": {
+      "crumble_chance": 0.2,
+      "crumble_to": "forsakenmagic:taint_stone"
+    },
+    "forsakenmagic:taint_leaves": {
+      "crumble_chance": 0.05,
+      "crumble_to": "minecraft:air"
+    },
+    "forsakenmagic:taint_planks": {
+      "crumble_chance": 0.05,
+      "crumble_to": "minecraft:air"
+    }
+  }
+}

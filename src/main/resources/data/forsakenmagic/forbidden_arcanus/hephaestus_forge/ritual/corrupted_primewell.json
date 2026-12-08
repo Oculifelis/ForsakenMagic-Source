@@ -1,0 +1,118 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "forbidden_arcanus"
+    }
+  ],
+  "essences": {
+    "aureal": 300,
+    "blood": 2000,
+    "souls": 5,
+    "experience": 300
+  },
+  "forge_tier": 3,
+  "inputs": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "forsakenmagic:ira"
+          }
+        }
+      }
+    },
+    {
+      "amount": 1,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "forsakenmagic:invidia"
+          }
+        }
+      }
+    },
+    {
+      "amount": 1,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "forsakenmagic:superbia"
+          }
+        }
+      }
+    },
+    {
+      "amount": 1,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "forsakenmagic:luxuria"
+          }
+        }
+      }
+    },
+    {
+      "amount": 1,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "forsakenmagic:desidia"
+          }
+        }
+      }
+    },
+    {
+      "amount": 1,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "thaumaturge:desiderium"
+          }
+        }
+      }
+    },
+    {
+      "amount": 1,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "forsakenmagic:gula"
+          }
+        }
+      }
+    },
+    {
+      "amount": 1,
+      "ingredient": {
+        "item": "forbidden_arcanus:corrupt_soul"
+      }
+    }
+  ],
+  "magic_circle": "forbidden_arcanus:create_item",
+  "main_ingredient": {
+    "item": "thaumaturge:primordial_pearl"
+  },
+  "result": {
+    "type": "forbidden_arcanus:create_item",
+    "result_item": {
+      "count": 1,
+      "id": "forsakenmagic:corrupted_primewell"
+    }
+  }
+}

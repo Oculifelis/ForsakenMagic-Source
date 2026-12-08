@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturgictinkerer"
+    }
+  ],
+  "values": {
+    "forsakenmagic:ira": [
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "forsakenmagic:ira"
+      }
+    ],
+    "forsakenmagic:invidia": [
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "forsakenmagic:invidia"
+      }
+    ],
+    "forsakenmagic:superbia": [
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "forsakenmagic:superbia"
+      }
+    ],
+    "forsakenmagic:luxuria": [
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "forsakenmagic:luxuria"
+      }
+    ],
+    "forsakenmagic:desidia": [
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "forsakenmagic:desidia"
+      }
+    ],
+    "forsakenmagic:gula": [
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "forsakenmagic:gula"
+      }
+    ]
+  }
+}
