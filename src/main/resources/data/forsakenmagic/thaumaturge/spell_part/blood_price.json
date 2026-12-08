@@ -1,0 +1,25 @@
+{
+  "aspect": "thaumaturge:victus",
+  "behavior": {
+    "type": "forsakenmagic:blood_price",
+    "health_per_level": 2.0,
+    "vis_per_level": 0.2,
+    "power_per_level": 0.35
+  },
+  "color": 9109504,
+  "complexity": 3,
+  "icon": "forsakenmagic:textures/foci/blood_price.png",
+  "max_per_spell": 1,
+  "research": {
+    "entry": "forsakenmagic:focus_blood_price"
+  },
+  "settings": [
+    {
+      "key": "level",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "complexity": 3.0
+    }
+  ]
+}

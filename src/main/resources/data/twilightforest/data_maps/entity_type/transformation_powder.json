@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "values": {
+    "thaumaturge:taint_crawler": {
+      "transform_to": "minecraft:endermite"
+    },
+    "minecraft:endermite": {
+      "transform_to": "thaumaturge:taint_crawler"
+    },
+    "thaumaturge:brainy_zombie": {
+      "transform_to": "minecraft:zombie"
+    },
+    "thaumaturge:brainy_husk": {
+      "transform_to": "minecraft:husk"
+    },
+    "thaumaturge:brainy_drowned": {
+      "transform_to": "minecraft:drowned"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.sin_log_core.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "forsakenmagic:wrath_cage"
+  ],
+  "column": -6,
+  "row": 26,
+  "icons": [
+    "forsakenmagic:sin_log_core"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.sin_log_core.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.sin_log_core.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/sin_log_core"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

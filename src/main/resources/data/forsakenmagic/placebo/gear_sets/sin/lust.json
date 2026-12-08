@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "mainhands": [
+    {
+      "stack": {
+        "count": 1,
+        "id": "minecraft:trident"
+      },
+      "weight": 10
+    }
+  ],
+  "helmets": [
+    {
+      "stack": {
+        "count": 1,
+        "id": "minecraft:chainmail_helmet"
+      },
+      "weight": 10
+    }
+  ],
+  "weight": 10
+}

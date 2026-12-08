@@ -13,7 +13,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "forsakenmagic:wrath_cage"
+          "name": "forsakenmagic:wrath_cage",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "forsakenmagic:cage_upgrades"
+              ]
+            }
+          ]
         }
       ]
     }

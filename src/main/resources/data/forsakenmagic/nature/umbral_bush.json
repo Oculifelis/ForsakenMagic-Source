@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "block": "forsakenmagic:umbral_bush",
+  "limit": 30,
+  "power": 6
+}

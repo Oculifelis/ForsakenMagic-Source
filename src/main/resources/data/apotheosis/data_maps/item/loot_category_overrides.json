@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "values": {
+    "forsakenmagic:skull_axe": "apotheosis:melee_weapon",
+    "forsakenmagic:ichorium_skull_axe": "apotheosis:melee_weapon",
+    "forsakenmagic:morph_sword": "apotheosis:melee_weapon",
+    "forsakenmagic:morph_axe": "apotheosis:melee_weapon",
+    "forsakenmagic:diabolist_fork": "apotheosis:melee_weapon",
+    "forsakenmagic:riding_crop": "apotheosis:melee_weapon",
+    "forsakenmagic:reaper_of_sins": "apotheosis:melee_weapon",
+    "forsakenmagic:blood_rapier": "apotheosis:melee_weapon",
+    "forsakenmagic:taint_pickaxe": "apotheosis:breaker",
+    "forsakenmagic:taint_shovel": "apotheosis:breaker",
+    "forsakenmagic:morph_pickaxe": "apotheosis:breaker",
+    "forsakenmagic:morph_shovel": "apotheosis:breaker"
+  }
+}

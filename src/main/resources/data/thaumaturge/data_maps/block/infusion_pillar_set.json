@@ -1,0 +1,19 @@
+{
+  "values": {
+    "forsakenmagic:heart_pillar_fire": {
+      "cost": -0.05,
+      "cycle_time": -2,
+      "stability": 0.1
+    },
+    "forsakenmagic:heart_pillar_ice": {
+      "cost": 0.0,
+      "cycle_time": 0,
+      "stability": 0.25
+    },
+    "forsakenmagic:heart_pillar_lightning": {
+      "cost": -0.1,
+      "cycle_time": -3,
+      "stability": -0.05
+    }
+  }
+}

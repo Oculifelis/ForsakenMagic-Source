@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:blindness",
+    "minecraft:darkness",
+    "minecraft:hunger",
+    {
+      "id": "twilightforest:frosted",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:wrath_shard",
+    "forsakenmagic:envy_shard",
+    "forsakenmagic:gluttony_shard",
+    "forsakenmagic:greed_shard",
+    "forsakenmagic:lust_shard",
+    "forsakenmagic:pride_shard",
+    "forsakenmagic:sloth_shard"
+  ]
+}

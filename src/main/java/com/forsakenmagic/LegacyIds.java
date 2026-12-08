@@ -101,7 +101,7 @@ public final class LegacyIds {
         if (moved > 0) {
             knowledge.sync(player);
             ForsakenMagic.LOG.info("Moved {} research records of {} from the old forbidden ids", moved,
-                    player.getGameProfile().name());
+                    player.getScoreboardName());
         }
     }
 

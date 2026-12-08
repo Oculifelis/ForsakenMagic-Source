@@ -1,0 +1,19 @@
+{
+  "aspect": "forsakenmagic:invidia",
+  "behavior": {
+    "type": "forsakenmagic:echo_of_envy",
+    "power_fraction": 0.5,
+    "power_fraction_per_power": 0.1,
+    "max_power_fraction": 1.0,
+    "window_seconds": 30,
+    "reach": 16.0,
+    "sound": "minecraft:entity.illusioner.mirror_move"
+  },
+  "color": 3644718,
+  "complexity": 5,
+  "icon": "forsakenmagic:textures/foci/echo_of_envy.png",
+  "max_per_spell": 1,
+  "research": {
+    "entry": "forsakenmagic:focus_echo_of_envy"
+  }
+}

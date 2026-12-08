@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumaturge:seal_blank",
+    "forsakenmagic:lust_shard"
+  ],
+  "result": {
+    "id": "forsakenmagic:seal_lust",
+    "count": 1
+  }
+}

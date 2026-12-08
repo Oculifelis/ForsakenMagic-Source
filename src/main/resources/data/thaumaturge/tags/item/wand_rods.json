@@ -31,6 +31,9 @@
     "forsakenmagic:wand_rod_wither_bone",
     "forsakenmagic:wand_rod_dragonbone",
     "forsakenmagic:wand_rod_dreadwood",
-    "forsakenmagic:wand_rod_nebulous"
+    "forsakenmagic:wand_rod_nebulous",
+    "forsakenmagic:wand_rod_lifedrain",
+    "forsakenmagic:wand_rod_twilight",
+    "forsakenmagic:wand_rod_zombie"
   ]
 }

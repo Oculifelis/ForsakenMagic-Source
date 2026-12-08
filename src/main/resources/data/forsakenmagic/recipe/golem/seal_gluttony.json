@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumaturge:seal_blank",
+    "forsakenmagic:gluttony_shard"
+  ],
+  "result": {
+    "id": "forsakenmagic:seal_gluttony",
+    "count": 1
+  }
+}

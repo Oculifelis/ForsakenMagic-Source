@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "voidscape"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_thaumium_inert",
+  "components": [
+    "voidscape:ichor",
+    "voidscape:ichor",
+    "voidscape:ichor_crystal"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:caps_voidscape"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_ichor"
+  }
+}

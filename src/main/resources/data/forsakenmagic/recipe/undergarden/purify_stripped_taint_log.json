@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "type": "undergarden:infuser_conversion",
+  "category": "purifying",
+  "experience": 0.1,
+  "input": "forsakenmagic:stripped_taint_log",
+  "result": {
+    "id": "minecraft:stripped_oak_log"
+  },
+  "slot_type": "rogdorium"
+}

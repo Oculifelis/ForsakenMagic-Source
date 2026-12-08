@@ -1,0 +1,38 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forsakenmagic:infernus",
+      "amount": 14
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 14
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 7
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 7
+    }
+  ],
+  "catalyst": "forsakenmagic:diabolist_fork",
+  "components": [
+    "forsakenmagic:wrath_shard",
+    "forsakenmagic:envy_shard",
+    "forsakenmagic:pride_shard",
+    "forsakenmagic:lust_shard",
+    "forsakenmagic:sloth_shard",
+    "forsakenmagic:greed_shard",
+    "forsakenmagic:gluttony_shard"
+  ],
+  "instability": 7,
+  "research": {
+    "entry": "forsakenmagic:reaper_of_sins"
+  },
+  "result": {
+    "id": "forsakenmagic:reaper_of_sins"
+  }
+}

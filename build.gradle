@@ -19,12 +19,24 @@ repositories {
 dependencies {
     // Local copies of the jars installed in the Simply NeoForged instance (not committed, see libs/README.md).
     implementation files('libs/thaumaturge-26.1.2-NeoForge-1.1.0.jar')
+    // Required: Fundamentum gives the spear, scythe and whip, the elements and the aspect discounts.
+    implementation files('libs/fundamentum-26.1.2-2.4.2.jar')
     // JEI is optional: compat/FMJeiPlugin only loads when JEI finds it.
     compileOnly files('libs/jei-26.1.2-common-api-29.47.0.111.jar')
     // Caster's Gauntlet (All Rights Reserved): compile-only for the optional compat, never shipped or committed.
     compileOnly files('libs/casters_gauntlet-26.1.2-1.2.1.jar')
     // Optional: Neo Vitae stands in for Blood Magic. Only touched from compat.NeoVitaeCompat when the mod is loaded.
     compileOnly files('libs/neovitae-26.1.2-1.1.49.jar')
+    // Optional: Apotheosis wand gems and loot categories. Only touched from compat.apotheosis when it is loaded.
+    compileOnly files('libs/Apotheosis-26.1.2-9.1.0.jar')
+    compileOnly files('libs/Placebo-26.1.2-10.0.2.jar')
+    compileOnly files('libs/ApothicAttributes-26.1.2-3.1.0.jar')
+    // Optional: Apothic Spawners upgrades on the Wrath Cage. Only touched from compat.apothicspawners when it is loaded.
+    compileOnly files('libs/ApothicSpawners-26.1.2-2.0.1.jar')
+    // Optional: Jade line listing the Wrath Cage upgrades. Jade loads compat.jade by its annotation only when installed.
+    compileOnly files('libs/jade-26.1.12+neoforge.jar')
+    // Optional: Forbidden & Arcanus darkstone pedestals feed the infusion matrix. Only touched from compat.forbiddenarcanus when it is loaded.
+    compileOnly files('libs/forbidden_arcanus-26.1.2-2.8.0-beta.3.jar')
     runtimeOnly files('libs/neovitae-26.1.2-1.1.49.jar')
     runtimeOnly files('libs/modonomicon-26.1.2-neoforge-2.20.0.jar')
     // Optional: Ars Magica Legacy stands in for Ars Magica 2. Only touched from compat.ArsMagicaCompat when it is loaded.
@@ -37,7 +49,7 @@ dependencies {
     runtimeOnly files('libs/lithostitched-1.8.1-neoforge-26.1.jar')
     // Optional: Occultism and Witchery compat is all data plus registry lookups by id, so neither is on the compile
     // classpath. Both load in the dev server for the boot test; ORG_GRADLE_PROJECT_fm_bare=1 boots without them.
-    // A fix jar for the test run only, e.g. ORG_GRADLE_PROJECT_fm_extra=libs/fix.jar
+    // A fix jar for the test run only, e.g. ORG_GRADLE_PROJECT_fm_extra=H:/AI_MC_Modding/Sutura/build/libs/sutura-0.1.9.jar
     if (project.hasProperty('fm_extra')) {
         runtimeOnly files(project.property('fm_extra').toString())
     }

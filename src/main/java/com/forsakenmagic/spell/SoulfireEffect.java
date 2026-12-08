@@ -63,8 +63,8 @@ public final class SoulfireEffect extends AbstractEffectBehavior {
             if (!ctx.budget().claim(victim)) {
                 return;
             }
-            victim.hurtServer(level, FMSpell.magic(ctx), damage + perPower * power);
-            victim.igniteForSeconds(fireSeconds);
+            victim.hurtServer(level, FMSpell.shadow(ctx), damage + perPower * power);
+            com.fundamentum.api.SoulFire.ignite(victim, fireSeconds * 20);
             FMSpell.play(ctx, sound, victim.position(), 1.0F, 0.8F);
             return;
         }

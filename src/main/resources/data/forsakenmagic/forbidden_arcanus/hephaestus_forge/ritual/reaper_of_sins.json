@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "forbidden_arcanus"
+    }
+  ],
+  "essences": {
+    "aureal": 700,
+    "blood": 7000,
+    "ectoplasm": 20,
+    "experience": 700
+  },
+  "forge_tier": 4,
+  "inputs": [
+    {
+      "amount": 1,
+      "ingredient": "forsakenmagic:wrath_shard"
+    },
+    {
+      "amount": 1,
+      "ingredient": "forsakenmagic:envy_shard"
+    },
+    {
+      "amount": 1,
+      "ingredient": "forsakenmagic:pride_shard"
+    },
+    {
+      "amount": 1,
+      "ingredient": "forsakenmagic:lust_shard"
+    },
+    {
+      "amount": 1,
+      "ingredient": "forsakenmagic:sloth_shard"
+    },
+    {
+      "amount": 1,
+      "ingredient": "forsakenmagic:greed_shard"
+    },
+    {
+      "amount": 1,
+      "ingredient": "forsakenmagic:gluttony_shard"
+    },
+    {
+      "amount": 1,
+      "ingredient": "forbidden_arcanus:corrupt_soul"
+    }
+  ],
+  "magic_circle": "forbidden_arcanus:create_item",
+  "main_ingredient": "forsakenmagic:diabolist_fork",
+  "result": {
+    "type": "forbidden_arcanus:create_item",
+    "result_item": {
+      "id": "forsakenmagic:reaper_of_sins"
+    }
+  }
+}

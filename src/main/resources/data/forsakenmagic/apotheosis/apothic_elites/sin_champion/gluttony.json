@@ -1,0 +1,127 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "affix_data": {
+    "affix_chance": 0.3
+  },
+  "basic_data": {
+    "bonus_loot": [
+      "forsakenmagic:entity/sin_champion/gluttony"
+    ],
+    "constraints": {
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    "name": {
+      "translate": "elite.forsakenmagic.gluttony_champion",
+      "color": "dark_aqua"
+    },
+    "nbt": {
+      "Passengers": [
+        {
+          "Duration": 200000,
+          "Particle": {
+            "type": "entity_effect",
+            "color": 0
+          },
+          "Radius": 3.0,
+          "ReapplicationDelay": 20,
+          "WaitTime": 0,
+          "id": "minecraft:area_effect_cloud",
+          "potion_contents": {
+            "custom_effects": [
+              {
+                "id": "minecraft:hunger",
+                "amplifier": 1,
+                "duration": 100,
+                "show_icon": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_item_use",
+            "spawner",
+            "mob_summoned"
+          ]
+        }
+      }
+    ],
+    "valid_gear_sets": {
+      "frontier": "#forsakenmagic:sin_gluttony",
+      "ascent": "#forsakenmagic:sin_gluttony",
+      "summit": "#forsakenmagic:sin_gluttony",
+      "pinnacle": "#forsakenmagic:sin_gluttony"
+    },
+    "weights": {
+      "frontier": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "ascent": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "summit": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "pinnacle": {
+        "quality": 0.1,
+        "weight": 100
+      }
+    }
+  },
+  "entities": [
+    "minecraft:zombie",
+    "minecraft:husk"
+  ],
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:max_health",
+        "operation": "add_value",
+        "value": 60.0
+      },
+      {
+        "attribute": "minecraft:scale",
+        "operation": "add_value",
+        "value": 0.5
+      },
+      {
+        "attribute": "minecraft:knockback_resistance",
+        "operation": "add_value",
+        "value": 0.75
+      },
+      {
+        "attribute": "minecraft:attack_damage",
+        "operation": "add_multiplied_total",
+        "value": 0.3
+      }
+    ],
+    "effects": [
+      {
+        "amplifier": 0.0,
+        "effect": "minecraft:regeneration"
+      }
+    ],
+    "enchant_chance": 0.25,
+    "enchantment_levels": {
+      "primary": 20,
+      "secondary": 12
+    }
+  },
+  "success_chance": 0.01
+}

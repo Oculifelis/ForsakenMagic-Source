@@ -69,7 +69,7 @@ public final class SpiritReapEffect extends AbstractEffectBehavior {
             return;
         }
         boolean wasAlive = victim.isAlive();
-        victim.hurtServer(ctx.level(), FMSpell.magic(ctx), damage + perPower * power);
+        victim.hurtServer(ctx.level(), FMSpell.shadow(ctx), damage + perPower * power);
         if (!wasAlive || victim.isAlive() || victim instanceof Player) {
             return;
         }

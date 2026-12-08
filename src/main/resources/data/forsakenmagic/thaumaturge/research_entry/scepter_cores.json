@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.scepter_cores.title",
+  "parents": [
+    "forsakenmagic:rods_trees_of_power"
+  ],
+  "column": 4,
+  "row": 24,
+  "icons": [
+    "forsakenmagic:wand_rod_twilight"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.scepter_cores.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.scepter_cores.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_rod_lifedrain",
+        "forsakenmagic:infusion/wand_rod_twilight",
+        "forsakenmagic:infusion/wand_rod_zombie",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_lifedrain",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_lifedrain",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_twilight",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_twilight",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_zombie",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_zombie"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

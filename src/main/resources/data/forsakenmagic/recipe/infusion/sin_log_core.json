@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": "twilightforest:time_log_core",
+  "components": [
+    "twilightforest:dark_log",
+    "forsakenmagic:wrath_shard",
+    "forsakenmagic:envy_shard",
+    "forsakenmagic:greed_shard",
+    "twilightforest:dark_log",
+    "forsakenmagic:sloth_shard",
+    "forsakenmagic:gluttony_shard",
+    "forsakenmagic:pride_shard",
+    "forsakenmagic:lust_shard"
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "forsakenmagic:sin_log_core"
+  },
+  "result": {
+    "id": "forsakenmagic:sin_log_core"
+  }
+}

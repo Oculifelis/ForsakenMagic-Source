@@ -30,7 +30,8 @@
     {
       "text": "research.forsakenmagic.blood_rapier.stage_1",
       "recipes": [
-        "forsakenmagic:infusion/blood_rapier"
+        "forsakenmagic:infusion/blood_rapier",
+        "forsakenmagic:evilcraft/blood_infuser/blood_rapier"
       ]
     }
   ],

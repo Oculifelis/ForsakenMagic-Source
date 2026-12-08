@@ -1,0 +1,14 @@
+{
+  "aspect": "thaumaturge:spiritus",
+  "behavior": {
+    "type": "forsakenmagic:possession",
+    "range": 64.0,
+    "sound": "minecraft:entity.vex.ambient"
+  },
+  "color": 4868730,
+  "complexity": 4,
+  "icon": "forsakenmagic:textures/foci/possession.png",
+  "research": {
+    "entry": "forsakenmagic:focus_possession"
+  }
+}

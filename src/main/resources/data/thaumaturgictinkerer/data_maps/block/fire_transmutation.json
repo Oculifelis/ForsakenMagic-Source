@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturgictinkerer"
+    }
+  ],
+  "values": {
+    "minecraft:stone": {
+      "terra": "minecraft:dirt",
+      "perditio": "forsakenmagic:taint_stone"
+    },
+    "minecraft:stone_bricks": {
+      "perditio": "forsakenmagic:taint_stone_bricks"
+    },
+    "#minecraft:logs": {
+      "aer": "minecraft:sand",
+      "terra": "minecraft:dirt",
+      "perditio": "forsakenmagic:taint_log"
+    },
+    "#minecraft:leaves": {
+      "aer": "minecraft:sandstone",
+      "terra": "minecraft:dirt",
+      "perditio": "forsakenmagic:taint_leaves"
+    },
+    "#minecraft:planks": {
+      "terra": "minecraft:dirt",
+      "perditio": "forsakenmagic:taint_planks"
+    },
+    "#minecraft:saplings": {
+      "perditio": "forsakenmagic:taint_sapling"
+    }
+  }
+}

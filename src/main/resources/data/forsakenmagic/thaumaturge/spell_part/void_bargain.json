@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "voidscape"
+    }
+  ],
+  "aspect": "thaumaturge:alienis",
+  "behavior": {
+    "type": "forsakenmagic:void_bargain",
+    "infusion_per_warp": 30,
+    "warp": 1,
+    "warp_per_power": 1,
+    "sound": "minecraft:block.respawn_anchor.deplete"
+  },
+  "color": 4924301,
+  "complexity": 3,
+  "icon": "forsakenmagic:textures/foci/void_bargain.png",
+  "max_per_spell": 1,
+  "research": {
+    "entry": "forsakenmagic:focus_void_bargain"
+  }
+}

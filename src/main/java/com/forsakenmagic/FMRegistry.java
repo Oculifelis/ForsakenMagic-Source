@@ -30,7 +30,6 @@ import com.forsakenmagic.item.FMMaterials;
 import com.forsakenmagic.item.MobCrystalItem;
 import com.forsakenmagic.item.MorphTools;
 import com.forsakenmagic.item.PrimewellItem;
-import com.forsakenmagic.item.RidingCropItem;
 import com.forsakenmagic.item.SubCollarItem;
 import com.forsakenmagic.item.TaintShovelItem;
 import java.util.ArrayList;
@@ -148,6 +147,11 @@ public final class FMRegistry {
             new ShiftingCore("transformation_core"), "rods_trees_of_power");
     public static final DeferredHolder<WandRod, WandRod> ROD_MINING = compatRod("mining",
             PartRules::passive, "rods_trees_of_power");
+    // Twilight Forest scepter cores (new, 0.17): a core made from a spent scepter casts free for a number of spells,
+    // then eats a fuel item for more (compat/TwilightCompat).
+    public static final DeferredHolder<WandRod, WandRod> ROD_LIFEDRAIN = compatRod("lifedrain", PartRules::passive, "scepter_cores");
+    public static final DeferredHolder<WandRod, WandRod> ROD_TWILIGHT = compatRod("twilight", PartRules::passive, "scepter_cores");
+    public static final DeferredHolder<WandRod, WandRod> ROD_ZOMBIE = compatRod("zombie", PartRules::passive, "scepter_cores");
     // Aerial Hell: golden beech turns part of the holder's experience into vis (WandBonusEvents); shadow pine tops up
     // perditio.
     public static final DeferredHolder<WandRod, WandRod> ROD_GOLDEN_BEECH = compatRod("golden_beech",
@@ -201,6 +205,21 @@ public final class FMRegistry {
     public static final DeferredHolder<WandCap, WandCap> CAP_TERMINITE = cap("terminite");
     public static final DeferredHolder<WandCap, WandCap> CAP_THALLASIUM = cap("thallasium");
     public static final DeferredHolder<WandCap, WandCap> CAP_LUMINOUS = cap("luminous");
+    // Thaumaturgic Tinkerer compat (new, 0.17): sinwoven caps cost less vis the more warp the caster carries
+    // (event/WandBonusEvents).
+    public static final DeferredHolder<WandCap, WandCap> CAP_SINWOVEN = cap("sinwoven");
+    // Twilight Forest caps (new, 0.17): fiery refunds vis when a burning target dies, knightmetal hits armored targets
+    // harder, steeleaf tops up terra in forests (compat/TwilightCompat).
+    public static final DeferredHolder<WandCap, WandCap> CAP_FIERY = cap("fiery");
+    public static final DeferredHolder<WandCap, WandCap> CAP_KNIGHTMETAL = cap("knightmetal");
+    public static final DeferredHolder<WandCap, WandCap> CAP_STEELEAF = cap("steeleaf");
+    // Undergarden Froststeel caps (new, 0.17): damaging spells chill and slow, twice as hard in the Undergarden
+    // (cap_rules hit_effect).
+    public static final DeferredHolder<WandCap, WandCap> CAP_FROSTSTEEL = cap("froststeel");
+    // Voidscape caps (new, 0.17): ichor puts Voidscape's Ichor and a voidic hit on what damaging spells strike
+    // (cap_rules hit_effect), titanite costs less vis the higher the caster's Voidscape paranoia (event/WandBonusEvents).
+    public static final DeferredHolder<WandCap, WandCap> CAP_ICHOR = cap("ichor");
+    public static final DeferredHolder<WandCap, WandCap> CAP_TITANITE = cap("titanite");
     public static final DeferredHolder<WandCap, WandCap> CAP_SUNSTONE = cap("sunstone");
     public static final DeferredHolder<WandCap, WandCap> CAP_AETERNIUM = cap("aeternium");
     public static final DeferredHolder<WandCap, WandCap> CAP_DRAGONSTEEL_FIRE = cap("dragonsteel_fire");
@@ -255,6 +274,9 @@ public final class FMRegistry {
     public static final DeferredItem<ItemWandRod> WAND_ROD_TRANSFORMATION = rodItem("transformation", ROD_TRANSFORMATION,
             Rarity.UNCOMMON);
     public static final DeferredItem<ItemWandRod> WAND_ROD_MINING = rodItem("mining", ROD_MINING, Rarity.COMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_LIFEDRAIN = rodItem("lifedrain", ROD_LIFEDRAIN, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_TWILIGHT = rodItem("twilight", ROD_TWILIGHT, Rarity.UNCOMMON);
+    public static final DeferredItem<ItemWandRod> WAND_ROD_ZOMBIE = rodItem("zombie", ROD_ZOMBIE, Rarity.UNCOMMON);
     public static final DeferredItem<ItemWandRod> WAND_ROD_GOLDEN_BEECH = rodItem("golden_beech", ROD_GOLDEN_BEECH,
             Rarity.UNCOMMON);
     public static final DeferredItem<ItemWandRod> WAND_ROD_SHADOW_PINE = rodItem("shadow_pine", ROD_SHADOW_PINE, Rarity.COMMON);
@@ -279,6 +301,41 @@ public final class FMRegistry {
     public static final DeferredItem<ItemWandCap> WAND_CAP_TERMINITE = capItem("terminite", CAP_TERMINITE);
     public static final DeferredItem<ItemWandCap> WAND_CAP_THALLASIUM = capItem("thallasium", CAP_THALLASIUM);
     public static final DeferredItem<ItemWandCap> WAND_CAP_LUMINOUS = capItem("luminous", CAP_LUMINOUS);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_SINWOVEN = capItem("sinwoven", CAP_SINWOVEN);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_FIERY = capItem("fiery", CAP_FIERY);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_KNIGHTMETAL = capItem("knightmetal", CAP_KNIGHTMETAL);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_STEELEAF = capItem("steeleaf", CAP_STEELEAF);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_FROSTSTEEL = capItem("froststeel", CAP_FROSTSTEEL);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_ICHOR = capItem("ichor", CAP_ICHOR);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_TITANITE = capItem("titanite", CAP_TITANITE);
+    // Twilight Forest trophy charges (new, 0.17): one is used up when a spell holding the matching trophy part is
+    // inscribed (spell/TrophyTraitEffect).
+    public static final DeferredItem<Item> TROPHY_CHARGE_NAGA = tab(ITEMS.registerItem("trophy_charge_naga", Item::new,
+            p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> TROPHY_CHARGE_LICH = tab(ITEMS.registerItem("trophy_charge_lich", Item::new,
+            p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> TROPHY_CHARGE_HYDRA = tab(ITEMS.registerItem("trophy_charge_hydra", Item::new,
+            p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> TROPHY_CHARGE_UR_GHAST = tab(ITEMS.registerItem("trophy_charge_ur_ghast", Item::new,
+            p -> p.rarity(Rarity.UNCOMMON)));
+    // Twilight Ward (new, 0.17): carried in the Twilight Forest, it pays ordo vis to lift the locked-biome curses
+    // (compat/TwilightCompat).
+    public static final DeferredItem<Item> TWILIGHT_WARD = tab(ITEMS.registerItem("twilight_ward", Item::new,
+            p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
+    /** Witchery compat (0.17): a Demon Heart pact that holds warp still for a day. */
+    public static final DeferredItem<com.forsakenmagic.item.WarpPactItem> WARP_PACT = tab(ITEMS.registerItem("warp_pact",
+            com.forsakenmagic.item.WarpPactItem::new, p -> p.stacksTo(16).rarity(Rarity.RARE)));
+    /** Twilight Forest compat (0.17): shows taint and ores in a cone ahead. */
+    public static final DeferredItem<com.forsakenmagic.item.MoonwormLanternItem> MOONWORM_LANTERN = tab(ITEMS.registerItem("moonworm_lantern",
+            com.forsakenmagic.item.MoonwormLanternItem::new, p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
+    /** Undergarden compat (0.17): vice crystals rotted with Utherium in the Infuser. */
+    public static final DeferredItem<Item> ROTTEN_ENVY_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_envy_crystal"));
+    public static final DeferredItem<Item> ROTTEN_GLUTTONY_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_gluttony_crystal"));
+    public static final DeferredItem<Item> ROTTEN_GREED_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_greed_crystal"));
+    public static final DeferredItem<Item> ROTTEN_LUST_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_lust_crystal"));
+    public static final DeferredItem<Item> ROTTEN_PRIDE_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_pride_crystal"));
+    public static final DeferredItem<Item> ROTTEN_SLOTH_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_sloth_crystal"));
+    public static final DeferredItem<Item> ROTTEN_WRATH_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_wrath_crystal"));
     public static final DeferredItem<ItemWandCap> WAND_CAP_SUNSTONE = capItem("sunstone", CAP_SUNSTONE);
     public static final DeferredItem<ItemWandCap> WAND_CAP_AETERNIUM = capItem("aeternium", CAP_AETERNIUM);
     public static final DeferredItem<ItemWandCap> WAND_CAP_DRAGONSTEEL_FIRE = capItem("dragonsteel_fire", CAP_DRAGONSTEEL_FIRE);
@@ -299,6 +356,9 @@ public final class FMRegistry {
             p -> p.pickaxe(FMMaterials.TAINTED, 1.0F, -2.8F).rarity(Rarity.RARE)));
     public static final DeferredItem<Item> SKULL_AXE = tab(ITEMS.registerItem("skull_axe", Item::new,
             p -> p.sword(FMMaterials.TAINTED, 3.0F, -2.6F).rarity(Rarity.UNCOMMON)));
+    /** Thaumaturgic Tinkerer compat (new, 0.17): the Skulltaker remade in ichorium; better head odds (event/FMEvents). */
+    public static final DeferredItem<Item> ICHORIUM_SKULL_AXE = tab(ITEMS.registerItem("ichorium_skull_axe", Item::new,
+            p -> p.sword(FMMaterials.ICHORIUM, 3.0F, -2.4F).rarity(Rarity.EPIC)));
     public static final DeferredItem<MorphTools.Plain> MORPH_PICKAXE = tab(ITEMS.registerItem("morph_pickaxe", MorphTools.Plain::new,
             p -> p.pickaxe(FMMaterials.MORPHIC, 1.0F, -2.8F).rarity(Rarity.EPIC)));
     public static final DeferredItem<MorphTools.Plain> MORPH_SWORD = tab(ITEMS.registerItem("morph_sword", MorphTools.Plain::new,
@@ -307,11 +367,19 @@ public final class FMRegistry {
             p -> new MorphTools.Shovel(FMMaterials.MORPHIC, 1.5F, -3.0F, p), p -> p.rarity(Rarity.EPIC)));
     public static final DeferredItem<MorphTools.Axe> MORPH_AXE = tab(ITEMS.registerItem("morph_axe",
             p -> new MorphTools.Axe(FMMaterials.MORPHIC, 5.0F, -3.0F, p), p -> p.rarity(Rarity.EPIC)));
-    /** FM ItemDiabolistFork: a thaumium-weight sword that mines nothing; it imprints mob crystals on a kill. */
+    /**
+     * FM ItemDiabolistFork, now a spear (#fundamentum:spears through #minecraft:spears): iron-spear charge numbers on the
+     * fork's own material; sneak, draw and let go throws it (data/forsakenmagic/fundamentum/spear_throws). It still
+     * imprints mob crystals on a kill.
+     */
     public static final DeferredItem<Item> DIABOLIST_FORK = tab(ITEMS.registerItem("diabolist_fork", Item::new,
-            p -> p.sword(FMMaterials.FORK, 3.0F, -2.4F).rarity(Rarity.UNCOMMON)));
-    public static final DeferredItem<RidingCropItem> RIDING_CROP = tab(ITEMS.registerItem("riding_crop", RidingCropItem::new,
-            p -> p.sword(FMMaterials.CROP, 3.0F, -2.4F)));
+            p -> p.spear(FMMaterials.FORK, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F).rarity(Rarity.UNCOMMON)));
+    /** FM ItemRidingCrop, now a short stiff Fundamentum whip (compat/FundamentumContent); no attack modifiers of its own. */
+    public static final DeferredItem<Item> RIDING_CROP = tab(ITEMS.registerItem("riding_crop", Item::new,
+            p -> p.durability(59).repairable(FMMaterials.CROP.repairItems()).enchantable(15)));
+    /** Reaper of Sins (new): a Fundamentum scythe, its moves in data/forsakenmagic/fundamentum/scythes/reaper_of_sins.json. */
+    public static final DeferredItem<Item> REAPER_OF_SINS = tab(ITEMS.registerItem("reaper_of_sins", Item::new,
+            p -> p.sword(FMMaterials.FORK, 4.0F, -2.9F).rarity(Rarity.RARE)));
 
     // ---- phase 4: scribing tools, worn items ----
     /** FM ItemCrystalwell: 100 uses of scribing tools that refill themselves. */
@@ -320,13 +388,42 @@ public final class FMRegistry {
     /** FM ItemPrimewell: scribing tools that never run dry. */
     public static final DeferredItem<PrimewellItem> PRIMEWELL = tab(ITEMS.registerItem("primewell", PrimewellItem::new,
             p -> p.durability(100).component(DataComponents.UNBREAKABLE, Unit.INSTANCE).rarity(Rarity.EPIC)));
+    /**
+     * Corrupted Primewell (new, 0.17): a Primewell from the Hephaestus Forge. Same endless ink; at a research table it
+     * spares more aspects and each aspect drawn may give warp (item.CorruptedPrimewell, compatmixin.ResearchTableMixin).
+     */
+    public static final DeferredItem<PrimewellItem> CORRUPTED_PRIMEWELL = tab(ITEMS.registerItem("corrupted_primewell", PrimewellItem::new,
+            p -> p.durability(100).component(DataComponents.UNBREAKABLE, Unit.INSTANCE).rarity(Rarity.EPIC)));
+    /**
+     * Sin foci (new, 0.17): Thaumaturge spell foci bound to one sin, made in the infusion matrix. Limits are the data map
+     * thaumaturge:spell_focus, what each favours and taxes is forsakenmagic:sin_focus.
+     */
+    public static final java.util.List<DeferredItem<com.forsakenmagic.item.SinFocusItem>> SIN_FOCI = java.util.List.of(sinFocus("wrath"),
+            sinFocus("envy"), sinFocus("pride"), sinFocus("lust"), sinFocus("sloth"), sinFocus("greed"), sinFocus("gluttony"));
+
+    private static DeferredItem<com.forsakenmagic.item.SinFocusItem> sinFocus(String sin) {
+        return tab(ITEMS.registerItem("sin_focus_" + sin, p -> new com.forsakenmagic.item.SinFocusItem(sin, p),
+                p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
+    }
+
     public static final DeferredItem<Item> RING_NUTRITION = tab(ITEMS.registerItem("ring_nutrition", Item::new,
             p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
+    // Sin rings (new): Curios rings; what each takes off which aspect is the fundamentum:aspect_discount data map.
+    public static final DeferredItem<Item> RING_WRATH = sinRing("wrath");
+    public static final DeferredItem<Item> RING_ENVY = sinRing("envy");
+    public static final DeferredItem<Item> RING_PRIDE = sinRing("pride");
+    public static final DeferredItem<Item> RING_LUST = sinRing("lust");
+    public static final DeferredItem<Item> RING_SLOTH = sinRing("sloth");
+    public static final DeferredItem<Item> RING_GREED = sinRing("greed");
+    public static final DeferredItem<Item> RING_GLUTTONY = sinRing("gluttony");
     public static final DeferredItem<SubCollarItem> SUB_COLLAR = tab(ITEMS.registerItem("sub_collar", SubCollarItem::new,
             p -> p.stacksTo(1).rarity(Rarity.RARE)));
     // FM ItemMobCrystal: empty until a Diabolist Fork kill imprints a mob on it.
     public static final DeferredItem<MobCrystalItem> MOB_CRYSTAL = tab(ITEMS.registerItem("mob_crystal", MobCrystalItem::new,
             p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
+    /** Bound Djinni (new, 0.17): an Occultism djinni ritual makes it; used on a Wrath Cage it gathers the spawns' drops (block.CageDjinni). */
+    public static final DeferredItem<Item> BOUND_DJINNI = tab(ITEMS.registerItem("bound_djinni", Item::new,
+            p -> p.stacksTo(1).rarity(Rarity.RARE)));
 
     // ---- phase 5: Neo Vitae (the Eldritch Blood Orb lives in compat.NeoVitaeContent) ----
     /** FM FMResource:3: dropped by tainted mobs a player kills while they are weakened (a loot modifier). */
@@ -367,7 +464,7 @@ public final class FMRegistry {
     }
 
     private static DeferredHolder<WandRod, WandRod> witchRod(String wood) {
-        return compatRod(wood, PartRules::passive, "rods_witchery");
+        return compatRod(wood, com.forsakenmagic.compat.WitcheryCompat::witchRodUpdate, "rods_witchery");
     }
 
     private static DeferredHolder<WandRod, WandRod> compatRod(String wood,
@@ -401,9 +498,13 @@ public final class FMRegistry {
         return BuiltInRegistries.ITEM.getValue(ForsakenMagic.id(vice + "_shard"));
     }
 
-    static <T extends Item> DeferredItem<T> tab(DeferredItem<T> item) {
+    public static <T extends Item> DeferredItem<T> tab(DeferredItem<T> item) {
         TAB_ITEMS.add(item);
         return item;
+    }
+
+    private static DeferredItem<Item> sinRing(String sin) {
+        return tab(ITEMS.registerItem("ring_" + sin, Item::new, p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
     }
 
     static void register(IEventBus bus) {

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "gem": "apotheosis:the_end/mageslayer",
+  "bonuses": [
+    {
+      "type": "forsakenmagic:vis_discount",
+      "gem_class": "forsakenmagic:wand",
+      "values": {
+        "cracked": 0.04,
+        "chipped": 0.06,
+        "flawed": 0.08,
+        "normal": 0.1,
+        "flawless": 0.13,
+        "perfect": 0.16
+      }
+    }
+  ]
+}

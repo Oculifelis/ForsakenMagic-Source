@@ -1,0 +1,56 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.sin_foci.title",
+  "parents": [
+    "forsakenmagic:focus_vice_brand"
+  ],
+  "column": -8,
+  "row": -12,
+  "icons": [
+    "forsakenmagic:sin_focus_wrath"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.sin_foci.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.sin_foci.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/sin_focus_wrath",
+        "forsakenmagic:infusion/sin_focus_envy",
+        "forsakenmagic:infusion/sin_focus_pride",
+        "forsakenmagic:infusion/sin_focus_lust",
+        "forsakenmagic:infusion/sin_focus_sloth",
+        "forsakenmagic:infusion/sin_focus_greed",
+        "forsakenmagic:infusion/sin_focus_gluttony"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "forsakenmagic:ira",
+      "amount": 2
+    },
+    {
+      "aspect": "forsakenmagic:superbia",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

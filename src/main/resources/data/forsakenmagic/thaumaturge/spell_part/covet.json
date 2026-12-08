@@ -1,0 +1,18 @@
+{
+  "aspect": "thaumaturge:desiderium",
+  "behavior": {
+    "type": "forsakenmagic:covet",
+    "chance": 0.4,
+    "chance_per_power": 0.1,
+    "player_chance": 0.05,
+    "drops": true,
+    "reach": 16.0,
+    "sound": "minecraft:entity.item.pickup"
+  },
+  "color": 13938487,
+  "complexity": 3,
+  "icon": "forsakenmagic:textures/foci/covet.png",
+  "research": {
+    "entry": "forsakenmagic:focus_covet"
+  }
+}

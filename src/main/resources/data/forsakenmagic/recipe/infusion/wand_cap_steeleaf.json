@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    }
+  ],
+  "catalyst": "thaumaturge:wand_cap_thaumium_inert",
+  "components": [
+    "twilightforest:steeleaf_ingot",
+    "twilightforest:steeleaf_ingot",
+    "twilightforest:steeleaf_ingot"
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forsakenmagic:caps_twilight"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_steeleaf"
+  }
+}

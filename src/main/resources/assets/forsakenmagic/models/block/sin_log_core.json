@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "forsakenmagic:block/sin_log_core_top",
+    "side": "forsakenmagic:block/sin_log_core"
+  }
+}

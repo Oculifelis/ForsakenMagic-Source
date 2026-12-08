@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "type": "undergarden:infuser_conversion",
+  "category": "purifying",
+  "experience": 0.1,
+  "input": "forsakenmagic:taint_sapling",
+  "result": {
+    "id": "minecraft:oak_sapling"
+  },
+  "slot_type": "rogdorium"
+}
