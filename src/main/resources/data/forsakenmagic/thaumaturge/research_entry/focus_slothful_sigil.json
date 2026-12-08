@@ -1,0 +1,47 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.focus_slothful_sigil.title",
+  "parents": [
+    "forsakenmagic:focus_possession"
+  ],
+  "column": -4,
+  "row": -14,
+  "icons": [
+    "focus:forsakenmagic:slothful_sigil"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.focus_slothful_sigil.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.focus_slothful_sigil.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,62 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "type": "witchery:ritual",
+  "altarPower": 1500,
+  "altarPowerPerTick": 0,
+  "blockMapping": {
+    "G": "witchery:golden_chalk",
+    "S": "witchery:infernal_chalk"
+  },
+  "commands": [],
+  "conditions": {
+    "celestialConditions": [],
+    "requireCat": false,
+    "ritualData": {},
+    "weather": []
+  },
+  "covenCount": 0,
+  "floatingItemOutput": false,
+  "inputEntities": [],
+  "inputItems": [
+    {
+      "id": "witchery:poppet"
+    },
+    {
+      "id": "forsakenmagic:pride_shard"
+    },
+    {
+      "id": "witchery:spectral_dust"
+    }
+  ],
+  "isInfinite": false,
+  "outputEntities": [],
+  "outputItems": [
+    {
+      "id": "witchery:poppet",
+      "components": {
+        "minecraft:custom_data": {
+          "forsakenmagic_sin_ward": "pride"
+        },
+        "minecraft:item_name": "{\"translate\": \"item.forsakenmagic.sin_ward_poppet.pride\"}"
+      }
+    }
+  ],
+  "pattern": [
+    "__SSS__",
+    "_S___S_",
+    "S_____S",
+    "S__G__S",
+    "S_____S",
+    "_S___S_",
+    "__SSS__"
+  ],
+  "ritual": {
+    "id": "witchery:empty"
+  },
+  "ticks": 0
+}

@@ -1,0 +1,126 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "#all",
+    "all": "forsakenmagic:block/twilight_taint_wall",
+    "all2": "forsakenmagic:block/twilight_taint_wall_layer_1",
+    "all3": "forsakenmagic:block/twilight_taint_wall_layer_2"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#all",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#all",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#all",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#all",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#all",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#all2",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#all2",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#all2",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#all2",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#all2",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#all2",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#all3",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#all3",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#all3",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#all3",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#all3",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#all3",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

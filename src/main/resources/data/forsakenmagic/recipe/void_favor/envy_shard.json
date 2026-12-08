@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "type": "malum:void_favor",
+  "input": {
+    "item": "forsakenmagic:envy_shard"
+  },
+  "result": {
+    "count": 1,
+    "id": "malum:mnemonic_fragment"
+  }
+}

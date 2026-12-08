@@ -1,0 +1,46 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 6
+    }
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:invidia"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:envy_shard"
+        }
+      ],
+      "type": "neoforge:compound"
+    },
+    "X": {
+      "item": "thaumaturge:ring_mundane"
+    }
+  },
+  "pattern": [
+    " D ",
+    "SXS",
+    " S "
+  ],
+  "research": {
+    "entry": "forsakenmagic:sin_rings"
+  },
+  "result": {
+    "id": "forsakenmagic:ring_envy"
+  },
+  "vis": 50
+}

@@ -4,6 +4,17 @@
     "forsakenmagic:taint_stone",
     "forsakenmagic:taint_stone_bricks",
     "forsakenmagic:star_block",
-    "forsakenmagic:wrath_cage"
+    "forsakenmagic:wrath_cage",
+    "forsakenmagic:wyrmheart_brazier_fire",
+    "forsakenmagic:wyrmheart_brazier_ice",
+    "forsakenmagic:wyrmheart_brazier_lightning",
+    "forsakenmagic:heart_pillar_fire",
+    "forsakenmagic:heart_pillar_ice",
+    "forsakenmagic:heart_pillar_lightning",
+    "forsakenmagic:heart_smelter_fire",
+    "forsakenmagic:heart_smelter_ice",
+    "forsakenmagic:heart_smelter_lightning",
+    "forsakenmagic:twilight_taint_wall",
+    "forsakenmagic:smog_censer"
   ]
 }

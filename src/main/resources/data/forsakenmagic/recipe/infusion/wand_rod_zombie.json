@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "twilightforest:zombie_scepter"
+  },
+  "components": [
+    {
+      "item": "twilightforest:raven_feather"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:scepter_cores"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_zombie"
+  }
+}

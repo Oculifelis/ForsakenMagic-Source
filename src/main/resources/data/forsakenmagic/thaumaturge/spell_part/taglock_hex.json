@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "aspect": "thaumaturge:vinculum",
+  "behavior": {
+    "type": "forsakenmagic:taglock_hex",
+    "sound": "minecraft:entity.witch.celebrate"
+  },
+  "color": 8011421,
+  "complexity": 3,
+  "icon": "forsakenmagic:textures/foci/taglock_hex.png",
+  "max_per_spell": 1,
+  "vis_multiplier": 3,
+  "research": {
+    "entry": "forsakenmagic:focus_taglock_hex"
+  }
+}

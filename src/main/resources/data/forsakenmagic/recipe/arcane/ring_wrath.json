@@ -1,0 +1,50 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 6
+    }
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:ira"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:wrath_shard"
+        }
+      ],
+      "type": "neoforge:compound"
+    },
+    "X": {
+      "item": "thaumaturge:ring_mundane"
+    }
+  },
+  "pattern": [
+    " D ",
+    "SXS",
+    " S "
+  ],
+  "research": {
+    "entry": "forsakenmagic:sin_rings"
+  },
+  "result": {
+    "id": "forsakenmagic:ring_wrath"
+  },
+  "vis": 50
+}

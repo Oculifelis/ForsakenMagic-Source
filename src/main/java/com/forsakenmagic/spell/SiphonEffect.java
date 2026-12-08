@@ -52,7 +52,7 @@ public final class SiphonEffect extends AbstractEffectBehavior {
             return;
         }
         float before = victim.getHealth() + victim.getAbsorptionAmount();
-        victim.hurt(FMSpell.magic(ctx), damage + perPower * power);
+        victim.hurt(FMSpell.shadow(ctx), damage + perPower * power);
         float lost = Math.max(0, before - victim.getHealth() - victim.getAbsorptionAmount());
         if (lost > 0) {
             caster.heal(lost * healFraction);

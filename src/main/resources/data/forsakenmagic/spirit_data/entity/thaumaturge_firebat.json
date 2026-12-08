@@ -1,0 +1,14 @@
+{
+  "registry_name": "thaumaturge:firebat",
+  "primary_type": "malum:infernal",
+  "spirits": [
+    {
+      "spirit": "malum:infernal",
+      "count": 1
+    },
+    {
+      "spirit": "malum:aerial",
+      "count": 1
+    }
+  ]
+}

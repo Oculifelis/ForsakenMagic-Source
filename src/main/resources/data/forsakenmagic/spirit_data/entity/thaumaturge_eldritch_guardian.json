@@ -1,0 +1,18 @@
+{
+  "registry_name": "thaumaturge:eldritch_guardian",
+  "primary_type": "malum:eldritch",
+  "spirits": [
+    {
+      "spirit": "malum:eldritch",
+      "count": 2
+    },
+    {
+      "spirit": "malum:aqueous",
+      "count": 2
+    },
+    {
+      "spirit": "malum:umbral",
+      "count": 1
+    }
+  ]
+}

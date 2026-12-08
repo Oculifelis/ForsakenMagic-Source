@@ -1,0 +1,14 @@
+{
+  "registry_name": "thaumaturge:thaumic_slime",
+  "primary_type": "malum:arcane",
+  "spirits": [
+    {
+      "spirit": "malum:arcane",
+      "count": 1
+    },
+    {
+      "spirit": "malum:aqueous",
+      "count": 1
+    }
+  ]
+}

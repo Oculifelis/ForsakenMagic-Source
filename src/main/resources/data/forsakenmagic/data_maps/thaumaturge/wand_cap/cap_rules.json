@@ -94,7 +94,12 @@
       "aspects": [
         "thaumaturge:ignis"
       ],
-      "craft_cost": 10
+      "craft_cost": 10,
+      "hit_effect": {
+        "type": "fire",
+        "duration": 100,
+        "strength": 1
+      }
     },
     "forsakenmagic:dragonsteel_ice": {
       "base": 0.8,
@@ -102,7 +107,13 @@
       "aspects": [
         "thaumaturge:aqua"
       ],
-      "craft_cost": 10
+      "craft_cost": 10,
+      "hit_effect": {
+        "type": "ice",
+        "duration": 80,
+        "strength": 2,
+        "mob_effect": "iceandfire:frozen"
+      }
     },
     "forsakenmagic:dragonsteel_lightning": {
       "base": 0.8,
@@ -110,7 +121,12 @@
       "aspects": [
         "thaumaturge:aer"
       ],
-      "craft_cost": 10
+      "craft_cost": 10,
+      "hit_effect": {
+        "type": "lightning",
+        "duration": 20,
+        "strength": 3
+      }
     },
     "forsakenmagic:iesnium": {
       "base": 0.9,
@@ -151,6 +167,62 @@
       "special": 0,
       "aspects": [],
       "craft_cost": 1
+    },
+    "forsakenmagic:soul_stained_steel": {
+      "base": 0.9,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 7,
+      "hit_effect": {
+        "type": "soul",
+        "duration": 40,
+        "strength": 2
+      }
+    },
+    "forsakenmagic:sinwoven": {
+      "base": 0.85,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 8
+    },
+    "forsakenmagic:fiery": {
+      "base": 0.9,
+      "special": 0.7,
+      "aspects": [
+        "thaumaturge:ignis"
+      ],
+      "craft_cost": 8,
+      "hit_effect": {
+        "type": "fire",
+        "duration": 100,
+        "strength": 1
+      }
+    },
+    "forsakenmagic:knightmetal": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6
+    },
+    "forsakenmagic:steeleaf": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 3
+    },
+    "forsakenmagic:froststeel": {
+      "base": 0.95,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 6,
+      "hit_effect": {
+        "type": "ice",
+        "duration": 60,
+        "strength": 1,
+        "mob_effect": "undergarden:chilly",
+        "stronger_in": "undergarden:undergarden",
+        "stronger_factor": 2
+      }
     }
   }
 }

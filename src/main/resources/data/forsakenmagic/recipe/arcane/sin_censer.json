@@ -1,0 +1,62 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 10
+    }
+  ],
+  "key": {
+    "N": {
+      "item": "thaumaturge:nugget_brass"
+    },
+    "P": {
+      "item": "thaumaturge:plate_brass"
+    },
+    "S": {
+      "children": [
+        {
+          "item": "forsakenmagic:wrath_shard"
+        },
+        {
+          "item": "forsakenmagic:envy_shard"
+        },
+        {
+          "item": "forsakenmagic:pride_shard"
+        },
+        {
+          "item": "forsakenmagic:lust_shard"
+        },
+        {
+          "item": "forsakenmagic:sloth_shard"
+        },
+        {
+          "item": "forsakenmagic:greed_shard"
+        },
+        {
+          "item": "forsakenmagic:gluttony_shard"
+        }
+      ],
+      "type": "neoforge:compound"
+    },
+    "T": {
+      "item": "forsakenmagic:taint_stone_bricks"
+    }
+  },
+  "pattern": [
+    " N ",
+    "PSP",
+    "TTT"
+  ],
+  "research": {
+    "entry": "forsakenmagic:sin_censer"
+  },
+  "result": {
+    "id": "forsakenmagic:sin_censer"
+  },
+  "vis": 75
+}

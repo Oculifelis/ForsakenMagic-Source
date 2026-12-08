@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "forsakenmagic:item/dragon_heart_golem_core_ice"
+  }
+}

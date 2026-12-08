@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "item": "twilightforest:naga_trophy"
+  },
+  "components": [
+    {
+      "item": "twilightforest:naga_scale"
+    },
+    {
+      "item": "twilightforest:naga_scale"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:trophy_naga"
+  },
+  "result": {
+    "id": "forsakenmagic:trophy_charge_naga"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "twilightforest:twilight_scepter"
+  },
+  "components": [
+    {
+      "item": "twilightforest:raven_feather"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:scepter_cores"
+  },
+  "result": {
+    "id": "forsakenmagic:wand_rod_twilight"
+  }
+}

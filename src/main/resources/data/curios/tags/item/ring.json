@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "forsakenmagic:ring_nutrition"
+    "forsakenmagic:ring_nutrition",
+    "forsakenmagic:ring_wrath",
+    "forsakenmagic:ring_envy",
+    "forsakenmagic:ring_pride",
+    "forsakenmagic:ring_lust",
+    "forsakenmagic:ring_sloth",
+    "forsakenmagic:ring_greed",
+    "forsakenmagic:ring_gluttony"
   ]
 }

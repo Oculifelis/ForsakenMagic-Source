@@ -51,5 +51,11 @@
   "research.forsakenmagic.tainthistle.stage_1": "The Tainthistle is a generating flower. Every four seconds it drinks the flux goo and flux gas within four blocks and burns each block for seven seconds. It makes mana while it burns. It ignores redstone.",
   "research.forsakenmagic.bloodthorn.title": "Bloodthorn",
   "research.forsakenmagic.bloodthorn.stage_0": "A red mystical flower soaked in a strong blood altar grows thorns that sap strength. (Needs Botania and Neo Vitae.)",
-  "research.forsakenmagic.bloodthorn.stage_1": "The Bloodthorn is a functional flower. It gives Weakness III to every mob within six blocks that is not weak already, for 40 mana each. Players are spared. A redstone signal stops it."
+  "research.forsakenmagic.bloodthorn.stage_1": "The Bloodthorn is a functional flower. It gives Weakness III to every mob within six blocks that is not weak already, for 40 mana each. Players are spared. A redstone signal stops it.",
+  "research.forsakenmagic.exoflame_heat.title": "Exoflame Heating",
+  "research.forsakenmagic.exoflame_heat.stage_0": "The Exoflame keeps furnaces burning on mana, and alchemical machines take its heat as well. (Needs Botania.)",
+  "research.forsakenmagic.exoflame_heat.stage_1": "An Exoflame in range heats Thaumaturge machines the way it heats a furnace, for 300 mana each time. The Alchemical Smeltery and the heart smelters get 200 ticks of fuel and cook faster. A Crucible with water, or a Thaumatorium with a queued recipe and a catalyst, counts as heated from below for 200 ticks. A formed Advanced Alchemical Furnace gets 100 heat whenever its store is too low for the item inside, and waits less between items. The Infernal Furnace needs no heat and is left alone.",
+  "forsakenmagic.brew.sane_thoughts": "Sane Thoughts",
+  "item.forsakenmagic.mana_inkwell": "Botanurgist's Inkwell",
+  "item.forsakenmagic.mana_inkwell.mana": "Mana: %s / %s"
 }

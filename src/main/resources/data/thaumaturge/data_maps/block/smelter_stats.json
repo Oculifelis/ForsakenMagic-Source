@@ -1,0 +1,16 @@
+{
+  "values": {
+    "forsakenmagic:heart_smelter_fire": {
+      "efficiency": 0.9,
+      "smelt_interval": 8
+    },
+    "forsakenmagic:heart_smelter_ice": {
+      "efficiency": 0.95,
+      "smelt_interval": 15
+    },
+    "forsakenmagic:heart_smelter_lightning": {
+      "efficiency": 0.85,
+      "smelt_interval": 6
+    }
+  }
+}

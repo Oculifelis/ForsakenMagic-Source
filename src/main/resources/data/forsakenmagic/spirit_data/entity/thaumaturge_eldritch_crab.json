@@ -1,0 +1,14 @@
+{
+  "registry_name": "thaumaturge:eldritch_crab",
+  "primary_type": "malum:eldritch",
+  "spirits": [
+    {
+      "spirit": "malum:eldritch",
+      "count": 1
+    },
+    {
+      "spirit": "malum:aqueous",
+      "count": 1
+    }
+  ]
+}

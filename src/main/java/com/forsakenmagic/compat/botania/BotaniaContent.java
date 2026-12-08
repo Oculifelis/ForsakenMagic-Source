@@ -2,10 +2,12 @@ package com.forsakenmagic.compat.botania;
 
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.ForsakenMagic;
+import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
@@ -18,15 +20,16 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import vazkii.botania.api.BotaniaRegistries;
 import vazkii.botania.api.block.WandBindable;
+import vazkii.botania.api.brew.Brew;
 import vazkii.botania.api.block_entity.SpecialFlowerBlockEntity;
-import vazkii.botania.api.neoforge.BotaniaNeoForgeCapabilities;
 import vazkii.botania.common.block.flower.PoweredSpecialFlowerBlock;
 import vazkii.botania.common.block.flower.SpecialFlowerBlock;
 import vazkii.botania.common.item.block.SpecialFlowerBlockItem;
 
 /**
- * FM ForbiddenBotany: the four Botania flowers. Only touched through
+ * FM ForbiddenBotany: the four Botania flowers. Also the Sane Thoughts brew. Only touched through
  * {@link com.forsakenmagic.compat.BotaniaCompat#register}, after Botania is known to be loaded. The floating variants
  * are not ported.
  */
@@ -35,6 +38,16 @@ public final class BotaniaContent {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ForsakenMagic.MODID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(
             Registries.BLOCK_ENTITY_TYPE, ForsakenMagic.MODID);
+    private static final DeferredRegister<Brew> BREWS = DeferredRegister.create(BotaniaRegistries.BREWS, ForsakenMagic.MODID);
+
+    /**
+     * Botania's 1.7.10 Thaumcraft brew "Sane Thoughts": Warp Ward for ten minutes (12000 ticks), 25000 mana, colour 0xFBBDFF.
+     * Not for the Tainted Blood Pendant or incense, so the ward never becomes permanent. Brewery recipe:
+     * data/forsakenmagic/recipe/brew/sane_thoughts.json. Mob effects register before Botania's brew registry.
+     */
+    public static final DeferredHolder<Brew, Brew> SANE_THOUGHTS = BREWS.register("sane_thoughts",
+            () -> new Brew(0xFBBDFF, 25000, new MobEffectInstance(TTMobEffects.WARP_WARD, 12000, 0))
+                    .setNotBloodPendantInfusable().setNotIncenseInfusable());
 
     public static final DeferredBlock<SpecialFlowerBlock> BLOODTHORN = flower("bloodthorn", MobEffects.WEAKNESS, 120,
             () -> BotaniaContent.BLOODTHORN_BE.get());
@@ -75,6 +88,10 @@ public final class BotaniaContent {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
+        BREWS.register(bus);
+        InkwellMana.register(bus);
+        SmelterExoflame.register(bus);
+        UrnApothecary.register();
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey().equals(FMRegistry.TAB.getKey())) {
                 e.accept(BLOODTHORN_ITEM.get());
@@ -85,7 +102,7 @@ public final class BotaniaContent {
         });
         // Lets the Wand of the Forest rebind the flowers; placing one still binds it to the nearest spreader or pool.
         bus.addListener((RegisterCapabilitiesEvent e) -> {
-            var cap = BotaniaNeoForgeCapabilities.getBlockApiLookupById(WandBindable.LOOKUP);
+            var cap = BotaniaCaps.block(WandBindable.LOOKUP);
             e.registerBlockEntity(cap, BLOODTHORN_BE.get(), (be, side) -> be);
             e.registerBlockEntity(cap, EUCLIDAISY_BE.get(), (be, side) -> be);
             e.registerBlockEntity(cap, WHISPERWEED_BE.get(), (be, side) -> be);

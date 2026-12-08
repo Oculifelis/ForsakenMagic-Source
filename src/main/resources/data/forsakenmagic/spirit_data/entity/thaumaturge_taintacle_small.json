@@ -1,0 +1,14 @@
+{
+  "registry_name": "thaumaturge:taintacle_small",
+  "primary_type": "malum:wicked",
+  "spirits": [
+    {
+      "spirit": "malum:wicked",
+      "count": 1
+    },
+    {
+      "spirit": "malum:eldritch",
+      "count": 1
+    }
+  ]
+}

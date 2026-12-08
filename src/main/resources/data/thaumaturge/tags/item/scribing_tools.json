@@ -3,7 +3,9 @@
   "values": [
     "forsakenmagic:crystalwell",
     "forsakenmagic:primewell",
+    "forsakenmagic:corrupted_primewell",
     "forsakenmagic:bloodwell",
-    "forsakenmagic:boundwell"
+    "forsakenmagic:boundwell",
+    "forsakenmagic:mana_inkwell"
   ]
 }

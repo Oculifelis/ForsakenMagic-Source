@@ -2,8 +2,16 @@ package com.forsakenmagic;
 
 import com.forsakenmagic.block.ArcaneCakeBlock;
 import com.forsakenmagic.block.UmbralBushBlock;
+import com.forsakenmagic.block.SinCenserBlock;
+import com.forsakenmagic.block.SinCenserBlockEntity;
+import com.forsakenmagic.block.SinLogCoreBlock;
 import com.forsakenmagic.block.WrathCageBlock;
 import com.forsakenmagic.block.WrathCageBlockEntity;
+import com.forsakenmagic.block.HeartElement;
+import com.forsakenmagic.block.WyrmheartBrazierBlock;
+import com.forsakenmagic.block.WyrmheartBrazierBlockEntity;
+import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockSmelter;
+import com.leclowndu93150.thaumaturge.content.infusion.BlockPillar;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.forsakenmagic.item.TaintCharcoalItem;
 import com.forsakenmagic.item.TaintFruitItem;
@@ -110,10 +118,74 @@ public final class FMBlocks {
     // FM BlockWrathCage: iron-hard, blast-proof, and its block entity is the essentia-fed spawner.
     public static final DeferredBlock<WrathCageBlock> WRATH_CAGE = block("wrath_cage", WrathCageBlock::new,
             p -> p.mapColor(MapColor.COLOR_RED).strength(5.0F, 2000.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+    // Twilight Forest compat (new, 0.17): the Sin Log Core turns chunk vis into flux, feeds nearby Wrath Cages and
+    // hurries the dark plants around it.
+    public static final DeferredBlock<SinLogCoreBlock> SIN_LOG_CORE = block("sin_log_core", SinLogCoreBlock::new,
+            p -> p.mapColor(MapColor.COLOR_BLACK).strength(2.5F).sound(SoundType.WOOD));
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,
             ForsakenMagic.MODID);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WrathCageBlockEntity>> WRATH_CAGE_BE = BLOCK_ENTITIES.register(
             "wrath_cage", () -> BlockEntityType.Builder.of(WrathCageBlockEntity::new, WRATH_CAGE.get()).build(null));
+
+    // Ice and Fire compat (new, 0.17): dragon heart braziers, infusion pillars and smelters, one per element. The pillars'
+    // infusion stats are the data map thaumaturge:infusion_pillar_set, the smelters' thaumaturge:smelter_stats.
+    public static final DeferredBlock<WyrmheartBrazierBlock> WYRMHEART_BRAZIER_FIRE = brazier(HeartElement.FIRE, MapColor.COLOR_ORANGE);
+    public static final DeferredBlock<WyrmheartBrazierBlock> WYRMHEART_BRAZIER_ICE = brazier(HeartElement.ICE, MapColor.ICE);
+    public static final DeferredBlock<WyrmheartBrazierBlock> WYRMHEART_BRAZIER_LIGHTNING = brazier(HeartElement.LIGHTNING, MapColor.COLOR_PURPLE);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WyrmheartBrazierBlockEntity>> WYRMHEART_BRAZIER_BE = BLOCK_ENTITIES.register(
+            "wyrmheart_brazier", () -> BlockEntityType.Builder.of(WyrmheartBrazierBlockEntity::new, WYRMHEART_BRAZIER_FIRE.get(),
+                    WYRMHEART_BRAZIER_ICE.get(), WYRMHEART_BRAZIER_LIGHTNING.get()).build(null));
+    public static final DeferredBlock<BlockPillar> HEART_PILLAR_FIRE = pillar(HeartElement.FIRE);
+    public static final DeferredBlock<BlockPillar> HEART_PILLAR_ICE = pillar(HeartElement.ICE);
+    public static final DeferredBlock<BlockPillar> HEART_PILLAR_LIGHTNING = pillar(HeartElement.LIGHTNING);
+    public static final DeferredBlock<BlockSmelter> HEART_SMELTER_FIRE = smelter(HeartElement.FIRE);
+    public static final DeferredBlock<BlockSmelter> HEART_SMELTER_ICE = smelter(HeartElement.ICE);
+    public static final DeferredBlock<BlockSmelter> HEART_SMELTER_LIGHTNING = smelter(HeartElement.LIGHTNING);
+
+    private static DeferredBlock<WyrmheartBrazierBlock> brazier(HeartElement element, MapColor color) {
+        return block("wyrmheart_brazier_" + element.id(), p -> new WyrmheartBrazierBlock(element, p),
+                p -> p.mapColor(color).strength(3.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
+                        .lightLevel(s -> 12));
+    }
+
+    private static DeferredBlock<BlockPillar> pillar(HeartElement element) {
+        return block("heart_pillar_" + element.id(), BlockPillar::new,
+                p -> p.mapColor(MapColor.TERRACOTTA_WHITE).strength(2.5F, 10.0F).sound(SoundType.BONE_BLOCK).requiresCorrectToolForDrops()
+                        .noOcclusion().lightLevel(s -> 6));
+    }
+
+    private static DeferredBlock<BlockSmelter> smelter(HeartElement element) {
+        return block("heart_smelter_" + element.id(), BlockSmelter::new,
+                p -> p.mapColor(MapColor.COLOR_GRAY).strength(2.0F, 10.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()
+                        .lightLevel(s -> s.getValue(BlockSmelter.LIT) ? 13 : 0));
+    }
+
+    /** The heart smelters, for adding to Thaumaturge's smelter block entity type. */
+    public static Block[] heartSmelters() {
+        return new Block[]{HEART_SMELTER_FIRE.get(), HEART_SMELTER_ICE.get(), HEART_SMELTER_LIGHTNING.get()};
+    }
+
+    // Sin Censer (new, 0.17): burns vice crystals beside an infusion matrix; each sin gives the infusion its own bonus.
+    public static final DeferredBlock<SinCenserBlock> SIN_CENSER = block("sin_censer", SinCenserBlock::new,
+            p -> p.mapColor(MapColor.COLOR_YELLOW).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SinCenserBlockEntity>> SIN_CENSER_BE = BLOCK_ENTITIES.register(
+            "sin_censer", () -> BlockEntityType.Builder.of(SinCenserBlockEntity::new, SIN_CENSER.get()).build(null));
+
+    // Undergarden compat (new, 0.17): set on a smog vent, it bottles Perditio and Vitium essentia for tubes.
+    public static final DeferredBlock<com.forsakenmagic.block.SmogCenserBlock> SMOG_CENSER = block("smog_censer",
+            com.forsakenmagic.block.SmogCenserBlock::new,
+            p -> p.mapColor(MapColor.COLOR_GRAY).strength(2.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.forsakenmagic.block.SmogCenserBlockEntity>> SMOG_CENSER_BE =
+            BLOCK_ENTITIES.register("smog_censer", () -> BlockEntityType.Builder.of(com.forsakenmagic.block.SmogCenserBlockEntity::new, SMOG_CENSER.get()).build(null));
+
+    // Twilight Forest compat (new, 0.17): taint stone wired with carminite; redstone makes it vanish for a few seconds.
+    public static final DeferredBlock<com.forsakenmagic.block.TwilightTaintWallBlock> TWILIGHT_TAINT_WALL = block("twilight_taint_wall",
+            com.forsakenmagic.block.TwilightTaintWallBlock::new,
+            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()
+                    .isSuffocating((s, l, pos) -> !s.getValue(com.forsakenmagic.block.TwilightTaintWallBlock.VANISHED))
+                    .isViewBlocking((s, l, pos) -> !s.getValue(com.forsakenmagic.block.TwilightTaintWallBlock.VANISHED))
+                    .isRedstoneConductor((s, l, pos) -> false)
+                    .lightLevel(s -> s.getValue(com.forsakenmagic.block.TwilightTaintWallBlock.ACTIVE) ? 6 : 0));
 
     // FM ItemResource:1 black ink (dyeBlack), ItemFruitTainted, ItemTaintCoal.
     public static final DeferredItem<Item> BLACK_INK = FMRegistry.tab(FMRegistry.ITEMS.registerSimpleItem("black_ink"));
@@ -134,5 +206,7 @@ public final class FMBlocks {
         BLOCK_ENTITIES.register(bus);
         bus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(EssentiaCapabilities.TRANSPORT, WRATH_CAGE_BE.get(), (be, side) -> be.sink()));
+        bus.addListener((RegisterCapabilitiesEvent e) ->
+                e.registerBlockEntity(EssentiaCapabilities.TRANSPORT, SMOG_CENSER_BE.get(), (be, side) -> be.source()));
     }
 }

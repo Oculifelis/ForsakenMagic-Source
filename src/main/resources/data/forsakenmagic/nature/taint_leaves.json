@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "witchery"
+    }
+  ],
+  "block": "forsakenmagic:taint_leaves",
+  "limit": 80,
+  "power": 5
+}

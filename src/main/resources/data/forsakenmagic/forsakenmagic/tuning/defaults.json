@@ -86,6 +86,24 @@
     "fill": 0.5,
     "vis_per_item": 5
   },
+  "soulwood_core": {
+    "interval_ticks": 100,
+    "fill": 0.5,
+    "vis_per_item": 4
+  },
+  "soul_stained_steel_cap": {
+    "ward_capacity": 6
+  },
+  "tinkerer": {
+    "soul_spawns": 1,
+    "condensed_soul_spawns": 9,
+    "cage_max_spawns": 64,
+    "ichorium_skull_bonus": 2
+  },
+  "sinwoven_cap": {
+    "per_warp": 1,
+    "max_discount": 30
+  },
   "utherium_cap": {
     "discount": 25
   },
@@ -110,6 +128,11 @@
   "rubeus_core": {
     "interval_ticks": 100,
     "fill": 0.33
+  },
+  "witch_brew": {
+    "interval_ticks": 100,
+    "fill": 0.5,
+    "vis_per_item": 15
   },
   "jellyshroom_core": {
     "blocks_per_vis": 2,
@@ -189,6 +212,9 @@
     "spawns_per_fuel": 4,
     "any_mob": 0
   },
+  "apothic_spawners": {
+    "burning_seconds": 30
+  },
   "profane_core": {
     "contract": 25000,
     "warp_in": 2501
@@ -210,6 +236,12 @@
   },
   "boundwell": {
     "lp": 10000
+  },
+  "corrupted_primewell": {
+    "save_chance": 0.2,
+    "save_cap": 0.7,
+    "warp_chance": 0.03,
+    "warp": 1
   },
   "blood_rapier": {
     "drain_floor": 4000,
@@ -252,5 +284,116 @@
     "max_burn": 4000,
     "mana_per_2_ticks": 3,
     "max_mana": 150
+  },
+  "fiery_cap": {
+    "refund_vis": 3,
+    "window_ticks": 100
+  },
+  "knightmetal_cap": {
+    "per_armor": 0.025,
+    "max_bonus": 0.5
+  },
+  "utheric_rot": {
+    "charges_per_shard": 8,
+    "caster_damage": 1,
+    "window_ticks": 100,
+    "virulence_ticks": 100,
+    "virulence_level": 0
+  },
+  "steeleaf_cap": {
+    "interval_ticks": 100,
+    "vis_per_pulse": 1,
+    "max_fill": 0.25
+  },
+  "scepter_cores": {
+    "charges": 16,
+    "charges_per_fuel": 4
+  },
+  "twilight_ward": {
+    "interval_ticks": 10,
+    "vis_cost": 0.25
+  },
+  "sin_log_core": {
+    "interval_ticks": 100,
+    "radius": 6,
+    "vis_drain": 1,
+    "cage_spawns": 1,
+    "cage_max_spawns": 64,
+    "growth_tries": 4
+  },
+  "wyrmheart_brazier": {
+    "fuel_ticks": 2400,
+    "forge_power": 1,
+    "vis_interval": 100,
+    "vis_drain": 0.5
+  },
+  "heart_core": {
+    "cooldown_ticks": 40,
+    "range": 6,
+    "fire_seconds": 4,
+    "fire_damage": 2,
+    "ice_slow_ticks": 60,
+    "ice_damage": 2,
+    "freeze_radius": 2,
+    "lightning_damage": 3,
+    "chain_targets": 2,
+    "chain_range": 4
+  },
+  "taint_golem": {
+    "rot_interval": 200,
+    "rot_damage": 1
+  },
+  "sin_seals": {
+    "greed_reach": 2,
+    "wrath_memory_ticks": 600,
+    "sloth_player_range": 16,
+    "pride_radius": 8,
+    "pride_buff_ticks": 100,
+    "envy_scan_range": 8,
+    "feed_stack": 16
+  },
+  "mana_inkwell": {
+    "mana_per_ink": 500
+  },
+  "sin_censer": {
+    "burn_ticks": 6000,
+    "max_stock": 16,
+    "range": 4,
+    "range_y": 3,
+    "flux_mult": 1.2,
+    "wrath_speed": 1.2,
+    "greed_cost": 0.9,
+    "pride_stability": 0.1,
+    "sloth_fizzle": 0.25,
+    "envy_chance": 0.08,
+    "gluttony_flux": 5,
+    "lust_xp": 5
+  },
+  "sin_totem": {
+    "censer_boost": 0.1,
+    "cage_boost": 0.1
+  },
+  "everfull_urn": {
+    "fills_apothecary": 1
+  },
+  "twilight_taint_wall": {
+    "chain_delay": 2,
+    "vanish_ticks": 80,
+    "warn_ticks": 15
+  },
+  "smog_censer": {
+    "interval_ticks": 200,
+    "essentia_per_fill": 1,
+    "capacity": 32
+  },
+  "warp_pact": {
+    "duration_ticks": 24000,
+    "hunt_range": 24
+  },
+  "moonworm_lantern": {
+    "range": 16,
+    "cone_degrees": 30,
+    "max_marks": 64,
+    "cooldown_ticks": 100
   }
 }

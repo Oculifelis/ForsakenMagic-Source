@@ -34,6 +34,8 @@ repositories {
 dependencies {
     // Thaumaturge 1.1.0 for 1.21.1 (not committed, see libs/README.md)
     implementation files('libs/thaumaturge-1.21.1-NeoForge-1.1.0.jar')
+    // Required: Fundamentum gives the spear, scythe and whip, the elements and the aspect discounts.
+    implementation files('libs/fundamentum-1.21.1-2.4.2.jar')
     // JEI is optional: compat/FMJeiPlugin only loads when JEI finds it.
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
@@ -43,11 +45,26 @@ dependencies {
     compileOnly files('libs/botania-neoforge-1.21.1-457-SNAPSHOT.jar')
     // Botania Revived (Velron-Devs) 2.0.4: same modid, API moved to velrondevs.botania (compat/botania_revived).
     compileOnly files('libs/Botania.Revived-1.21.1-2.0.4-NeoForge.jar')
+    // Malum spirits, soul ward, runes and Weeping Well (optional at runtime; compat.MalumCompat).
+    compileOnly files('libs/malum-1.21.1-1.8.2.jar')
+    compileOnly files('libs/lodestone-1.21.1-1.8.2.jar')
+    // Optional: Apotheosis wand gems and loot categories. Only touched from compat.apotheosis when it is loaded.
+    compileOnly files('libs/Apotheosis-1.21.1-8.9.0.jar')
+    compileOnly files('libs/Placebo-1.21.1-9.9.2.jar')
+    compileOnly files('libs/ApothicAttributes-1.21.1-2.11.0.jar')
+    // Optional: Apothic Spawners upgrades on the Wrath Cage. Only touched from compat.apothicspawners when it is loaded.
+    compileOnly files('libs/ApothicSpawners-1.21.1-1.4.0.jar')
+    // Optional: Jade line listing the Wrath Cage upgrades. Jade loads compat.jade by its annotation only when installed.
+    compileOnly files('libs/Jade-1.21.1-NeoForge-15.10.6.jar')
+    // Optional: Forbidden & Arcanus darkstone pedestals feed the infusion matrix. Only touched from compat.forbiddenarcanus when it is loaded.
+    compileOnly files('libs/forbidden_arcanus-2.6.1.jar')
     // Test runs only: -Pfm_botania=official|revived (or env FM_BOTANIA, which survives Python's upper-casing of
     // environment names on Windows) puts that Botania (and Patchouli) in the dev run.
     def fmBotania = findProperty('fm_botania') ?: System.getenv('FM_BOTANIA')
     if (fmBotania == 'official' || fmBotania == 'revived') {
-        runtimeOnly files(fmBotania == 'official' ? 'libs/botania-neoforge-1.21.1-457-SNAPSHOT.jar' : 'libs/Botania.Revived-1.21.1-2.0.4-NeoForge.jar')
+        // FM_BOTANIA_JAR (or -Pfm_botania_jar) swaps in another official Botania build, e.g. an older snapshot.
+        def fmBotaniaJar = findProperty('fm_botania_jar') ?: System.getenv('FM_BOTANIA_JAR')
+        runtimeOnly files(fmBotania == 'official' ? (fmBotaniaJar ?: 'libs/botania-neoforge-1.21.1-457-SNAPSHOT.jar') : 'libs/Botania.Revived-1.21.1-2.0.4-NeoForge.jar')
         runtimeOnly "vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE"
     }
     implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
@@ -106,7 +123,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 if (project.hasProperty('parttests')) {
-    ext.wandTestRoot = file('tests')
+    ext.wandTestRoot = file('../tests')
     sourceSets.main.java.srcDir new File(wandTestRoot, 'java')
     sourceSets.main.java.srcDir 'src/parttest/java'
     apply from: new File(wandTestRoot, 'pack-tests.gradle')

@@ -91,6 +91,7 @@ public final class FMEvents {
         NeoForge.EVENT_BUS.addListener(FMEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(FMEvents::onWandHit);
         NeoForge.EVENT_BUS.addListener(FMEvents::onInfusion);
+        NeoForge.EVENT_BUS.addListener(com.forsakenmagic.block.SinCenser::onInfusion);
         NeoForge.EVENT_BUS.addListener(FMEvents::onAnvil);
     }
 
@@ -197,8 +198,10 @@ public final class FMEvents {
             return;
         }
         ItemStack weapon = killer.getMainHandItem();
-        if (weapon.is(FMRegistry.SKULL_AXE.get())) {
-            int looting = level(level, Enchantments.LOOTING, weapon);
+        boolean ichorium = weapon.is(FMRegistry.ICHORIUM_SKULL_AXE.get());
+        if (ichorium || weapon.is(FMRegistry.SKULL_AXE.get())) {
+            // The ichorium Skulltaker takes heads as if it had tinkerer.ichorium_skull_bonus more levels of Looting.
+            int looting = level(level, Enchantments.LOOTING, weapon) + (ichorium ? (int) FMTuning.get("tinkerer.ichorium_skull_bonus") : 0);
             ItemStack head = skull(victim, killer, looting, rand);
             if (head != null) {
                 add(event, head);

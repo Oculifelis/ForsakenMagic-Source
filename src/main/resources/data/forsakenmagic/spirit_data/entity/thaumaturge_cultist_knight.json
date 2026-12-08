@@ -1,0 +1,14 @@
+{
+  "registry_name": "thaumaturge:cultist_knight",
+  "primary_type": "malum:wicked",
+  "spirits": [
+    {
+      "spirit": "malum:wicked",
+      "count": 2
+    },
+    {
+      "spirit": "malum:eldritch",
+      "count": 1
+    }
+  ]
+}

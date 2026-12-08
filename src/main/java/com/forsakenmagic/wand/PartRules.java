@@ -19,10 +19,13 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -55,14 +58,55 @@ public final class PartRules {
         }
     }
 
+    /**
+     * The element a cap puts on creatures its wand's damaging spells hit. SOUL (with Malum) gives the caster soul ward
+     * instead of hurting the creature.
+     */
+    public enum Element implements StringRepresentable {
+        FIRE, ICE, LIGHTNING, SOUL;
+
+        public static final Codec<Element> CODEC = StringRepresentable.fromEnum(Element::values);
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+    }
+
+    /**
+     * What a creature hit by a damaging spell from a wand with this cap suffers. {@code duration} is in ticks.
+     * {@code strength}: fire and lightning deal that much extra damage of their element, ice slows by that level.
+     * For soul, {@code strength} is the soul ward the caster gains and {@code duration} the ticks before it can gain more.
+     * {@code mob_effect}: an extra effect from another mod (Ice and Fire's frozen), skipped when it is not registered.
+     * {@code stronger_in} / {@code stronger_factor} (new, 0.17): in that dimension, duration and strength are multiplied
+     * by the factor (Froststeel caps in the Undergarden).
+     */
+    public record HitEffect(Element type, int duration, float strength, Optional<ResourceLocation> mobEffect,
+                            Optional<ResourceKey<Level>> strongerIn, float strongerFactor) {
+        public static final Codec<HitEffect> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Element.CODEC.fieldOf("type").forGetter(HitEffect::type),
+                Codec.intRange(1, 6000).fieldOf("duration").forGetter(HitEffect::duration),
+                Codec.floatRange(0, 100).fieldOf("strength").forGetter(HitEffect::strength),
+                ResourceLocation.CODEC.optionalFieldOf("mob_effect").forGetter(HitEffect::mobEffect),
+                ResourceKey.codec(Registries.DIMENSION).optionalFieldOf("stronger_in").forGetter(HitEffect::strongerIn),
+                Codec.floatRange(0, 10).optionalFieldOf("stronger_factor", 1.0F).forGetter(HitEffect::strongerFactor)
+        ).apply(i, HitEffect::new));
+
+        /** The multiplier for a hit landing in {@code level}. */
+        public float factorIn(Level level) {
+            return strongerIn.isPresent() && strongerIn.get().equals(level.dimension()) ? strongerFactor : 1.0F;
+        }
+    }
+
     public record Cap(float base, float special, List<ResourceKey<IAspect>> aspects, int craftCost,
-                      List<ResourceKey<IAspect>> chargeAspects) {
+                      List<ResourceKey<IAspect>> chargeAspects, Optional<HitEffect> hitEffect) {
         public static final Codec<Cap> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.floatRange(0, 100).fieldOf("base").forGetter(Cap::base),
                 Codec.floatRange(0, 100).fieldOf("special").forGetter(Cap::special),
                 ASPECT.listOf().fieldOf("aspects").forGetter(Cap::aspects),
                 Codec.intRange(0, 1_000_000).fieldOf("craft_cost").forGetter(Cap::craftCost),
-                ASPECT.listOf().optionalFieldOf("charge_aspects", List.of()).forGetter(Cap::chargeAspects)
+                ASPECT.listOf().optionalFieldOf("charge_aspects", List.of()).forGetter(Cap::chargeAspects),
+                HitEffect.CODEC.optionalFieldOf("hit_effect").forGetter(Cap::hitEffect)
         ).apply(i, Cap::new));
     }
 

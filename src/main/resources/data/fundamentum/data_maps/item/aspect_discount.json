@@ -1,0 +1,39 @@
+{
+  "values": {
+    "forsakenmagic:ring_wrath": {
+      "aspects": {
+        "thaumaturge:ignis": 5
+      }
+    },
+    "forsakenmagic:ring_envy": {
+      "aspects": {
+        "thaumaturge:perditio": 5
+      }
+    },
+    "forsakenmagic:ring_pride": {
+      "aspects": {
+        "thaumaturge:aer": 5
+      }
+    },
+    "forsakenmagic:ring_lust": {
+      "aspects": {
+        "thaumaturge:ignis": 5
+      }
+    },
+    "forsakenmagic:ring_sloth": {
+      "aspects": {
+        "thaumaturge:terra": 5
+      }
+    },
+    "forsakenmagic:ring_greed": {
+      "aspects": {
+        "thaumaturge:ordo": 5
+      }
+    },
+    "forsakenmagic:ring_gluttony": {
+      "aspects": {
+        "thaumaturge:aqua": 5
+      }
+    }
+  }
+}

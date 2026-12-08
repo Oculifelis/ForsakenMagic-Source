@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "PGP",
+    "DDD"
+  ],
+  "key": {
+    "N": {
+      "item": "thaumaturge:nugget_brass"
+    },
+    "P": {
+      "item": "thaumaturge:plate_brass"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "D": {
+      "item": "undergarden:depthrock"
+    }
+  },
+  "result": {
+    "id": "forsakenmagic:smog_censer",
+    "count": 1
+  }
+}

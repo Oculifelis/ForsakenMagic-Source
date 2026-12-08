@@ -1,0 +1,117 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "apotheosis:elite",
+  "affix_data": {
+    "affix_chance": 0.3
+  },
+  "basic_data": {
+    "bonus_loot": [
+      "forsakenmagic:entity/sin_champion/wrath"
+    ],
+    "constraints": {
+      "dimensions": [
+        "minecraft:the_nether"
+      ]
+    },
+    "name": {
+      "translate": "elite.forsakenmagic.wrath_champion",
+      "color": "dark_red"
+    },
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_egg",
+            "spawner",
+            "mob_summoned"
+          ]
+        }
+      }
+    ],
+    "valid_gear_sets": {
+      "frontier": [
+        "#forsakenmagic_sin_wrath"
+      ],
+      "ascent": [
+        "#forsakenmagic_sin_wrath"
+      ],
+      "summit": [
+        "#forsakenmagic_sin_wrath"
+      ],
+      "pinnacle": [
+        "#forsakenmagic_sin_wrath"
+      ]
+    },
+    "weights": {
+      "frontier": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "ascent": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "summit": {
+        "quality": 0.1,
+        "weight": 100
+      },
+      "pinnacle": {
+        "quality": 0.1,
+        "weight": 100
+      }
+    }
+  },
+  "entities": [
+    "minecraft:wither_skeleton"
+  ],
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "value": 30.0
+      },
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "operation": "add_multiplied_total",
+        "value": {
+          "min": 0.5,
+          "max": 1.0
+        }
+      },
+      {
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "add_multiplied_base",
+        "value": 0.15
+      },
+      {
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "add_value",
+        "value": 0.5
+      }
+    ],
+    "effects": [
+      {
+        "amplifier": 0.0,
+        "effect": "minecraft:strength"
+      },
+      {
+        "amplifier": 0.0,
+        "effect": "minecraft:fire_resistance"
+      }
+    ],
+    "enchant_chance": 0.25,
+    "enchantment_levels": {
+      "primary": 20,
+      "secondary": 12
+    }
+  },
+  "success_chance": 0.01
+}

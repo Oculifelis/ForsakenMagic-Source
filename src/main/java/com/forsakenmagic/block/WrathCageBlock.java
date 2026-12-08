@@ -3,6 +3,8 @@ package com.forsakenmagic.block;
 import com.forsakenmagic.FMBlocks;
 import com.forsakenmagic.FMDataMaps;
 import com.forsakenmagic.FMRegistry;
+import com.forsakenmagic.compat.TinkererCompat;
+import com.forsakenmagic.compat.apothicspawners.ApothicSpawnersCompat;
 import com.forsakenmagic.item.MobCrystalItem;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -88,6 +90,21 @@ public class WrathCageBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
+        // Apothic Spawners modifier items (sugar, clocks, chorus fruit...), with quartz in the off hand for the inverse.
+        if (hand == InteractionHand.MAIN_HAND) {
+            Boolean upgraded = ApothicSpawnersCompat.useOnCage(stack, player.getOffhandItem(), level, pos, player, cage);
+            if (upgraded != null) {
+                return upgraded ? ItemInteractionResult.sidedSuccess(level.isClientSide()) : ItemInteractionResult.FAIL;
+            }
+        }
+        Boolean djinni = CageDjinni.useOnCage(stack, level, pos, player, cage);
+        if (djinni != null) {
+            return djinni ? ItemInteractionResult.sidedSuccess(level.isClientSide()) : ItemInteractionResult.FAIL;
+        }
+        Boolean tinkerer = TinkererCompat.useOnCage(stack, level, pos, player, cage);
+        if (tinkerer != null) {
+            return tinkerer ? ItemInteractionResult.sidedSuccess(level.isClientSide()) : ItemInteractionResult.FAIL;
+        }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
@@ -95,6 +112,11 @@ public class WrathCageBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof WrathCageBlockEntity cage) {
             player.displayClientMessage(cage.status(), true);
+            var lines = CageUpgrades.lines(cage.upgrades());
+            if (!lines.isEmpty()) {
+                player.sendSystemMessage(Component.translatable("tooltip.forsakenmagic.wrath_cage.upgrades").append(" ")
+                        .append(net.minecraft.network.chat.ComponentUtils.formatList(lines, Component.literal(", "))));
+            }
         }
         return InteractionResult.SUCCESS;
     }

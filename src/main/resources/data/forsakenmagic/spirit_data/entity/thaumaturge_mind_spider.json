@@ -1,0 +1,14 @@
+{
+  "registry_name": "thaumaturge:mind_spider",
+  "primary_type": "malum:eldritch",
+  "spirits": [
+    {
+      "spirit": "malum:eldritch",
+      "count": 1
+    },
+    {
+      "spirit": "malum:umbral",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "botania:mana_pylon",
+      "required": false
+    },
+    {
+      "id": "botania:natura_pylon",
+      "required": false
+    },
+    {
+      "id": "botania:gaia_pylon",
+      "required": false
+    },
+    {
+      "id": "#botania:mundane_floating_flowers",
+      "required": false
+    },
+    {
+      "id": "#botania:glimmering_flowers",
+      "required": false
+    },
+    {
+      "id": "#botania:shiny_flowers",
+      "required": false
+    },
+    {
+      "id": "#botania:shimmering_mushrooms",
+      "required": false
+    }
+  ]
+}

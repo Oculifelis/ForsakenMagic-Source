@@ -65,7 +65,7 @@ public final class ManaDrainEffect extends AbstractEffectBehavior {
             }
             ctx.level().sendParticles(ParticleTypes.HAPPY_VILLAGER, victim.getX(), victim.getY(0.6), victim.getZ(), 10, 0.3, 0.4, 0.3, 0.05);
         } else if (damagePerPower > 0) {
-            victim.hurt(FMSpell.magic(ctx), damagePerPower * Math.max(1, power));
+            victim.hurt(FMSpell.arcane(ctx), damagePerPower * Math.max(1, power));
         }
         FMSpell.play(ctx, sound, victim.position(), 0.8F, 1.4F);
     }

@@ -115,6 +115,24 @@ final class SelfTest {
                     && BuiltInRegistries.ITEM.wrapAsHolder(FMRegistry.TAINT_PICKAXE.get()).is(ttTools);
             report(tagsOk, "taint tags wired to thaumaturge", "ok=" + tagsOk);
 
+            // Dragonsteel caps carry their element, and the cap_rules codec checks pack values.
+            var fire = PartRules.cap(FMRegistry.CAP_DRAGONSTEEL_FIRE.get()).hitEffect();
+            var ice = PartRules.cap(FMRegistry.CAP_DRAGONSTEEL_ICE.get()).hitEffect();
+            var shock = PartRules.cap(FMRegistry.CAP_DRAGONSTEEL_LIGHTNING.get()).hitEffect();
+            boolean elements = fire.map(e -> e.type() == PartRules.Element.FIRE).orElse(false)
+                    && ice.map(e -> e.type() == PartRules.Element.ICE).orElse(false)
+                    && shock.map(e -> e.type() == PartRules.Element.LIGHTNING).orElse(false);
+            report(elements, "dragonsteel caps hit with fire, ice and lightning", fire + " " + ice + " " + shock);
+            String plainCap = "{\"base\":1,\"special\":0,\"aspects\":[],\"craft_cost\":6";
+            boolean plainOk = PartRules.Cap.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE,
+                    com.google.gson.JsonParser.parseString(plainCap + "}")).result().map(c -> c.hitEffect().isEmpty()).orElse(false);
+            boolean badDuration = PartRules.Cap.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, com.google.gson.JsonParser.parseString(
+                    plainCap + ",\"hit_effect\":{\"type\":\"fire\",\"duration\":0,\"strength\":1}}")).error().isPresent();
+            boolean badType = PartRules.Cap.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, com.google.gson.JsonParser.parseString(
+                    plainCap + ",\"hit_effect\":{\"type\":\"poison\",\"duration\":20,\"strength\":1}}")).error().isPresent();
+            report(plainOk && badDuration && badType, "cap_rules hit_effect is optional and validated",
+                    "plain=" + plainOk + " badDuration=" + badDuration + " badType=" + badType);
+
             // Botania flowers on 1.21.1 must use their own block loot tables, never minecraft:blocks/poppy.
             if (ModList.get().isLoaded("botania")) {
                 List<String> flowers = List.of("bloodthorn", "euclidaisy", "tainthistle", "whisperweed");

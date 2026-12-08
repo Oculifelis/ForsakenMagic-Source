@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "apotheosis:extra_gem_bonus",
+  "gem": "apotheosis:core/solar",
+  "bonuses": [
+    {
+      "type": "forsakenmagic:aspect_potency",
+      "gem_class": "forsakenmagic:wand",
+      "aspect": "thaumaturge:lux",
+      "values": {
+        "cracked": 0.06,
+        "chipped": 0.09,
+        "flawed": 0.12,
+        "normal": 0.16,
+        "flawless": 0.2,
+        "perfect": 0.25
+      }
+    }
+  ]
+}

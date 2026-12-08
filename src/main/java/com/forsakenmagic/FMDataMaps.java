@@ -32,6 +32,11 @@ public final class FMDataMaps {
     public static final DataMapType<WandCap, PartRules.Cap> CAP_RULES = DataMapType.builder(ForsakenMagic.id("cap_rules"),
             WandCap.REGISTRY_KEY, PartRules.Cap.CODEC).synced(PartRules.Cap.CODEC, false).build();
 
+    /** Sin foci (new, 0.17): what each sin focus favours and taxes; read by com.forsakenmagic.spell.SinFoci. */
+    public static final DataMapType<net.minecraft.world.item.Item, com.forsakenmagic.spell.SinFocusRules> SIN_FOCUS = DataMapType.builder(
+            ForsakenMagic.id("sin_focus"), Registries.ITEM, com.forsakenmagic.spell.SinFocusRules.CODEC)
+            .synced(com.forsakenmagic.spell.SinFocusRules.CODEC, false).build();
+
     private FMDataMaps() {
     }
 
@@ -41,6 +46,7 @@ public final class FMDataMaps {
             e.register(TAINTED_CAGE_ASPECT);
             e.register(CORE_RULES);
             e.register(CAP_RULES);
+            e.register(SIN_FOCUS);
         });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PartRules::reload);
     }

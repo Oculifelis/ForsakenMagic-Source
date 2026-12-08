@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.focus_malum_runes.title",
+  "parents": [
+    "forsakenmagic:focus_spirit_reap"
+  ],
+  "column": 2,
+  "row": -14,
+  "icons": [
+    "focus:forsakenmagic:rune_culling",
+    "focus:forsakenmagic:rune_twinned_duration",
+    "focus:forsakenmagic:rune_spell_mastery",
+    "focus:forsakenmagic:rune_radial_empowerment",
+    "focus:forsakenmagic:rune_dexterity",
+    "focus:forsakenmagic:rune_volatile_distortion"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.focus_malum_runes.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.focus_malum_runes.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

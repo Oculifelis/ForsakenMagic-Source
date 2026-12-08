@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "aspect": "thaumaturge:ordo",
+  "behavior": {
+    "type": "forsakenmagic:rune",
+    "duration": 2.0
+  },
+  "color": 15658734,
+  "complexity": 2,
+  "icon": "malum:textures/item/runes/rune_of_twinned_duration.png",
+  "max_per_spell": 1,
+  "research": {
+    "entry": "forsakenmagic:focus_malum_runes"
+  }
+}

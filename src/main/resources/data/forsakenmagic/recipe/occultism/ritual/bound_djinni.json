@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:ritual",
+  "ritual_type": "occultism:craft",
+  "activation_item": {
+    "item": "occultism:book_of_binding_bound_djinni"
+  },
+  "pentacle_id": "occultism:craft_djinni",
+  "duration": 150,
+  "ingredients": [
+    {
+      "item": "forsakenmagic:greed_shard"
+    },
+    {
+      "item": "forsakenmagic:greed_shard"
+    },
+    {
+      "item": "forsakenmagic:wrath_shard"
+    },
+    {
+      "item": "occultism:otherworld_essence"
+    },
+    {
+      "item": "minecraft:hopper"
+    }
+  ],
+  "result": {
+    "id": "forsakenmagic:bound_djinni",
+    "count": 1
+  },
+  "ritual_dummy": {
+    "id": "occultism:ritual_dummy/custom_ritual_craft"
+  }
+}

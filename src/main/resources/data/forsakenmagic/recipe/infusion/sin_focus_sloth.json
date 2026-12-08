@@ -1,0 +1,49 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 25
+    },
+    {
+      "aspect": "forsakenmagic:desidia",
+      "amount": 40
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:focus_2"
+  },
+  "components": [
+    {
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:desidia"
+        }
+      },
+      "type": "neoforge:components"
+    },
+    {
+      "item": "forsakenmagic:sloth_shard"
+    },
+    {
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:desidia"
+        }
+      },
+      "type": "neoforge:components"
+    },
+    {
+      "item": "forsakenmagic:sloth_shard"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forsakenmagic:sin_foci"
+  },
+  "result": {
+    "id": "forsakenmagic:sin_focus_sloth"
+  }
+}
