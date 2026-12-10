@@ -8323,6 +8323,200 @@
           "amount": 1
         }
       ]
-    }
+    },
+    "forsakenmagic:barbed_tail": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:spine_lash": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:ember_scourge": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:ritual_knife": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:robe_wrath": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:robe_envy": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:invidia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:robe_gluttony": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:robe_greed": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:robe_lust": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:robe_pride": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:robe_sloth": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ]
   }
 }

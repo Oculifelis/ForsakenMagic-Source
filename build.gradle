@@ -123,7 +123,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 if (project.hasProperty('parttests')) {
-    ext.wandTestRoot = file('../tests')
+    ext.wandTestRoot = file('tests')
     sourceSets.main.java.srcDir new File(wandTestRoot, 'java')
     sourceSets.main.java.srcDir 'src/parttest/java'
     apply from: new File(wandTestRoot, 'pack-tests.gradle')

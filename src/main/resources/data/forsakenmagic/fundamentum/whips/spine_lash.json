@@ -1,0 +1,11 @@
+{
+  "item": "forsakenmagic:spine_lash",
+  "length": 3.2,
+  "damage": 3,
+  "cooldown_ticks": 14,
+  "max_targets": 2,
+  "knockback": 0.3,
+  "crack_speed": 36,
+  "color": "#FFCFC3A4",
+  "tip_color": "#FF2A1E1A"
+}
