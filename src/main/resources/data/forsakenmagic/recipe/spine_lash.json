@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "forsakenmagic:riding_crop",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:desidia"
+            }
+          }
+        },
+        "forsakenmagic:sloth_shard"
+      ]
+    },
+    "minecraft:bone",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "forsakenmagic:spine_lash",
+    "count": 1
+  }
+}

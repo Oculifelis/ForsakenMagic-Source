@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "W W",
+    "WSW",
+    "WWW"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "S": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:ira"
+            }
+          }
+        },
+        "forsakenmagic:wrath_shard"
+      ]
+    }
+  },
+  "result": {
+    "id": "forsakenmagic:robe_wrath",
+    "count": 1
+  }
+}

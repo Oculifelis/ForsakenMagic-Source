@@ -17,6 +17,9 @@
     "forsakenmagic:taint_pickaxe": "apotheosis:breaker",
     "forsakenmagic:taint_shovel": "apotheosis:breaker",
     "forsakenmagic:morph_pickaxe": "apotheosis:breaker",
-    "forsakenmagic:morph_shovel": "apotheosis:breaker"
+    "forsakenmagic:morph_shovel": "apotheosis:breaker",
+    "forsakenmagic:barbed_tail": "apotheosis:melee_weapon",
+    "forsakenmagic:spine_lash": "apotheosis:melee_weapon",
+    "forsakenmagic:ember_scourge": "apotheosis:melee_weapon"
   }
 }

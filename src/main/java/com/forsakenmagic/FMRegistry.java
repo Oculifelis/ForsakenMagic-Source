@@ -1,5 +1,6 @@
 package com.forsakenmagic;
 
+import com.fundamentum.thrown.ThrownWeaponItem;
 import com.forsakenmagic.wand.BalanceCore;
 import com.forsakenmagic.wand.BloodCore;
 import com.forsakenmagic.wand.WitherCore;
@@ -380,6 +381,44 @@ public final class FMRegistry {
     /** Reaper of Sins (new): a Fundamentum scythe, its moves in data/forsakenmagic/fundamentum/scythes/reaper_of_sins.json. */
     public static final DeferredItem<Item> REAPER_OF_SINS = tab(ITEMS.registerItem("reaper_of_sins", Item::new,
             p -> p.sword(FMMaterials.FORK, 4.0F, -2.9F).rarity(Rarity.RARE)));
+    /**
+     * Demonic whips (new, 0.18): Fundamentum whips a step above the Riding Crop (compat/FundamentumContent), their numbers
+     * in data/forsakenmagic/fundamentum/whips. No attack modifiers of their own.
+     */
+    public static final DeferredItem<Item> BARBED_TAIL = demonicWhip("barbed_tail");
+    public static final DeferredItem<Item> SPINE_LASH = demonicWhip("spine_lash");
+    public static final DeferredItem<Item> EMBER_SCOURGE = demonicWhip("ember_scourge");
+
+    private static DeferredItem<Item> demonicWhip(String name) {
+        return tab(ITEMS.registerItem(name, Item::new, p -> p.durability(FMMaterials.DEMONIC_WHIP.durability())
+                .repairable(FMMaterials.DEMONIC_WHIP.repairItems()).enchantable(FMMaterials.DEMONIC_WHIP.enchantmentValue())
+                .rarity(Rarity.UNCOMMON)));
+    }
+
+    /**
+     * Ritual knife (new, 0.18): a Fundamentum thrown weapon (#fundamentum:thrown) that sticks in what it hits and is used
+     * up; its numbers are in data/forsakenmagic/fundamentum/thrown/ritual_knife.json.
+     */
+    public static final DeferredItem<ThrownWeaponItem> RITUAL_KNIFE = tab(ITEMS.registerItem("ritual_knife", ThrownWeaponItem::new,
+            p -> p.stacksTo(16)));
+
+    /**
+     * Vice robes (new, 0.18): a chest-slot robe for each sin (item/FMArmor). Worn, each shows as a tunic in its sin's
+     * colour; while worn it counts toward that sin's aspect discount like the ring (data/fundamentum/data_maps).
+     */
+    public static final DeferredItem<Item> ROBE_WRATH = robe("wrath");
+    public static final DeferredItem<Item> ROBE_ENVY = robe("envy");
+    public static final DeferredItem<Item> ROBE_GLUTTONY = robe("gluttony");
+    public static final DeferredItem<Item> ROBE_GREED = robe("greed");
+    public static final DeferredItem<Item> ROBE_LUST = robe("lust");
+    public static final DeferredItem<Item> ROBE_PRIDE = robe("pride");
+    public static final DeferredItem<Item> ROBE_SLOTH = robe("sloth");
+
+    private static DeferredItem<Item> robe(String sin) {
+        return tab(ITEMS.registerItem("robe_" + sin, Item::new,
+                p -> p.humanoidArmor(com.forsakenmagic.item.FMArmor.robe(sin), net.minecraft.world.item.equipment.ArmorType.CHESTPLATE)
+                        .rarity(Rarity.UNCOMMON)));
+    }
 
     // ---- phase 4: scribing tools, worn items ----
     /** FM ItemCrystalwell: 100 uses of scribing tools that refill themselves. */

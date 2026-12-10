@@ -1,0 +1,12 @@
+{
+  "item": "forsakenmagic:ember_scourge",
+  "length": 2.2,
+  "damage": 2,
+  "cooldown_ticks": 14,
+  "max_targets": 3,
+  "knockback": 0.2,
+  "crack_speed": 32,
+  "strands": 3,
+  "color": "#FF3A1410",
+  "tip_color": "#FFFF7A1C"
+}

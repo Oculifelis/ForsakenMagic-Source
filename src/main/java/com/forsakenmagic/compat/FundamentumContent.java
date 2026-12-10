@@ -23,7 +23,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Forsaken Magic's Fundamentum weapons. The Diabolist Fork is a spear and the Reaper of Sins a scythe through tags and
- * data alone; the Riding Crop is a short, stiff whip registered here, with FM ItemRidingCrop's buffs on what it lands on.
+ * data alone; the Riding Crop is a short, stiff whip registered here, with FM ItemRidingCrop's buffs on what it lands on,
+ * beside the three demonic whips.
  */
 public final class FundamentumContent {
     /** Mounts the crop spurs on: horses, pigs and the like. */
@@ -52,7 +53,58 @@ public final class FundamentumContent {
                 }
             })
             .build());
+        demonicWhips();
         NeoForge.EVENT_BUS.addListener(FundamentumContent::onRightClick);
+    }
+
+    /**
+     * The three demonic whips (0.18), a step above the crop: longer, a little harder, each leaving a mark on what it lands
+     * on. Their numbers are also in data/forsakenmagic/fundamentum/whips, which packs can change.
+     */
+    private static void demonicWhips() {
+        // barbed tail: a flexible tail with a bone collar; its barbs wither what they catch
+        Whips.register(ForsakenMagic.id("barbed_tail"), WhipDefinition.builder(ForsakenMagic.id("barbed_tail"))
+            .tuning(t -> t.length(2.6).segments(10).stiffness(0.55).gravity(4).arc(100).tilt(20)
+                .windupTicks(3).strokeTicks(4).recoverTicks(5).cooldownTicks(12)
+                .damage(3).rootDamage(0.4).tipFraction(0.3).tipCritMultiplier(1.5).crackSpeed(32)
+                .sweep(false).maxTargets(1).knockback(0.25))
+            .color(0xFF4A1A22).tipColor(0xFFD8CCB0)
+            .width(0.06F, 0.03F)
+            .hooks(mark(t -> t.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0))))
+            .build());
+        // spine lash: a jointed bone spine with a talon tip; long and stiff, it hobbles what it strikes
+        Whips.register(ForsakenMagic.id("spine_lash"), WhipDefinition.builder(ForsakenMagic.id("spine_lash"))
+            .tuning(t -> t.length(3.2).segments(12).stiffness(0.75).gravity(4).arc(90).tilt(15)
+                .windupTicks(3).strokeTicks(4).recoverTicks(6).cooldownTicks(14)
+                .damage(3).rootDamage(0.5).tipFraction(0.25).tipCritMultiplier(1.4).crackSpeed(36)
+                .sweep(true).maxTargets(2).knockback(0.3))
+            .color(0xFFCFC3A4).tipColor(0xFF2A1E1A)
+            .width(0.07F, 0.035F)
+            .hooks(mark(t -> t.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0))))
+            .build());
+        // ember scourge: three short ember-barbed tails; they set what they catch alight
+        Whips.register(ForsakenMagic.id("ember_scourge"), WhipDefinition.builder(ForsakenMagic.id("ember_scourge"))
+            .tuning(t -> t.length(2.2).segments(8).stiffness(0.5).gravity(4).arc(95).tilt(20)
+                .windupTicks(3).strokeTicks(4).recoverTicks(5).cooldownTicks(14)
+                .damage(2).rootDamage(0.4).tipFraction(0.3).tipCritMultiplier(1.25).crackSpeed(32)
+                .strands(3).strandSpread(10).sweep(true).maxTargets(3).knockback(0.2))
+            .color(0xFF3A1410).tipColor(0xFFFF7A1C)
+            .width(0.045F, 0.025F)
+            .hooks(mark(t -> t.igniteForSeconds(3)))
+            .build());
+    }
+
+    /** Whip hooks that run {@code effect} on every creature a swing lands on and hurts. */
+    private static WhipHooks mark(java.util.function.Consumer<LivingEntity> effect) {
+        return new WhipHooks() {
+            @Override
+            public void landed(WhipHit hit, boolean hurt) {
+                LivingEntity target = hit.living();
+                if (hurt && target != null) {
+                    effect.accept(target);
+                }
+            }
+        };
     }
 
     /** FM ItemRidingCrop's smack: a mount gallops with Speed VI; a player or golem gets Speed, Haste and Strength II. */

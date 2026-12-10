@@ -1,0 +1,9 @@
+{
+  "item": "forsakenmagic:ritual_knife",
+  "throw_speed": 1.6,
+  "gravity": 0.03,
+  "damage": 4,
+  "sticks_in_target": true,
+  "consumable": true,
+  "spin": "tumble"
+}
