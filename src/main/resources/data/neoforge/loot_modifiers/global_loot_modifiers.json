@@ -13,6 +13,11 @@
     "forsakenmagic:taint_shard",
     "forsakenmagic:taint_shard_compat",
     "forsakenmagic:tainted_blood_shard",
-    "forsakenmagic:wrath_shard"
+    "forsakenmagic:wrath_shard",
+    "forsakenmagic:ink_flower_sniffer",
+    "forsakenmagic:ink_flower_trail_ruins",
+    "forsakenmagic:sin_shard_fortress",
+    "forsakenmagic:sin_shard_bastion",
+    "forsakenmagic:sin_shard_labyrinth"
   ]
 }

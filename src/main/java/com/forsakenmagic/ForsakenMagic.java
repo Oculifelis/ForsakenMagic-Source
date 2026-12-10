@@ -25,10 +25,12 @@ public final class ForsakenMagic {
 
     public ForsakenMagic(IEventBus modBus) {
         LegacyIds.register(modBus);
+        com.forsakenmagic.item.FMArmor.register(modBus);
         FMRegistry.register(modBus);
         SelfTest.register();
         FMComponents.register(modBus);
         FMEffects.register(modBus);
+        com.forsakenmagic.loot.FMLootModifiers.register(modBus);
         NeoVitaeCompat.register(modBus);
         BotaniaCompat.register(modBus);
         FMDataMaps.register(modBus);

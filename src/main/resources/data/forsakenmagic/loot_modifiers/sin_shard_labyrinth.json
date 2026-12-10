@@ -1,0 +1,39 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "thaumaturge:labyrinth/reward/key_room"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "thaumaturge:labyrinth/reward/golem"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "thaumaturge:labyrinth/reward/hierophant"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "thaumaturge:labyrinth/reward/warden"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "thaumaturge:labyrinth/reward/crimson_portal"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "thaumaturge:labyrinth/reward/taint_swarm"
+        }
+      ]
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.2
+    }
+  ],
+  "table": "forsakenmagic:chests/sin_shard"
+}

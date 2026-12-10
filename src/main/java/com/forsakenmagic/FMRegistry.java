@@ -2,6 +2,7 @@ package com.forsakenmagic;
 
 
 
+import com.fundamentum.thrown.ThrownWeaponItem;
 import com.forsakenmagic.wand.BalanceCore;
 
 import com.forsakenmagic.wand.BloodCore;
@@ -92,6 +93,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.minecraft.world.item.PickaxeItem;
 
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Rarity;
 
 import net.minecraft.world.item.SwordItem;
@@ -756,6 +758,45 @@ public final class FMRegistry {
     /** Reaper of Sins (new): a Fundamentum scythe, its moves in data/forsakenmagic/fundamentum/scythes/reaper_of_sins.json. */
     public static final DeferredItem<Item> REAPER_OF_SINS = tab(item("reaper_of_sins", p -> new SwordItem(FMMaterials.FORK, p),
             p -> p.attributes(SwordItem.createAttributes(FMMaterials.FORK, 4, -2.9F)).rarity(Rarity.RARE)));
+    /**
+     * Demonic whips (new, 0.18): Fundamentum whips a step above the Riding Crop (compat/FundamentumContent), their numbers
+     * in data/forsakenmagic/fundamentum/whips. Plain TieredItems on the whip material for uses, leather repair and
+     * enchantability, like the crop; no attack modifiers of their own.
+     */
+    public static final DeferredItem<Item> BARBED_TAIL = demonicWhip("barbed_tail");
+    public static final DeferredItem<Item> SPINE_LASH = demonicWhip("spine_lash");
+    public static final DeferredItem<Item> EMBER_SCOURGE = demonicWhip("ember_scourge");
+
+    private static DeferredItem<Item> demonicWhip(String name) {
+        return tab(item(name, p -> new TieredItem(FMMaterials.DEMONIC_WHIP, p), p -> p.rarity(Rarity.UNCOMMON)));
+    }
+
+    /**
+     * Ritual knife (new, 0.18): a Fundamentum thrown weapon (#fundamentum:thrown) that sticks in what it hits and is used
+     * up; its numbers are in data/forsakenmagic/fundamentum/thrown/ritual_knife.json.
+     */
+    public static final DeferredItem<ThrownWeaponItem> RITUAL_KNIFE = tab(item("ritual_knife", ThrownWeaponItem::new,
+            p -> p.stacksTo(16)));
+
+    /**
+     * Vice robes (new, 0.18): a chest-slot robe for each sin (item/FMArmor). Each has its own worn texture and
+     * armour material; while worn it counts toward that sin's aspect discount like the ring (data/fundamentum/data_maps).
+     */
+    public static final DeferredItem<ArmorItem> ROBE_WRATH = robe("wrath");
+    public static final DeferredItem<ArmorItem> ROBE_ENVY = robe("envy");
+    public static final DeferredItem<ArmorItem> ROBE_GLUTTONY = robe("gluttony");
+    public static final DeferredItem<ArmorItem> ROBE_GREED = robe("greed");
+    public static final DeferredItem<ArmorItem> ROBE_LUST = robe("lust");
+    public static final DeferredItem<ArmorItem> ROBE_PRIDE = robe("pride");
+    public static final DeferredItem<ArmorItem> ROBE_SLOTH = robe("sloth");
+
+    private static DeferredItem<ArmorItem> robe(String sin) {
+        var material = com.forsakenmagic.item.FMArmor.robe(sin);
+        return tab(item("robe_" + sin,
+                p -> new ArmorItem(material, ArmorItem.Type.CHESTPLATE, p),
+                p -> p.durability(ArmorItem.Type.CHESTPLATE.getDurability(com.forsakenmagic.item.FMArmor.ROBE_DURABILITY))
+                        .rarity(Rarity.UNCOMMON)));
+    }
 
     // ---- phase 4: scribing tools, worn items ----
 

@@ -34,6 +34,41 @@
       "aspects": {
         "thaumaturge:aqua": 5
       }
+    },
+    "forsakenmagic:robe_wrath": {
+      "aspects": {
+        "thaumaturge:ignis": 3
+      }
+    },
+    "forsakenmagic:robe_envy": {
+      "aspects": {
+        "thaumaturge:perditio": 3
+      }
+    },
+    "forsakenmagic:robe_gluttony": {
+      "aspects": {
+        "thaumaturge:aqua": 3
+      }
+    },
+    "forsakenmagic:robe_greed": {
+      "aspects": {
+        "thaumaturge:ordo": 3
+      }
+    },
+    "forsakenmagic:robe_lust": {
+      "aspects": {
+        "thaumaturge:ignis": 3
+      }
+    },
+    "forsakenmagic:robe_pride": {
+      "aspects": {
+        "thaumaturge:aer": 3
+      }
+    },
+    "forsakenmagic:robe_sloth": {
+      "aspects": {
+        "thaumaturge:terra": 3
+      }
     }
   }
 }
