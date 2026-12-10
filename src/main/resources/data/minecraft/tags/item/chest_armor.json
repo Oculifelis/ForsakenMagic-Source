@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:robe_wrath",
+    "forsakenmagic:robe_envy",
+    "forsakenmagic:robe_gluttony",
+    "forsakenmagic:robe_greed",
+    "forsakenmagic:robe_lust",
+    "forsakenmagic:robe_pride",
+    "forsakenmagic:robe_sloth"
+  ]
+}

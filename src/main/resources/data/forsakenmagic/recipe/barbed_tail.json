@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "forsakenmagic:riding_crop",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:luxuria"
+            }
+          }
+        },
+        "forsakenmagic:lust_shard"
+      ]
+    },
+    "minecraft:leather",
+    "minecraft:bone"
+  ],
+  "result": {
+    "id": "forsakenmagic:barbed_tail",
+    "count": 1
+  }
+}

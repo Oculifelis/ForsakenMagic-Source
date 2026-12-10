@@ -275,7 +275,7 @@
   "research.forsakenmagic.primewell.stage_1": "The Primewell is a set of scribing tools that never runs dry.",
   "research.forsakenmagic.primewell.title": "Primewell",
   "research.forsakenmagic.riding_crop.stage_0": "Leather on a stick, and an instrument of motivation.",
-  "research.forsakenmagic.riding_crop.stage_1": "The Riding Crop is a short, stiff whip. A mount struck with it gallops at great speed for ten seconds; use it while riding to whip your mount for the same effect at the cost of half a heart. A player or golem struck with it gets Speed, Haste and Strength II.",
+  "research.forsakenmagic.riding_crop.stage_1": "The Riding Crop is a short, stiff whip. A mount struck with it gallops at great speed for ten seconds; use it while riding to whip your mount for the same effect at the cost of half a heart. A player or golem struck with it gets Speed, Haste and Strength II. Bound with a sin's crystal, the crop grows into a demonic whip. The Barbed Tail withers what it catches, the Spine Lash reaches farther and hobbles up to two foes, and the Ember Scourge's three tails set their targets alight.",
   "research.forsakenmagic.riding_crop.title": "Riding Crop",
   "research.forsakenmagic.ring_nutrition.stage_0": "Gluttony set in a band of gold: it wants you to eat, and makes every meal count twice.",
   "research.forsakenmagic.ring_nutrition.stage_1": "Wear the Ring of Nutrition (a Curios ring) and every food you eat gives two more hunger and four more saturation.",
@@ -854,5 +854,16 @@
   "item.forsakenmagic.rotten_lust_crystal": "Rotten Lust Crystal",
   "item.forsakenmagic.rotten_pride_crystal": "Rotten Pride Crystal",
   "item.forsakenmagic.rotten_sloth_crystal": "Rotten Sloth Crystal",
-  "item.forsakenmagic.rotten_wrath_crystal": "Rotten Wrath Crystal"
+  "item.forsakenmagic.rotten_wrath_crystal": "Rotten Wrath Crystal",
+  "item.forsakenmagic.barbed_tail": "Barbed Tail",
+  "item.forsakenmagic.spine_lash": "Spine Lash",
+  "item.forsakenmagic.ember_scourge": "Ember Scourge",
+  "item.forsakenmagic.ritual_knife": "Ritual Knife",
+  "item.forsakenmagic.robe_wrath": "Robe of Wrath",
+  "item.forsakenmagic.robe_envy": "Robe of Envy",
+  "item.forsakenmagic.robe_gluttony": "Robe of Gluttony",
+  "item.forsakenmagic.robe_greed": "Robe of Greed",
+  "item.forsakenmagic.robe_lust": "Robe of Lust",
+  "item.forsakenmagic.robe_pride": "Robe of Pride",
+  "item.forsakenmagic.robe_sloth": "Robe of Sloth"
 }

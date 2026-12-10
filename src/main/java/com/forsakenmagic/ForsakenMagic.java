@@ -28,6 +28,7 @@ public final class ForsakenMagic {
         SelfTest.register();
         FMComponents.register(modBus);
         FMEffects.register(modBus);
+        com.forsakenmagic.loot.FMLootModifiers.register(modBus);
         NeoVitaeCompat.register(modBus);
         FMDataMaps.register(modBus);
         FMVillagers.register(modBus);

@@ -1,0 +1,11 @@
+{
+  "item": "forsakenmagic:barbed_tail",
+  "length": 2.6,
+  "damage": 3,
+  "cooldown_ticks": 12,
+  "max_targets": 1,
+  "knockback": 0.25,
+  "crack_speed": 32,
+  "color": "#FF4A1A22",
+  "tip_color": "#FFD8CCB0"
+}

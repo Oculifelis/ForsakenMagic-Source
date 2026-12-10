@@ -28,6 +28,9 @@ public final class FMMaterials {
     /** Riding crop: wood numbers, repaired with leather. */
     public static final ToolMaterial CROP = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 59, 2.0F, 0.0F, 15,
             repair("repairs_crop"));
+    /** Demonic whips (new, 0.18): stone-tool uses, repaired with leather. */
+    public static final ToolMaterial DEMONIC_WHIP = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 250, 2.0F, 0.0F, 15,
+            repair("repairs_demonic_whip"));
 
     /**
      * Rapier of the Strix: FM's BLOODSUCKER material (harvest 3, 700 uses, speed 10, -3 damage, enchantability 18). TC4 had
