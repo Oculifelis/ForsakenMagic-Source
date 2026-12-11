@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="WTFPL"
+
+[[mods]]
+modId="forsakenmagic_checks"
+version="1.0"
+displayName="ForbiddenMagic development checks"
+authors="Oculifelis"
+
+[[dependencies.forsakenmagic_checks]]
+modId="forsakenmagic"
+type="required"
+versionRange="[0.19.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.forsakenmagic_checks]]
+modId="malum"
+type="required"
+versionRange="[1.8.2,)"
+ordering="AFTER"
+side="BOTH"

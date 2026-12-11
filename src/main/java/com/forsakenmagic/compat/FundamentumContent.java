@@ -35,7 +35,7 @@ public final class FundamentumContent {
     public static void init(IEventBus modBus) {
         Whips.register(ForsakenMagic.id("riding_crop"), WhipDefinition.builder(ForsakenMagic.id("riding_crop"))
             // a riding crop: a short shaft that barely bends, light, with a little leather keeper at the end
-            .tuning(t -> t.length(1.6).segments(6).stiffness(0.92).guide(0.95).gravity(3).arc(80).tilt(15)
+            .tuning(t -> t.length(0.9).segments(5).stiffness(0.95).guide(0.96).gravity(2).arc(80).tilt(15)
                 .windupTicks(2).strokeTicks(3).recoverTicks(4).cooldownTicks(8)
                 .damage(2).rootDamage(0.6).tipFraction(0.3).tipCritMultiplier(1.25).crackSpeed(40)
                 .sweep(false).maxTargets(1).knockback(0.15))
@@ -43,6 +43,8 @@ public final class FundamentumContent {
             .width(0.05F, 0.035F)
             .idle(0)
             .hipCoil(false)
+            // the cord leaves the held model at the top of the collar
+            .handleEnd(6.87F, 9.13F)
             .hooks(new WhipHooks() {
                 @Override
                 public void landed(WhipHit hit, boolean hurt) {

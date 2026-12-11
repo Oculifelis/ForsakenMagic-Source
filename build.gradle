@@ -122,6 +122,41 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+// Development checks have their own mod and output; the ordinary jar contains main only. The GameTest run also loads
+// Malum and Lodestone, which the sin totem checks need.
+sourceSets {
+    verification {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        // Not the compile classpath: the optional mods there (both Botanias share one modid) must stay out of the run.
+        runtimeClasspath += output + sourceSets.main.runtimeClasspath
+    }
+}
+neoForge.addModdingDependenciesTo(sourceSets.verification)
+dependencies {
+    verificationRuntimeOnly files('libs/malum-1.21.1-1.8.2.jar', 'libs/lodestone-1.21.1-1.8.2.jar')
+}
+def checkedMod = neoForge.mods.getByName(mod_id)
+def checksMod = neoForge.mods.create('forsakenmagic_checks') {
+    sourceSet sourceSets.verification
+}
+neoForge.runs {
+    client {
+        loadedMods = [checkedMod]
+    }
+    server {
+        loadedMods = [checkedMod]
+    }
+    gameTestServer {
+        type = 'gameTestServer'
+        sourceSet = sourceSets.verification
+        gameDirectory = project.file('run/verification-gametest')
+        loadedMods = [checkedMod, checksMod]
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'forsakenmagic_checks'
+        jvmArgument '-Xmx4G'
+        jvmArgument '-XX:ActiveProcessorCount=4'
+    }
+}
+
 if (project.hasProperty('parttests')) {
     ext.wandTestRoot = file('tests')
     sourceSets.main.java.srcDir new File(wandTestRoot, 'java')

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "forsakenmagic:item/reaper_of_sins"
+  }
+}
