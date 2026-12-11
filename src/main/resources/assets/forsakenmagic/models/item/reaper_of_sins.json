@@ -1,6 +1,17 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "forsakenmagic:item/reaper_of_sins"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "forsakenmagic:item/reaper_of_sins_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "forsakenmagic:item/reaper_of_sins_icon"
+    },
+    "ground": {
+      "parent": "forsakenmagic:item/reaper_of_sins_icon"
+    },
+    "fixed": {
+      "parent": "forsakenmagic:item/reaper_of_sins_icon"
+    }
   }
 }

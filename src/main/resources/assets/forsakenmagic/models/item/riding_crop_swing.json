@@ -1,0 +1,17 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "forsakenmagic:item/riding_crop_handle"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "forsakenmagic:item/riding_crop_icon"
+    },
+    "ground": {
+      "parent": "forsakenmagic:item/riding_crop_icon"
+    },
+    "fixed": {
+      "parent": "forsakenmagic:item/riding_crop_icon"
+    }
+  }
+}

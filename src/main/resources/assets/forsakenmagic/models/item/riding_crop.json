@@ -1,6 +1,25 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "forsakenmagic:item/riding_crop"
-  }
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "forsakenmagic:item/riding_crop_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "forsakenmagic:item/riding_crop_icon"
+    },
+    "ground": {
+      "parent": "forsakenmagic:item/riding_crop_icon"
+    },
+    "fixed": {
+      "parent": "forsakenmagic:item/riding_crop_icon"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fundamentum:whip_swinging": 1
+      },
+      "model": "forsakenmagic:item/riding_crop_swing"
+    }
+  ]
 }
