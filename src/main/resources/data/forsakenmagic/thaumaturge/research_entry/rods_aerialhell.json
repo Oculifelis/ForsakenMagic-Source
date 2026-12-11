@@ -6,19 +6,22 @@
     }
   ],
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.rod_shadow_pine.title",
+  "name": "research.forsakenmagic.rods_aerialhell.title",
   "parents": [
     "forsakenmagic:forsakenmagic_basics",
-    "thaumaturge:rod_greatwood"
+    "thaumaturge:rod_silverwood",
+    "thaumaturge:infusion"
   ],
   "column": -10,
-  "row": 8,
+  "row": 6,
   "icons": [
+    "forsakenmagic:wand_rod_golden_beech",
+    "forsakenmagic:wand_rod_stellar",
     "forsakenmagic:wand_rod_shadow_pine"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.rod_shadow_pine.stage_0",
+      "text": "research.forsakenmagic.rods_aerialhell.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -33,8 +36,14 @@
       ]
     },
     {
-      "text": "research.forsakenmagic.rod_shadow_pine.stage_1",
+      "text": "research.forsakenmagic.rods_aerialhell.stage_1",
       "recipes": [
+        "forsakenmagic:infusion/wand_rod_golden_beech",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_golden_beech",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_golden_beech",
+        "forsakenmagic:infusion/wand_rod_stellar",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_stellar",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_stellar",
         "forsakenmagic:arcane/wand_rod_shadow_pine",
         "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_shadow_pine",
         "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_shadow_pine"
@@ -43,17 +52,17 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:tenebrae",
+      "aspect": "thaumaturge:desiderium",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:perditio",
-      "amount": 4
-    },
-    {
-      "aspect": "thaumaturge:herba",
+      "aspect": "thaumaturge:metallum",
       "amount": 3
     }
   ],
-  "complexity": 1
+  "complexity": 2
 }

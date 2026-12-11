@@ -9,7 +9,7 @@
   "name": "research.forsakenmagic.inlay_dragonbone.title",
   "parents": [
     "casters_gauntlet:inlay_greatwood",
-    "forsakenmagic:rod_dragonbone"
+    "forsakenmagic:rods_iceandfire"
   ],
   "column": -3,
   "row": 4,

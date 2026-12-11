@@ -3,7 +3,7 @@
   "name": "research.forsakenmagic.inlay_infernal.title",
   "parents": [
     "casters_gauntlet:inlay_greatwood",
-    "forsakenmagic:rod_infernal"
+    "forsakenmagic:rods_forsaken"
   ],
   "column": -5,
   "row": 4,

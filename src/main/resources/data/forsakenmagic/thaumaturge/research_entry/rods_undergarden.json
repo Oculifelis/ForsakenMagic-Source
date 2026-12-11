@@ -6,7 +6,7 @@
     }
   ],
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.rod_grongle.title",
+  "name": "research.forsakenmagic.rods_undergarden.title",
   "parents": [
     "forsakenmagic:forsakenmagic_basics",
     "thaumaturge:rod_silverwood",
@@ -15,11 +15,12 @@
   "column": -4,
   "row": 8,
   "icons": [
+    "forsakenmagic:wand_rod_smogstem",
     "forsakenmagic:wand_rod_grongle"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.rod_grongle.stage_0",
+      "text": "research.forsakenmagic.rods_undergarden.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -34,8 +35,11 @@
       ]
     },
     {
-      "text": "research.forsakenmagic.rod_grongle.stage_1",
+      "text": "research.forsakenmagic.rods_undergarden.stage_1",
       "recipes": [
+        "forsakenmagic:arcane/wand_rod_smogstem",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_smogstem",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_smogstem",
         "forsakenmagic:infusion/wand_rod_grongle",
         "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_grongle",
         "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_grongle"
@@ -44,16 +48,16 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:terra",
-      "amount": 5
-    },
-    {
-      "aspect": "thaumaturge:tenebrae",
+      "aspect": "thaumaturge:aer",
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:herba",
-      "amount": 4
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
     }
   ],
   "complexity": 2

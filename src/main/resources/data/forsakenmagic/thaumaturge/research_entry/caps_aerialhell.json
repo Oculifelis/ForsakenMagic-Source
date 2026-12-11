@@ -2,23 +2,26 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "undergarden"
+      "modid": "aerialhell"
     }
   ],
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.cap_utherium.title",
+  "name": "research.forsakenmagic.caps_aerialhell.title",
   "parents": [
     "forsakenmagic:forsakenmagic_basics",
     "thaumaturge:cap_thaumium"
   ],
-  "column": -4,
-  "row": 10,
+  "column": -10,
+  "row": 8,
   "icons": [
-    "forsakenmagic:wand_cap_utherium"
+    "forsakenmagic:wand_cap_volucite",
+    "forsakenmagic:wand_cap_arsonist",
+    "forsakenmagic:wand_cap_lunatic",
+    "forsakenmagic:wand_cap_shadow"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.cap_utherium.stage_0",
+      "text": "research.forsakenmagic.caps_aerialhell.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -33,19 +36,22 @@
       ]
     },
     {
-      "text": "research.forsakenmagic.cap_utherium.stage_1",
+      "text": "research.forsakenmagic.caps_aerialhell.stage_1",
       "recipes": [
-        "forsakenmagic:infusion/wand_cap_utherium"
+        "forsakenmagic:infusion/wand_cap_volucite",
+        "forsakenmagic:infusion/wand_cap_arsonist",
+        "forsakenmagic:infusion/wand_cap_lunatic",
+        "forsakenmagic:infusion/wand_cap_shadow"
       ]
     }
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:vitium",
+      "aspect": "thaumaturge:aer",
       "amount": 5
     },
     {
-      "aspect": "thaumaturge:perditio",
+      "aspect": "thaumaturge:volatus",
       "amount": 4
     },
     {

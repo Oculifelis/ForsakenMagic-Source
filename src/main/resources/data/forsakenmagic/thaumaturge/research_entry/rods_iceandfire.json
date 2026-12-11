@@ -6,7 +6,7 @@
     }
   ],
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.rod_dreadwood.title",
+  "name": "research.forsakenmagic.rods_iceandfire.title",
   "parents": [
     "forsakenmagic:forsakenmagic_basics",
     "thaumaturge:rod_silverwood",
@@ -15,11 +15,12 @@
   "column": -2,
   "row": 14,
   "icons": [
+    "forsakenmagic:wand_rod_dragonbone",
     "forsakenmagic:wand_rod_dreadwood"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.rod_dreadwood.stage_0",
+      "text": "research.forsakenmagic.rods_iceandfire.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -34,8 +35,11 @@
       ]
     },
     {
-      "text": "research.forsakenmagic.rod_dreadwood.stage_1",
+      "text": "research.forsakenmagic.rods_iceandfire.stage_1",
       "recipes": [
+        "forsakenmagic:infusion/wand_rod_dragonbone",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_dragonbone",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_dragonbone",
         "forsakenmagic:infusion/wand_rod_dreadwood",
         "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_dreadwood",
         "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_dreadwood"
@@ -44,17 +48,17 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:exanimis",
-      "amount": 5
+      "aspect": "thaumaturge:bestia",
+      "amount": 6
     },
     {
-      "aspect": "thaumaturge:gelum",
+      "aspect": "thaumaturge:potentia",
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:herba",
-      "amount": 3
+      "aspect": "thaumaturge:mortuus",
+      "amount": 4
     }
   ],
-  "complexity": 2
+  "complexity": 3
 }

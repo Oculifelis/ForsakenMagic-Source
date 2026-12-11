@@ -1,19 +1,20 @@
 {
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.rod_infernal.title",
+  "name": "research.forsakenmagic.rods_forsaken.title",
   "parents": [
     "forsakenmagic:forsakenmagic_basics",
     "thaumaturge:rod_silverwood",
     "thaumaturge:infusion"
   ],
-  "column": 2,
+  "column": 0,
   "row": 2,
   "icons": [
-    "forsakenmagic:wand_rod_infernal"
+    "forsakenmagic:wand_rod_infernal",
+    "forsakenmagic:wand_rod_tainted"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.rod_infernal.stage_0",
+      "text": "research.forsakenmagic.rods_forsaken.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -29,11 +30,14 @@
       "warp": 2
     },
     {
-      "text": "research.forsakenmagic.rod_infernal.stage_1",
+      "text": "research.forsakenmagic.rods_forsaken.stage_1",
       "recipes": [
         "forsakenmagic:infusion/wand_rod_infernal",
         "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_infernal",
-        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_infernal"
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_infernal",
+        "forsakenmagic:infusion/wand_rod_tainted",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_tainted",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_tainted"
       ]
     }
   ],
