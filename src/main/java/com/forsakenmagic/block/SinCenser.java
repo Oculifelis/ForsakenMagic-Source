@@ -36,6 +36,11 @@ public final class SinCenser {
     private SinCenser() {
     }
 
+    /** The sin's colour as 0xRRGGBB. */
+    public static int color(int sin) {
+        return COLORS[Math.floorMod(sin, COLORS.length)];
+    }
+
     public static ResourceKey<IAspect> aspect(int sin) {
         return switch (sin) {
             case WRATH -> FMEvents.IRA;

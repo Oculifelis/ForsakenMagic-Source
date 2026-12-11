@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "forsakenmagic:block/wrath_soulwood_totem_pole"
+    },
+    "facing=east": {
+      "model": "forsakenmagic:block/wrath_soulwood_totem_pole",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "forsakenmagic:block/wrath_soulwood_totem_pole",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "forsakenmagic:block/wrath_soulwood_totem_pole",
+      "y": 270
+    }
+  }
+}

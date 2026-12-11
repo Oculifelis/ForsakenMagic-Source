@@ -156,7 +156,7 @@ public final class FMRegistry {
 
             ForsakenMagic.id("textures/models/wand_rod_tainted.png"), new TaintedCore(), false, false, false,
 
-            ForsakenMagic.id("rod_tainted")));
+            ForsakenMagic.id("rods_forsaken")));
 
     // FM: Config.infernalCoreCap 150. Refills in the Nether, always keeps some ignis, wards off fire and wither.
 
@@ -164,7 +164,7 @@ public final class FMRegistry {
 
             ForsakenMagic.id("textures/models/wand_rod_infernal.png"), new InfernalCore(), true, false, false,
 
-            ForsakenMagic.id("rod_infernal")));
+            ForsakenMagic.id("rods_forsaken")));
 
     // FM: Config.bloodCoreCap 100. Refills from the holder's Neo Vitae soul network, or else from their health.
 
@@ -268,7 +268,7 @@ public final class FMRegistry {
 
             ForsakenMagic.id("textures/models/wand_rod_darkwood.png"), new RegionCore("darkwood_core", RegionCore::anywhere),
 
-            false, false, false, ForsakenMagic.id("rod_darkwood")));
+            false, false, false, ForsakenMagic.id("rods_trees_of_power")));
 
     // EvilCraft compat (new): undead wood, refilling every primal to a fifth while its holder stands in the dark.
 
@@ -286,7 +286,7 @@ public final class FMRegistry {
 
             new RegionCore("stellar_core", RegionCore::anywhere), false, false, false,
 
-            ForsakenMagic.id("rod_stellar")));
+            ForsakenMagic.id("rods_aerialhell")));
 
     public static final DeferredHolder<WandRod, WandRod> ROD_GRONGLE = RODS.register("grongle", () -> makeRod("grongle",
 
@@ -294,7 +294,7 @@ public final class FMRegistry {
 
             new RegionCore("grongle_core", RegionCore::anywhere), false, false, false,
 
-            ForsakenMagic.id("rod_grongle")));
+            ForsakenMagic.id("rods_undergarden")));
 
     public static final DeferredHolder<WandRod, WandRod> ROD_THUNDER = RODS.register("thunder", () -> makeRod("thunder",
 
@@ -310,7 +310,7 @@ public final class FMRegistry {
 
             new RegionCore("skyroot_core", RegionCore::anywhere), false, false, false,
 
-            ForsakenMagic.id("rod_skyroot")));
+            ForsakenMagic.id("rods_aether")));
 
     // Deeper compat (new, 0.10.0). Twilight Forest's Trees of Power: timewood refills four times as often, transformation
 
@@ -339,23 +339,23 @@ public final class FMRegistry {
 
     public static final DeferredHolder<WandRod, WandRod> ROD_GOLDEN_BEECH = compatRod("golden_beech",
 
-            (wand, player) -> { }, "rod_golden_beech");
+            (wand, player) -> { }, "rods_aerialhell");
 
     public static final DeferredHolder<WandRod, WandRod> ROD_SHADOW_PINE = compatRod("shadow_pine",
 
-            PartRules::passive, "rod_shadow_pine");
+            PartRules::passive, "rods_aerialhell");
 
     // Undergarden: smogstem, grown over the smog vents, breathes nearby smoke.
 
     public static final DeferredHolder<WandRod, WandRod> ROD_SMOGSTEM = compatRod("smogstem",
 
-            new SmokeCore(), "rod_smogstem");
+            new SmokeCore(), "rods_undergarden");
 
     // Aether II: wisproot drinks the light high up under open sky, in any world.
 
     public static final DeferredHolder<WandRod, WandRod> ROD_WISPROOT = compatRod("wisproot",
 
-            new RegionCore("wisproot_core", RegionCore.highUp("wisproot_core")), "rod_wisproot");
+            new RegionCore("wisproot_core", RegionCore.highUp("wisproot_core")), "rods_aether");
 
     // Alex's Mobs: a void worm's mandible, refilling in the End.
 
@@ -391,11 +391,11 @@ public final class FMRegistry {
 
     public static final DeferredHolder<WandRod, WandRod> ROD_DRAGONBONE = compatRod("dragonbone",
 
-            new HerbCore("dragonbone_core"), "rod_dragonbone");
+            new HerbCore("dragonbone_core"), "rods_iceandfire");
 
     public static final DeferredHolder<WandRod, WandRod> ROD_DREADWOOD = compatRod("dreadwood",
 
-            (wand, player) -> { }, "rod_dreadwood");
+            (wand, player) -> { }, "rods_iceandfire");
 
     public static final DeferredHolder<WandRod, WandRod> ROD_NEBULOUS = compatRod("nebulous",
 

@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsmagicalegacy"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.caps_arsmagica.title",
+  "parents": [
+    "forsakenmagic:rod_witchwood",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": -2,
+  "row": 6,
+  "icons": [
+    "forsakenmagic:wand_cap_vinteum",
+    "forsakenmagic:wand_cap_sunstone"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.caps_arsmagica.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.caps_arsmagica.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_vinteum",
+        "forsakenmagic:infusion/wand_cap_sunstone"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

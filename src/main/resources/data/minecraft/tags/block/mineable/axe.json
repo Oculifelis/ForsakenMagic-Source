@@ -6,6 +6,62 @@
     "forsakenmagic:stripped_taint_log",
     "forsakenmagic:stripped_taint_wood",
     "forsakenmagic:taint_planks",
-    "forsakenmagic:sin_log_core"
+    "forsakenmagic:sin_log_core",
+    {
+      "id": "forsakenmagic:wrath_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:envy_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:pride_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:lust_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:sloth_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:greed_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:gluttony_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:wrath_soulwood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:envy_soulwood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:pride_soulwood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:lust_soulwood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:sloth_soulwood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:greed_soulwood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:gluttony_soulwood_totem_pole",
+      "required": false
+    }
   ]
 }

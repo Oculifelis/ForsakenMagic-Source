@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undergarden"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.caps_undergarden.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": -4,
+  "row": 10,
+  "icons": [
+    "forsakenmagic:wand_cap_utherium",
+    "forsakenmagic:wand_cap_froststeel"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.caps_undergarden.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.caps_undergarden.stage_1",
+      "recipes": [
+        "forsakenmagic:infusion/wand_cap_utherium",
+        "forsakenmagic:infusion/wand_cap_froststeel"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

@@ -31,15 +31,6 @@
   "research.forsakenmagic.rod_dreamwood_staff.title": "Dreamwood Staff Core",
   "research.forsakenmagic.rod_dreamwood_staff.stage_0": "Two dreamwood cores bound with a dragonstone make a staff that drinks deeper. (Needs Botania.)",
   "research.forsakenmagic.rod_dreamwood_staff.stage_1": "A dreamwood staff holds 250 vis of each primal and refills from mana exactly like the livingwood core. Assemble it with caps like any other staff.",
-  "research.forsakenmagic.cap_manasteel.title": "Manasteel Wand Caps",
-  "research.forsakenmagic.cap_manasteel.stage_0": "Manasteel nuggets shape into caps as easily as gold. (Needs Botania.)",
-  "research.forsakenmagic.cap_manasteel.stage_1": "Manasteel caps lower every vis cost by a tenth. A livingwood or dreamwood core wearing them pays 600 mana for each vis instead of 800.",
-  "research.forsakenmagic.cap_terrasteel.title": "Terrasteel Wand Caps",
-  "research.forsakenmagic.cap_terrasteel.stage_0": "Terrasteel fights any attempt to channel vis through it. (Needs Botania.)",
-  "research.forsakenmagic.cap_terrasteel.stage_1": "Terrasteel caps raise every vis cost by four fifths. They need no workbench and no research to make, only eight terrasteel nuggets.",
-  "research.forsakenmagic.cap_elementium.title": "Elementium Wand Caps",
-  "research.forsakenmagic.cap_elementium.stage_0": "Elementium remembers the four elements it was born from, and a spirit of Gaia wakes that memory. (Needs Botania.)",
-  "research.forsakenmagic.cap_elementium.stage_1": "Elementium caps lower every vis cost by a fifth. A livingwood or dreamwood core wearing them pays 600 mana for each vis instead of 800.",
   "research.forsakenmagic.euclidaisy.title": "Euclidaisy",
   "research.forsakenmagic.euclidaisy.stage_0": "A mystical flower infused with salis mundus learns to pull essentia out of mana. (Needs Botania.)",
   "research.forsakenmagic.euclidaisy.stage_1": "The Euclidaisy is a functional flower. Every twenty seconds with a full 9000 mana it drops two essentia crystals, auram four times in ten and any aspect at all otherwise. A redstone signal stops it.",
@@ -57,5 +48,8 @@
   "research.forsakenmagic.exoflame_heat.stage_1": "An Exoflame in range heats Thaumaturge machines the way it heats a furnace, for 300 mana each time. The Alchemical Smeltery and the heart smelters get 200 ticks of fuel and cook faster. A Crucible with water, or a Thaumatorium with a queued recipe and a catalyst, counts as heated from below for 200 ticks. A formed Advanced Alchemical Furnace gets 100 heat whenever its store is too low for the item inside, and waits less between items. The Infernal Furnace needs no heat and is left alone.",
   "forsakenmagic.brew.sane_thoughts": "Sane Thoughts",
   "item.forsakenmagic.mana_inkwell": "Botanurgist's Inkwell",
-  "item.forsakenmagic.mana_inkwell.mana": "Mana: %s / %s"
+  "item.forsakenmagic.mana_inkwell.mana": "Mana: %s / %s",
+  "research.forsakenmagic.caps_botania.title": "Botanical Wand Caps",
+  "research.forsakenmagic.caps_botania.stage_0": "Manasteel nuggets shape into caps as easily as gold. Terrasteel fights any attempt to channel vis through it. Elementium remembers the four elements it was born from, and a spirit of Gaia wakes that memory. (Needs Botania.)",
+  "research.forsakenmagic.caps_botania.stage_1": "Manasteel caps lower every vis cost by a tenth. A livingwood or dreamwood core wearing them pays 600 mana for each vis instead of 800. Terrasteel caps raise every vis cost by four fifths. They need no workbench and no research to make, only eight terrasteel nuggets. Elementium caps lower every vis cost by a fifth. A livingwood or dreamwood core wearing them pays 600 mana for each vis instead of 800."
 }

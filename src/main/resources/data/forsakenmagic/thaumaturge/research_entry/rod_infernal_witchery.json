@@ -8,7 +8,7 @@
   "category": "forsakenmagic:forsakenmagic",
   "name": "research.forsakenmagic.rod_infernal_witchery.title",
   "parents": [
-    "forsakenmagic:rod_infernal"
+    "forsakenmagic:rods_forsaken"
   ],
   "column": 6,
   "row": 4,

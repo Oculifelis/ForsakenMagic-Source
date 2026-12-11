@@ -8,7 +8,7 @@
   "category": "forsakenmagic:forsakenmagic",
   "name": "research.forsakenmagic.focus_rotbane.title",
   "parents": [
-    "forsakenmagic:cap_utherium"
+    "forsakenmagic:caps_undergarden"
   ],
   "column": -2,
   "row": 28,

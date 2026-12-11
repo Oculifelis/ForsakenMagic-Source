@@ -15,7 +15,8 @@
   "column": -10,
   "row": 4,
   "icons": [
-    "forsakenmagic:wand_rod_time"
+    "forsakenmagic:wand_rod_time",
+    "forsakenmagic:wand_rod_darkwood"
   ],
   "stages": [
     {
@@ -44,7 +45,10 @@
         "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_transformation",
         "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_transformation",
         "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_mining",
-        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_mining"
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_mining",
+        "forsakenmagic:infusion/wand_rod_darkwood",
+        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_darkwood",
+        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_darkwood"
       ]
     }
   ],
