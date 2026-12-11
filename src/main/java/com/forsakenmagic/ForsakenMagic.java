@@ -53,6 +53,7 @@ public final class ForsakenMagic {
         com.forsakenmagic.golem.FMGolems.register(modBus);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT) {
             com.forsakenmagic.client.FMGolemClient.init(modBus);
+            com.forsakenmagic.client.CropShaft.register();
         }
         NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent e) -> e.addListener(id("tuning"), new FMTuning.Listener()));
     }
