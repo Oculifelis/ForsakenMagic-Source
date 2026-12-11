@@ -115,7 +115,7 @@
   ],
   "instability": 5,
   "research": {
-    "entry": "forsakenmagic:rod_tainted"
+    "entry": "forsakenmagic:rods_forsaken"
   },
   "result": {
     "id": "forsakenmagic:wand_rod_tainted"

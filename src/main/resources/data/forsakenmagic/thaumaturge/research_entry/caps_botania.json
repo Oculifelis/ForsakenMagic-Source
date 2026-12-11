@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.caps_botania.title",
+  "parents": [
+    "forsakenmagic:rod_livingwood",
+    "thaumaturge:cap_thaumium"
+  ],
+  "column": -2,
+  "row": 18,
+  "icons": [
+    "forsakenmagic:wand_cap_manasteel",
+    "forsakenmagic:wand_cap_terrasteel",
+    "forsakenmagic:wand_cap_elementium"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.caps_botania.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.caps_botania.stage_1",
+      "recipes": [
+        "forsakenmagic:arcane/wand_cap_manasteel",
+        "forsakenmagic:wand_cap_terrasteel",
+        "forsakenmagic:infusion/wand_cap_elementium"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 4
+    }
+  ],
+  "complexity": 2
+}

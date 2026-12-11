@@ -1,4 +1,13 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "forsakenmagic:lust_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:lust_soulwood_totem_pole",
+      "required": false
+    }
+  ]
 }

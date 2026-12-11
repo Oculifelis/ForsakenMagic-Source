@@ -371,7 +371,32 @@
   },
   "sin_totem": {
     "censer_boost": 0.1,
-    "cage_boost": 0.1
+    "cage_boost": 0.1,
+    "range": 8,
+    "pulse_ticks": 20,
+    "wrath_interval_ticks": 200,
+    "wrath_duration_ticks": 100,
+    "envy_chance": 0.1,
+    "pride_health_fraction": 0.5,
+    "pride_reduction": 0.1,
+    "lust_xp_bonus": 0.1,
+    "sloth_amplifier": 0,
+    "greed_range": 6,
+    "greed_pull": 0.03,
+    "gluttony_food": 1,
+    "gluttony_food_interval_ticks": 400,
+    "gluttony_growth": 0.2,
+    "corrupt_warp_chance": 0.02,
+    "corrupt_warp_interval_ticks": 1200,
+    "corrupt_wrath_damage": 1,
+    "corrupt_wrath_interval_ticks": 60,
+    "corrupt_pride_bonus": 0.1,
+    "corrupt_lust_interval_ticks": 2400,
+    "corrupt_lust_max_animals": 16,
+    "corrupt_sloth_amplifier": 0,
+    "corrupt_greed_xp": 1,
+    "corrupt_gluttony_flux": 1,
+    "corrupt_gluttony_interval_ticks": 1200
   },
   "everfull_urn": {
     "fills_apothecary": 1

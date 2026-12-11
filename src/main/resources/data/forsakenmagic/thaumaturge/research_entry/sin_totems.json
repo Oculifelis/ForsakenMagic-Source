@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.sin_totems.title",
+  "parents": [
+    "forsakenmagic:sin_censer"
+  ],
+  "column": -10,
+  "row": -14,
+  "icons": [
+    "forsakenmagic:wrath_shard",
+    "malum:runewood_log"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.sin_totems.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.sin_totems.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    },
+    {
+      "aspect": "forsakenmagic:ira",
+      "amount": 2
+    },
+    {
+      "aspect": "forsakenmagic:superbia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

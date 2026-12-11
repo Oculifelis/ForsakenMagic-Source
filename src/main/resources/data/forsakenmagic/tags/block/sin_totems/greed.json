@@ -1,4 +1,13 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "forsakenmagic:greed_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:greed_soulwood_totem_pole",
+      "required": false
+    }
+  ]
 }

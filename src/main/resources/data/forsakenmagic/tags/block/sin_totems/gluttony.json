@@ -1,4 +1,13 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "forsakenmagic:gluttony_runewood_totem_pole",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:gluttony_soulwood_totem_pole",
+      "required": false
+    }
+  ]
 }
