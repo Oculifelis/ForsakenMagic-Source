@@ -8,12 +8,13 @@
   "category": "forsakenmagic:forsakenmagic",
   "name": "research.forsakenmagic.caps_voidscape.title",
   "parents": [
-    "forsakenmagic:cap_voidic",
+    "forsakenmagic:forsakenmagic_basics",
     "thaumaturge:cap_thaumium"
   ],
-  "column": -4,
-  "row": 30,
+  "column": -2,
+  "row": 10,
   "icons": [
+    "forsakenmagic:wand_cap_voidic",
     "forsakenmagic:wand_cap_ichor",
     "forsakenmagic:wand_cap_titanite"
   ],
@@ -36,6 +37,7 @@
     {
       "text": "research.forsakenmagic.caps_voidscape.stage_1",
       "recipes": [
+        "forsakenmagic:infusion/wand_cap_voidic",
         "forsakenmagic:infusion/wand_cap_ichor",
         "forsakenmagic:infusion/wand_cap_titanite"
       ]
@@ -43,17 +45,17 @@
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:alienis",
-      "amount": 5
+      "aspect": "thaumaturge:vacuos",
+      "amount": 6
     },
     {
-      "aspect": "thaumaturge:metallum",
+      "aspect": "thaumaturge:alienis",
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:vitium",
+      "aspect": "thaumaturge:vitreus",
       "amount": 3
     }
   ],
-  "complexity": 2
+  "complexity": 3
 }

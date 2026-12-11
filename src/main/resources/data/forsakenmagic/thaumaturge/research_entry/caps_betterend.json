@@ -6,19 +6,21 @@
     }
   ],
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.cap_aeternium.title",
+  "name": "research.forsakenmagic.caps_betterend.title",
   "parents": [
     "forsakenmagic:forsakenmagic_basics",
     "thaumaturge:cap_thaumium"
   ],
-  "column": -4,
+  "column": -8,
   "row": 16,
   "icons": [
+    "forsakenmagic:wand_cap_terminite",
+    "forsakenmagic:wand_cap_thallasium",
     "forsakenmagic:wand_cap_aeternium"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.cap_aeternium.stage_0",
+      "text": "research.forsakenmagic.caps_betterend.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -33,24 +35,26 @@
       ]
     },
     {
-      "text": "research.forsakenmagic.cap_aeternium.stage_1",
+      "text": "research.forsakenmagic.caps_betterend.stage_1",
       "recipes": [
+        "forsakenmagic:infusion/wand_cap_terminite",
+        "forsakenmagic:infusion/wand_cap_thallasium",
         "forsakenmagic:infusion/wand_cap_aeternium"
       ]
     }
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:ordo",
-      "amount": 6
+      "aspect": "thaumaturge:mortuus",
+      "amount": 5
     },
     {
-      "aspect": "thaumaturge:praemunio",
+      "aspect": "thaumaturge:alienis",
       "amount": 4
     },
     {
       "aspect": "thaumaturge:metallum",
-      "amount": 4
+      "amount": 3
     }
   ],
   "complexity": 3

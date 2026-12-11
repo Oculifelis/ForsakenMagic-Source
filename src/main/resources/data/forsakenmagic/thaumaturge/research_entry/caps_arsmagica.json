@@ -2,23 +2,24 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "aerialhell"
+      "modid": "arsmagicalegacy"
     }
   ],
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.cap_lunatic.title",
+  "name": "research.forsakenmagic.caps_arsmagica.title",
   "parents": [
-    "forsakenmagic:forsakenmagic_basics",
+    "forsakenmagic:rod_witchwood",
     "thaumaturge:cap_thaumium"
   ],
-  "column": -10,
-  "row": 12,
+  "column": -2,
+  "row": 6,
   "icons": [
-    "forsakenmagic:wand_cap_lunatic"
+    "forsakenmagic:wand_cap_vinteum",
+    "forsakenmagic:wand_cap_sunstone"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.cap_lunatic.stage_0",
+      "text": "research.forsakenmagic.caps_arsmagica.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -33,24 +34,25 @@
       ]
     },
     {
-      "text": "research.forsakenmagic.cap_lunatic.stage_1",
+      "text": "research.forsakenmagic.caps_arsmagica.stage_1",
       "recipes": [
-        "forsakenmagic:infusion/wand_cap_lunatic"
+        "forsakenmagic:infusion/wand_cap_vinteum",
+        "forsakenmagic:infusion/wand_cap_sunstone"
       ]
     }
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:lux",
-      "amount": 5
-    },
-    {
       "aspect": "thaumaturge:praecantatio",
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:vitreus",
-      "amount": 3
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
     }
   ],
   "complexity": 2

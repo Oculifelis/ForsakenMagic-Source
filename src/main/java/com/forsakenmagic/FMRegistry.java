@@ -73,11 +73,11 @@ public final class FMRegistry {
     // FM: Config.taintedCoreCap 150, craft cost 12 (all cores share it). Refills only in tainted land.
     public static final DeferredHolder<WandRod, WandRod> ROD_TAINTED = RODS.register("tainted", () -> makeRod("tainted",
             ForsakenMagic.id("textures/models/wand_rod_tainted.png"), new TaintedCore(), false, false, false,
-            ForsakenMagic.id("rod_tainted")));
+            ForsakenMagic.id("rods_forsaken")));
     // FM: Config.infernalCoreCap 150. Refills in the Nether, always keeps some ignis, wards off fire and wither.
     public static final DeferredHolder<WandRod, WandRod> ROD_INFERNAL = RODS.register("infernal", () -> makeRod("infernal",
             ForsakenMagic.id("textures/models/wand_rod_infernal.png"), new InfernalCore(), true, false, false,
-            ForsakenMagic.id("rod_infernal")));
+            ForsakenMagic.id("rods_forsaken")));
     // FM: Config.bloodCoreCap 100. Refills from the holder's Neo Vitae soul network, or else from their health.
     public static final DeferredHolder<WandRod, WandRod> ROD_BLOOD = RODS.register("blood", () -> makeRod("blood",
             ForsakenMagic.id("textures/models/wand_rod_blood.png"), new BloodCore(), false, false, false,
@@ -118,7 +118,7 @@ public final class FMRegistry {
     // Twilight Forest compat (new): darkwood, refilling every primal to a fifth while in the Twilight Forest.
     public static final DeferredHolder<WandRod, WandRod> ROD_DARKWOOD = RODS.register("darkwood", () -> makeRod("darkwood",
             ForsakenMagic.id("textures/models/wand_rod_darkwood.png"), new RegionCore("darkwood_core", RegionCore::anywhere),
-            false, false, false, ForsakenMagic.id("rod_darkwood")));
+            false, false, false, ForsakenMagic.id("rods_trees_of_power")));
     // EvilCraft compat (new): undead wood, refilling every primal to a fifth while its holder stands in the dark.
     public static final DeferredHolder<WandRod, WandRod> ROD_UNDEAD = RODS.register("undead", () -> makeRod("undead",
             ForsakenMagic.id("textures/models/wand_rod_undead.png"), new RegionCore("undead_core", RegionCore::inDark),
@@ -127,11 +127,11 @@ public final class FMRegistry {
     public static final DeferredHolder<WandRod, WandRod> ROD_STELLAR = RODS.register("stellar", () -> makeRod("stellar",
             ForsakenMagic.id("textures/models/wand_rod_stellar.png"),
             new RegionCore("stellar_core", RegionCore::anywhere), false, false, false,
-            ForsakenMagic.id("rod_stellar")));
+            ForsakenMagic.id("rods_aerialhell")));
     public static final DeferredHolder<WandRod, WandRod> ROD_GRONGLE = RODS.register("grongle", () -> makeRod("grongle",
             ForsakenMagic.id("textures/models/wand_rod_grongle.png"),
             new RegionCore("grongle_core", RegionCore::anywhere), false, false, false,
-            ForsakenMagic.id("rod_grongle")));
+            ForsakenMagic.id("rods_undergarden")));
     public static final DeferredHolder<WandRod, WandRod> ROD_THUNDER = RODS.register("thunder", () -> makeRod("thunder",
             ForsakenMagic.id("textures/models/wand_rod_thunder.png"),
             new RegionCore("thunder_core", RegionCore::anywhere), false, false, false,
@@ -139,7 +139,7 @@ public final class FMRegistry {
     public static final DeferredHolder<WandRod, WandRod> ROD_SKYROOT = RODS.register("skyroot", () -> makeRod("skyroot",
             ForsakenMagic.id("textures/models/wand_rod_skyroot.png"),
             new RegionCore("skyroot_core", RegionCore::anywhere), false, false, false,
-            ForsakenMagic.id("rod_skyroot")));
+            ForsakenMagic.id("rods_aether")));
     // Deeper compat (new, 0.10.0). Twilight Forest's Trees of Power: timewood refills four times as often, transformation
     // wood feeds one random primal, mining wood tops up terra.
     public static final DeferredHolder<WandRod, WandRod> ROD_TIME = compatRod("time",
@@ -156,15 +156,15 @@ public final class FMRegistry {
     // Aerial Hell: golden beech turns part of the holder's experience into vis (WandBonusEvents); shadow pine tops up
     // perditio.
     public static final DeferredHolder<WandRod, WandRod> ROD_GOLDEN_BEECH = compatRod("golden_beech",
-            (wand, player) -> { }, "rod_golden_beech");
+            (wand, player) -> { }, "rods_aerialhell");
     public static final DeferredHolder<WandRod, WandRod> ROD_SHADOW_PINE = compatRod("shadow_pine",
-            PartRules::passive, "rod_shadow_pine");
+            PartRules::passive, "rods_aerialhell");
     // Undergarden: smogstem, grown over the smog vents, breathes nearby smoke.
     public static final DeferredHolder<WandRod, WandRod> ROD_SMOGSTEM = compatRod("smogstem",
-            new SmokeCore(), "rod_smogstem");
+            new SmokeCore(), "rods_undergarden");
     // Aether II: wisproot drinks the light high up under open sky, in any world.
     public static final DeferredHolder<WandRod, WandRod> ROD_WISPROOT = compatRod("wisproot",
-            new RegionCore("wisproot_core", RegionCore.highUp("wisproot_core")), "rod_wisproot");
+            new RegionCore("wisproot_core", RegionCore.highUp("wisproot_core")), "rods_aether");
     // Alex's Mobs: a void worm's mandible, refilling in the End.
     public static final DeferredHolder<WandRod, WandRod> ROD_VOID_WORM = compatRod("void_worm",
             new RegionCore("void_worm_core", RegionCore::anywhere), "rod_void_worm");
@@ -182,9 +182,9 @@ public final class FMRegistry {
     public static final DeferredHolder<WandRod, WandRod> ROD_WITHER_BONE = compatRod("wither_bone",
             new WitherCore(), "rod_wither_bone");
     public static final DeferredHolder<WandRod, WandRod> ROD_DRAGONBONE = compatRod("dragonbone",
-            new HerbCore("dragonbone_core"), "rod_dragonbone");
+            new HerbCore("dragonbone_core"), "rods_iceandfire");
     public static final DeferredHolder<WandRod, WandRod> ROD_DREADWOOD = compatRod("dreadwood",
-            (wand, player) -> { }, "rod_dreadwood");
+            (wand, player) -> { }, "rods_iceandfire");
     public static final DeferredHolder<WandRod, WandRod> ROD_NEBULOUS = compatRod("nebulous",
             (wand, player) -> { }, "rod_nebulous");
 

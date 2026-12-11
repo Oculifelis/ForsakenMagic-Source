@@ -8445,6 +8445,2082 @@
         "aspect": "thaumaturge:praecantatio",
         "amount": 1
       }
+    ],
+    "forsakenmagic:arcane_cake": [
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:bound_djinni": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:riding_crop": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:ring_envy": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:invidia",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:ring_gluttony": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:ring_greed": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:ring_lust": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:ring_nutrition": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:ring_pride": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:ring_sloth": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:ring_wrath": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:rotten_envy_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:invidia",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:rotten_gluttony_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:rotten_greed_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:rotten_lust_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:rotten_pride_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:rotten_sloth_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:rotten_wrath_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:seal_envy": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:invidia",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:seal_gluttony": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:seal_greed": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:seal_lust": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:seal_pride": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:seal_sloth": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:seal_wrath": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:sub_collar": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:warp_pact": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:blood_rapier": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:bloodwell": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:corrupted_primewell": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:crystalwell": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:diabolist_fork": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:eldritch_orb": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neovitae"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 2
+        }
+      ]
+    },
+    "forsakenmagic:ichorium_skull_axe": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:mob_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:morph_axe": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:morph_pickaxe": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:morph_shovel": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:morph_sword": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:primewell": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:reaper_of_sins": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:skull_axe": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:taint_pickaxe": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:taint_shovel": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:trophy_charge_hydra": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:trophy_charge_lich": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:trophy_charge_naga": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:trophy_charge_ur_ghast": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:staff_rod_blood": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:staff_rod_witchwood": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:wand_cap_alchemical": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alkimia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_arsonist": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_dragonsteel_fire": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:wand_cap_dragonsteel_ice": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:wand_cap_dragonsteel_lightning": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:wand_cap_fiery": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_froststeel": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_ichor": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:wand_cap_iesnium": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_knightmetal": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_luminous": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_lunatic": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_shadow": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_sinwoven": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_steeleaf": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_sunstone": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_titanite": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_utherium": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_vinteum": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_voidic": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_volucite": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_cap_zanite": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_alder": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_blood_inert": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_darkwood": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_dragonbone": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_dreadwood": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_golden_beech": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_grongle": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_hawthorn": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_infernal": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_lifedrain": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_mining": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_nebulous": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_otherworld": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_rowan": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_shadow_pine": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_skyroot": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_smogstem": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_stellar": [
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_tainted": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_thunder": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_time": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_transformation": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_twilight": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_undead": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_void_worm": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_wildwood": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_wisproot": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_witchwood": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_wither_bone": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:wand_rod_zombie": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:heart_pillar_fire": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:heart_pillar_ice": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:heart_pillar_lightning": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:heart_smelter_fire": [
+      {
+        "aspect": "thaumaturge:alkimia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:heart_smelter_ice": [
+      {
+        "aspect": "thaumaturge:alkimia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:heart_smelter_lightning": [
+      {
+        "aspect": "thaumaturge:alkimia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:moonworm_lantern": [
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:sin_censer": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:sin_log_core": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:smog_censer": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:star_block": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 10
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 5
+      }
+    ],
+    "forsakenmagic:stripped_taint_wood": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:taint_planks": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:taint_sapling": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:taint_stone": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:taint_stone_bricks": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:taint_wood": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:twilight_taint_wall": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:twilight_ward": [
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:umbral_bush": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 3
+      }
+    ],
+    "forsakenmagic:wrath_cage": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 6
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:wyrmheart_brazier_fire": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:wyrmheart_brazier_ice": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 4
+      }
+    ],
+    "forsakenmagic:wyrmheart_brazier_lightning": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      }
     ]
   }
 }

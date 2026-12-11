@@ -2,24 +2,24 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "aether_ii"
+      "modid": "undergarden"
     }
   ],
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.rod_skyroot.title",
+  "name": "research.forsakenmagic.caps_undergarden.title",
   "parents": [
     "forsakenmagic:forsakenmagic_basics",
-    "thaumaturge:rod_silverwood",
-    "thaumaturge:infusion"
+    "thaumaturge:cap_thaumium"
   ],
-  "column": 6,
-  "row": 6,
+  "column": -4,
+  "row": 10,
   "icons": [
-    "forsakenmagic:wand_rod_skyroot"
+    "forsakenmagic:wand_cap_utherium",
+    "forsakenmagic:wand_cap_froststeel"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.rod_skyroot.stage_0",
+      "text": "research.forsakenmagic.caps_undergarden.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -34,26 +34,25 @@
       ]
     },
     {
-      "text": "research.forsakenmagic.rod_skyroot.stage_1",
+      "text": "research.forsakenmagic.caps_undergarden.stage_1",
       "recipes": [
-        "forsakenmagic:infusion/wand_rod_skyroot",
-        "thaumaturge:wand/assembly/thaumaturge_gold_forsakenmagic_skyroot",
-        "thaumaturge:wand/assembly/thaumaturge_thaumium_forsakenmagic_skyroot"
+        "forsakenmagic:infusion/wand_cap_utherium",
+        "forsakenmagic:infusion/wand_cap_froststeel"
       ]
     }
   ],
   "note_aspects": [
     {
-      "aspect": "thaumaturge:aer",
+      "aspect": "thaumaturge:vitium",
       "amount": 5
     },
     {
-      "aspect": "thaumaturge:herba",
+      "aspect": "thaumaturge:perditio",
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:praecantatio",
-      "amount": 4
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
     }
   ],
   "complexity": 2
