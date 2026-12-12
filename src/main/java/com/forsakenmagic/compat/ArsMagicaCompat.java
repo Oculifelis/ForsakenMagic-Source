@@ -13,7 +13,7 @@ public final class ArsMagicaCompat {
 
     public static boolean loaded() {
         if (loaded == null) {
-            loaded = ModList.get().isLoaded(MODID);
+            loaded = FMCompat.enabled(MODID);
         }
         return loaded;
     }

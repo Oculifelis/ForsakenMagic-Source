@@ -60,10 +60,16 @@ public final class DisarmEffect extends AbstractEffectBehavior {
         if (held.isEmpty() || ctx.random().nextFloat() >= chance + perPower * power) {
             return;
         }
-        victim.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        ItemEntity dropped = new ItemEntity(ctx.level(), victim.getX(), victim.getEyeY() - 0.3, victim.getZ(), held);
+        ItemEntity dropped = new ItemEntity(ctx.level(), victim.getX(), victim.getEyeY() - 0.3, victim.getZ(), held.copy());
         dropped.setPickUpDelay(pickupDelay);
-        ctx.level().addFreshEntity(dropped);
+        if (!ctx.level().addFreshEntity(dropped)) {
+            return;
+        }
+        if (victim.getMainHandItem() != held) {
+            dropped.discard();
+            return;
+        }
+        victim.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         FMSpell.play(ctx, sound, victim.position(), 0.9F, 1.1F);
     }
 }

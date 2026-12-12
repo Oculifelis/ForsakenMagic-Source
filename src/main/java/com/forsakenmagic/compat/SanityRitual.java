@@ -34,6 +34,9 @@ public class SanityRitual extends Ritual {
 
     @Override
     public void performRitual(IMasterRitualStone stone) {
+        if (!NeoVitaeCompat.loaded()) {
+            return;
+        }
         RitualHelper.RitualContext ctx = RitualHelper.createContext(stone);
         if (ctx == null) {
             return;

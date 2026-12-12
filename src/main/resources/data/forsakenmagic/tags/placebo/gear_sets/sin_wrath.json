@@ -1,5 +1,8 @@
 {
   "values": [
-    "forsakenmagic:sin/wrath"
+    {
+      "id": "forsakenmagic:sin/wrath",
+      "required": false
+    }
   ]
 }

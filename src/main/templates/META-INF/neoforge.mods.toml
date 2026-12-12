@@ -45,6 +45,13 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
     ordering="NONE"
     side="BOTH"
 [[dependencies.${mod_id}]]
+    modId="forbidden"
+    type="incompatible"
+    reason="Forsaken Magic replaces the older Forbidden Magic port; remove the forbidden jar."
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
     modId="neovitae"
     type="optional"
     versionRange="[0,)"
@@ -215,3 +222,6 @@ config="forsakenmagic.foci.mixins.json"
 # Sin Censer bonuses at the infusion matrix. Not required: a changed Thaumaturge only turns them off.
 [[mixins]]
 config="forsakenmagic.censer.mixins.json"
+
+[[mixins]]
+config="forsakenmagic.spellcasting.mixins.json"

@@ -52,17 +52,27 @@ public class MoonwormLanternItem extends Item {
             Vec3 p = eye.add(look.scale(d));
             level.sendParticles(ParticleTypes.GLOW, p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
         }
-        java.util.List<BlockPos> found = new java.util.ArrayList<>();
+        if (cap == 0) {
+            return;
+        }
+        var closest = java.util.Comparator.comparingDouble((BlockPos pos) -> pos.distToCenterSqr(eye));
+        var found = new java.util.PriorityQueue<BlockPos>(closest.reversed());
         BlockPos origin = BlockPos.containing(eye);
         for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-range, -range, -range), origin.offset(range, range, range))) {
-            Vec3 to = Vec3.atCenterOf(pos).subtract(eye);
-            double len = to.length();
-            if (len <= range && to.dot(look) >= cos * len && level.getBlockState(pos).is(REVEALS)) {
+            double distance = pos.distToCenterSqr(eye);
+            if (distance > range * range || (found.size() == cap && distance >= found.peek().distToCenterSqr(eye))) {
+                continue;
+            }
+            double dot = (pos.getX() + 0.5 - eye.x) * look.x + (pos.getY() + 0.5 - eye.y) * look.y
+                    + (pos.getZ() + 0.5 - eye.z) * look.z;
+            if (dot >= cos * Math.sqrt(distance) && level.isLoaded(pos) && level.getBlockState(pos).is(REVEALS)) {
+                if (found.size() == cap) {
+                    found.poll();
+                }
                 found.add(pos.immutable());
             }
         }
-        found.sort(java.util.Comparator.comparingDouble(pos -> pos.distToCenterSqr(eye)));
-        for (BlockPos pos : found.subList(0, Math.min(cap, found.size()))) {
+        for (BlockPos pos : found.stream().sorted(closest).toList()) {
             level.sendParticles(ParticleTypes.GLOW, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.35, 0.35, 0.35, 0.0);
         }
     }

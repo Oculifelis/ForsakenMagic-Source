@@ -49,7 +49,12 @@ public final class GluttonySeal extends FeedSeal {
             if (food == null || !p.getFoodData().needsFood()) {
                 return false;
             }
-            p.getFoodData().eat(food);
+            ItemStack remainder = stack.finishUsingItem(level, p);
+            // Creative consumption can return the original food, which the golem already supplied.
+            if (!remainder.isEmpty() && !ItemStack.isSameItemSameComponents(remainder, stack)
+                    && !p.getInventory().add(remainder)) {
+                p.drop(remainder, false);
+            }
             return true;
         }
         if (target instanceof Animal a && a.isBaby() && a.isFood(stack)) {

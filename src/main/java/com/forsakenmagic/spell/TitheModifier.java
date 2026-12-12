@@ -51,6 +51,9 @@ public final class TitheModifier extends AbstractModifierBehavior {
     @Override
     protected SpellState modify(CastContext ctx, SpellState state) {
         LivingEntity caster = ctx.caster();
+        if (caster == null) {
+            return state;
+        }
         int level = Math.max(1, ctx.setting("level"));
         int pieces = 0;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
@@ -59,10 +62,9 @@ public final class TitheModifier extends AbstractModifierBehavior {
             }
         }
         float cost = healthPerLevel * level * Math.max(minFraction, 1 - discount * pieces);
-        if (caster.getHealth() <= cost + 1) {
+        if (!BloodPriceModifier.payHealth(caster, cost)) {
             return state;
         }
-        caster.hurtServer(ctx.level(), ctx.level().damageSources().magic(), cost);
         return state.multiply(SpellStats.POWER, 1 + powerPerLevel * level);
     }
 }

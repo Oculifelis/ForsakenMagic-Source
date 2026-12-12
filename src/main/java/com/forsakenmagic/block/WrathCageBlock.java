@@ -75,7 +75,7 @@ public class WrathCageBlock extends BaseEntityBlock {
                 return InteractionResult.FAIL;
             }
             if (!level.isClientSide()) {
-                player.setItemInHand(hand, cage.swapMob(type.get(), MobCrystalItem.isTainted(stack)));
+                player.setItemInHand(hand, cage.swapMob(type.get(), MobCrystalItem.isTainted(stack), stack));
                 level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 0.6F);
                 player.sendOverlayMessage(cage.status());
             }

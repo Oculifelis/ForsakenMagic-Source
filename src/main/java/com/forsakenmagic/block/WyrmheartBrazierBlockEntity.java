@@ -44,7 +44,21 @@ public class WyrmheartBrazierBlockEntity extends BlockEntity {
         if (be.fuel <= 0) {
             return;
         }
+        HeartElement element = be.element();
         if (--be.visTimer <= 0) {
+            boolean connected = false;
+            for (Direction direction : Direction.values()) {
+                if (IafForge.canPush(level, pos.relative(direction), element)) {
+                    connected = true;
+                    break;
+                }
+            }
+            if (!connected) {
+                be.visTimer = 20;
+                be.fed = false;
+                be.setChanged();
+                return;
+            }
             be.visTimer = Math.max(20, (int) FMTuning.get("wyrmheart_brazier.vis_interval"));
             float want = (float) FMTuning.get("wyrmheart_brazier.vis_drain");
             be.fed = want <= 0 || AuraHelper.drainVis(level, pos, want, false) >= want * 0.5F;
@@ -53,7 +67,6 @@ public class WyrmheartBrazierBlockEntity extends BlockEntity {
         if (!be.fed) {
             return;
         }
-        HeartElement element = be.element();
         double power = FMTuning.get("wyrmheart_brazier.forge_power");
         boolean breathed = false;
         for (Direction d : Direction.values()) {

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "forsakenmagic:boots_wrath",
+    "forsakenmagic:boots_envy",
+    "forsakenmagic:boots_gluttony",
+    "forsakenmagic:boots_greed",
+    "forsakenmagic:boots_lust",
+    "forsakenmagic:boots_pride",
+    "forsakenmagic:boots_sloth"
+  ]
+}

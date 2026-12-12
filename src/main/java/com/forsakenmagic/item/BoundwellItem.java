@@ -39,8 +39,7 @@ public class BoundwellItem extends Item {
         }
         if (player instanceof ServerPlayer sp) {
             if (!sp.getAbilities().instabuild) {
-                NeoVitaeCompat.syphonAndDamage(sp, (int) FMTuning.get("boundwell.lp"));
-                if (!sp.isAlive()) {
+                if (!NeoVitaeCompat.syphonAndDamage(sp, (int) FMTuning.get("boundwell.lp"))) {
                     return InteractionResult.SUCCESS;
                 }
             }

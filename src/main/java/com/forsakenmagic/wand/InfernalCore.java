@@ -28,12 +28,13 @@ public final class InfernalCore implements IWandRodOnUpdate {
                 int ceiling = (int) (max * FMTuning.get("infernal_core.nether_fill"));
                 for (ResourceKey<IAspect> primal : rules.aspects()) {
                     if (primal != primary && WandVisHelper.storedIn(wand, primal) < ceiling) {
-                        WandVisHelper.topUp(wand, primal, 1, true);
+                        WandVisHelper.topUpCentivis(wand, primal, Math.min(100, ceiling - WandVisHelper.storedIn(wand, primal)), true);
                     }
                 }
             }
-            if (primary != null && WandVisHelper.storedIn(wand, primary) < (int) (max * FMTuning.get("infernal_core.ignis_fill"))) {
-                WandVisHelper.topUp(wand, primary, 1, true);
+            int primaryCeiling = (int) (max * FMTuning.get("infernal_core.ignis_fill"));
+            if (primary != null && WandVisHelper.storedIn(wand, primary) < primaryCeiling) {
+                WandVisHelper.topUpCentivis(wand, primary, Math.min(100, primaryCeiling - WandVisHelper.storedIn(wand, primary)), true);
             }
         }
         if (FMTuning.get("infernal_core.ward") > 0) {

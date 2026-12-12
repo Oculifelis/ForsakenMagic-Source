@@ -1,7 +1,7 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
+      "type": "forsakenmagic:compat",
       "modid": "neovitae"
     }
   ],
@@ -24,9 +24,9 @@
       "amount": 64
     }
   ],
-  "catalyst": "neovitae:blood_orb_transcendent",
+  "catalyst": "thaumaturge:primordial_pearl",
   "components": [
-    "thaumaturge:primordial_pearl",
+    "neovitae:blood_orb_transcendent",
     "thaumaturge:eldritch_eye",
     "thaumaturge:salis_mundus",
     "thaumaturge:ingot_void",

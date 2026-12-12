@@ -37,7 +37,7 @@ public final class OtherworldCore implements IWandRodOnUpdate {
                 * FMTuning.get(iesnium ? "otherworld_core.iesnium_fill" : "otherworld_core.fill"));
         for (ResourceKey<IAspect> primal : PartRules.rod(wand).aspects()) {
             if (WandVisHelper.storedIn(wand, primal) < ceiling) {
-                WandVisHelper.topUp(wand, primal, 1, true);
+                WandVisHelper.topUpCentivis(wand, primal, Math.min(100, ceiling - WandVisHelper.storedIn(wand, primal)), true);
             }
         }
     }

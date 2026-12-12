@@ -1,5 +1,7 @@
 package com.forsakenmagic.compat.forbiddenarcanus;
 
+import com.forsakenmagic.compat.FMCompat;
+
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +31,7 @@ public final class DarkstonePedestals {
             if (list == null) {
                 return false;
             }
-            l = loaded = list.isLoaded(MODID);
+            l = loaded = list.isLoaded(MODID) && FMCompat.on(MODID);
         }
         return l;
     }

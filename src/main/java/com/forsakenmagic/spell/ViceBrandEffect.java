@@ -71,6 +71,8 @@ public final class ViceBrandEffect extends AbstractEffectBehavior {
     private static final Map<LivingEntity, Brand> BRANDS = new WeakHashMap<>();
     private static final Map<UUID, WeakReference<LivingEntity>> LAST = new HashMap<>();
 
+    private static long nextCleanup;
+
     private final int seconds;
     private final int perPower;
     private final int maxSeconds;
@@ -121,6 +123,26 @@ public final class ViceBrandEffect extends AbstractEffectBehavior {
         }
         ctx.level().sendParticles(ParticleTypes.WITCH, victim.getX(), victim.getY(0.6), victim.getZ(), 12, 0.3, 0.4, 0.3, 0.05);
         FMSpell.play(ctx, sound, victim.position(), 0.8F, 0.8F);
+    }
+
+    static void clean(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        long now = event.getServer().overworld().getGameTime();
+        if (now < nextCleanup) {
+            return;
+        }
+        nextCleanup = now + 200;
+        LAST.entrySet().removeIf(entry -> {
+            LivingEntity host = entry.getValue().get();
+            Brand brand = host == null ? null : BRANDS.get(host);
+            return brand == null || !host.isAlive() || brand.until() < host.level().getGameTime()
+                    || !brand.caster().equals(entry.getKey());
+        });
+    }
+
+    static void clear(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        LAST.clear();
+        BRANDS.clear();
+        nextCleanup = 0;
     }
 
     /** The creature this caster branded last, while the brand holds, it lives in this level and is within {@code range}. */

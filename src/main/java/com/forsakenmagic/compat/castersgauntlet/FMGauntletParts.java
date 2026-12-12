@@ -48,7 +48,9 @@ final class FMGauntletParts {
     static void register(IEventBus modBus) {
         RODS.register(modBus);
         ITEMS.register(modBus);
-        modBus.addListener(FMGauntletParts::fillTab);
+        if (com.forsakenmagic.compat.FMCompat.enabled(GauntletCompat.CG)) {
+            modBus.addListener(FMGauntletParts::fillTab);
+        }
     }
 
     private static void fillTab(BuildCreativeModeTabContentsEvent event) {

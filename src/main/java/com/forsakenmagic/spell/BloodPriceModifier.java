@@ -9,27 +9,19 @@ import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
  * Blood Price: part of the spell's vis cost is paid in health. Each level of the part takes {@code vis_per_level} of the
  * vis cost away (never more than all of it), costs {@code health_per_level} health and makes the whole spell
- * {@code power_per_level} stronger. The price is settled when the cast starts, so the cut shows in the vis the wand
- * pays; the health is taken once the spell has really been cast. A caster too weak to pay casts the spell unchanged.
+ * {@code power_per_level} stronger. Health is reserved before the wand pays vis and restored if the wand refuses the cast. A caster too weak to pay casts the spell unchanged.
  */
 public final class BloodPriceModifier extends AbstractModifierBehavior {
     public static final MapCodec<BloodPriceModifier> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.floatRange(0, 40).optionalFieldOf("health_per_level", 2.0F).forGetter(e -> e.healthPerLevel),
             Codec.floatRange(0, 1).optionalFieldOf("vis_per_level", 0.2F).forGetter(e -> e.visPerLevel),
             Codec.floatRange(0, 10).optionalFieldOf("power_per_level", 0.35F).forGetter(e -> e.powerPerLevel)).apply(i, BloodPriceModifier::new));
-
-    private record Pending(Object spell, float health) {
-    }
-
-    private static final Map<LivingEntity, Pending> PENDING = new WeakHashMap<>();
 
     private final float healthPerLevel;
     private final float visPerLevel;
@@ -46,18 +38,17 @@ public final class BloodPriceModifier extends AbstractModifierBehavior {
         return FMSpellBehaviors.BLOOD_PRICE.get();
     }
 
-    /** The price is settled in {@link #onPre}; the spell itself passes through unchanged. */
+    /** The price is settled in {@link #reserve}; the spell itself passes through unchanged. */
     @Override
     protected SpellState modify(CastContext ctx, SpellState state) {
         return state;
     }
 
-    static void onPre(SpellCastEvent.Pre event) {
+    public static float reserve(SpellCastEvent.Pre event) {
         LivingEntity caster = event.caster();
-        if (!(caster.level() instanceof ServerLevel level)) {
-            return;
+        if (event.isCanceled() || !(caster.level() instanceof ServerLevel level)) {
+            return 0;
         }
-        PENDING.remove(caster);
         float health = 0;
         float visCut = 0;
         float powerUp = 0;
@@ -69,19 +60,21 @@ public final class BloodPriceModifier extends AbstractModifierBehavior {
                 powerUp += price.powerPerLevel * lvl;
             }
         }
-        if (health <= 0 || caster.getHealth() <= health + 1) {
-            return;
+        if (!payHealth(caster, health)) {
+            return 0;
         }
         event.setVisCost(event.visCost() * Math.max(0, 1 - Math.min(1, visCut)));
         event.setPower(event.power() * (1 + powerUp));
-        PENDING.put(caster, new Pending(event.spell(), health));
+        return health;
     }
 
-    static void onPost(SpellCastEvent.Post event) {
-        LivingEntity caster = event.caster();
-        Pending pending = PENDING.remove(caster);
-        if (pending != null && pending.spell() == event.spell() && caster.level() instanceof ServerLevel level) {
-            caster.hurtServer(level, level.damageSources().magic(), pending.health());
+    /** Health spent as a reagent has a one-health-point floor and is separate from combat damage. */
+    static boolean payHealth(LivingEntity caster, float amount) {
+        float health = caster.getHealth();
+        if (!caster.isAlive() || amount <= 0 || health <= amount + 1 || health - amount == health) {
+            return false;
         }
+        caster.setHealth(health - amount);
+        return true;
     }
 }

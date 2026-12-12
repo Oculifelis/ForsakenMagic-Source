@@ -4,6 +4,11 @@
       {
         "texture": "forsakenmagic:robe_sloth"
       }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "forsakenmagic:robe_sloth"
+      }
     ]
   }
 }

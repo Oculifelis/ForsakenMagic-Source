@@ -431,7 +431,7 @@
     "occultism:afrit_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -457,7 +457,7 @@
     "occultism:marid_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -479,7 +479,7 @@
     "occultism:cruelty_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -501,7 +501,7 @@
     "occultism:otherworld_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -523,7 +523,7 @@
     "occultism:demons_dream_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -545,7 +545,7 @@
     "occultism:datura": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -567,7 +567,7 @@
     "occultism:iesnium_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -589,7 +589,7 @@
     "occultism:raw_iesnium": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -611,7 +611,7 @@
     "occultism:iesnium_nugget": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -625,7 +625,7 @@
     "occultism:iesnium_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -647,7 +647,7 @@
     "occultism:spirit_attuned_gem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -669,7 +669,7 @@
     "occultism:soul_gem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -691,7 +691,7 @@
     "occultism:soul_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -709,7 +709,7 @@
     "occultism:trinity_gem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -735,7 +735,7 @@
     "occultism:otherworld_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -753,7 +753,7 @@
     "occultism:otherworld_sapling": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -775,7 +775,7 @@
     "occultism:otherworld_ashes": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -793,7 +793,7 @@
     "occultism:otherstone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -811,7 +811,7 @@
     "occultism:demonic_meat": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -833,7 +833,7 @@
     "occultism:purified_ink": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -851,7 +851,7 @@
     "occultism:book_of_binding_empty": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -869,7 +869,7 @@
     "occultism:witherite_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -891,7 +891,7 @@
     "occultism:dragonyst_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "occultism"
         }
       ],
@@ -909,7 +909,7 @@
     "witchery:demon_heart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -931,7 +931,7 @@
     "witchery:infernal_animus": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -953,7 +953,7 @@
     "witchery:demons_blood": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -975,7 +975,7 @@
     "witchery:refined_evil": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -997,7 +997,7 @@
     "witchery:demonic_contract": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1019,7 +1019,7 @@
     "witchery:infernal_chalk": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1041,7 +1041,7 @@
     "witchery:attuned_stone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1063,7 +1063,7 @@
     "witchery:tear_of_the_goddess": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1085,7 +1085,7 @@
     "witchery:spectral_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1103,7 +1103,7 @@
     "witchery:condensed_fear": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1121,7 +1121,7 @@
     "witchery:mandrake_root": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1143,7 +1143,7 @@
     "witchery:wolfsbane": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1165,7 +1165,7 @@
     "witchery:belladonna_flower": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1183,7 +1183,7 @@
     "witchery:garlic": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1205,7 +1205,7 @@
     "witchery:rowan_berries": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1227,7 +1227,7 @@
     "witchery:wood_ash": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1245,7 +1245,7 @@
     "witchery:wool_of_bat": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1263,7 +1263,7 @@
     "witchery:toe_of_frog": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1281,7 +1281,7 @@
     "witchery:tongue_of_dog": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1299,7 +1299,7 @@
     "witchery:owlets_wing": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1317,7 +1317,7 @@
     "witchery:koboldite_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "witchery"
         }
       ],
@@ -1335,7 +1335,7 @@
     "thaumaturgictinkerer:shard_nether": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "thaumaturgictinkerer"
         }
       ],
@@ -1361,7 +1361,7 @@
     "thaumaturgictinkerer:shard_end": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "thaumaturgictinkerer"
         }
       ],
@@ -1383,7 +1383,7 @@
     "evilcraft:dark_gem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1405,7 +1405,7 @@
     "evilcraft:dark_power_gem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1427,7 +1427,7 @@
     "evilcraft:dark_stick": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1445,7 +1445,7 @@
     "evilcraft:hardened_blood_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1463,7 +1463,7 @@
     "evilcraft:condensed_blood": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1481,7 +1481,7 @@
     "evilcraft:werewolf_bone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1503,7 +1503,7 @@
     "evilcraft:werewolf_fur": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1521,7 +1521,7 @@
     "evilcraft:flesh_werewolf": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1543,7 +1543,7 @@
     "evilcraft:flesh_humanoid": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1561,7 +1561,7 @@
     "evilcraft:vengeance_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1583,7 +1583,7 @@
     "evilcraft:vengeance_essence_materialized": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1609,7 +1609,7 @@
     "evilcraft:corrupted_tear": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1631,7 +1631,7 @@
     "evilcraft:ender_tear": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1649,7 +1649,7 @@
     "evilcraft:poison_sac": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1667,7 +1667,7 @@
     "evilcraft:dull_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1685,7 +1685,7 @@
     "evilcraft:burning_gem_stone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1707,7 +1707,7 @@
     "evilcraft:garmonbozia": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1733,7 +1733,7 @@
     "evilcraft:origins_of_darkness": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1751,7 +1751,7 @@
     "evilcraft:undead_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "evilcraft"
         }
       ],
@@ -1773,7 +1773,7 @@
     "aerialhell:volucite_vibrant": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1795,7 +1795,7 @@
     "aerialhell:raw_volucite": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1817,7 +1817,7 @@
     "aerialhell:overheated_volucite": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1839,7 +1839,7 @@
     "aerialhell:ruby": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1857,7 +1857,7 @@
     "aerialhell:raw_ruby": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1879,7 +1879,7 @@
     "aerialhell:overheated_ruby": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1901,7 +1901,7 @@
     "aerialhell:azurite_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1923,7 +1923,7 @@
     "aerialhell:raw_azurite_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1941,7 +1941,7 @@
     "aerialhell:fluorite": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1959,7 +1959,7 @@
     "aerialhell:smoky_quartz": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1977,7 +1977,7 @@
     "aerialhell:crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -1991,7 +1991,7 @@
     "aerialhell:magmatic_gel": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2013,7 +2013,7 @@
     "aerialhell:obsidian_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2035,7 +2035,7 @@
     "aerialhell:arsonist_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2057,7 +2057,7 @@
     "aerialhell:lunatic_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2079,7 +2079,7 @@
     "aerialhell:shadow_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2097,7 +2097,7 @@
     "aerialhell:shadow_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2115,7 +2115,7 @@
     "aerialhell:cursed_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2137,7 +2137,7 @@
     "aerialhell:phoenix_feather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2159,7 +2159,7 @@
     "aerialhell:sky_cactus_fiber": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2177,7 +2177,7 @@
     "aerialhell:aerial_berry": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2195,7 +2195,7 @@
     "aerialhell:phantom_meat": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2213,7 +2213,7 @@
     "aerialhell:venomous_snake_skin": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2235,7 +2235,7 @@
     "aerialhell:rotten_leather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2253,7 +2253,7 @@
     "aerialhell:golden_nether_meat_piece": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2275,7 +2275,7 @@
     "aerialhell:mud_bone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2293,7 +2293,7 @@
     "aerialhell:white_solid_ether_fragment": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2311,7 +2311,7 @@
     "aerialhell:stellar_jungle_tree_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2329,7 +2329,7 @@
     "aerialhell:shadow_pine_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2347,7 +2347,7 @@
     "aerialhell:stellar_stone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aerialhell"
         }
       ],
@@ -2365,7 +2365,7 @@
     "undergarden:cloggrum_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2383,7 +2383,7 @@
     "undergarden:raw_cloggrum": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2401,7 +2401,7 @@
     "undergarden:froststeel_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2419,7 +2419,7 @@
     "undergarden:raw_froststeel": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2437,7 +2437,7 @@
     "undergarden:utherium_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2459,7 +2459,7 @@
     "undergarden:utheric_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2477,7 +2477,7 @@
     "undergarden:regalium_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2499,7 +2499,7 @@
     "undergarden:forgotten_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2521,7 +2521,7 @@
     "undergarden:rogdorium": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2543,7 +2543,7 @@
     "undergarden:catalyst": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2565,7 +2565,7 @@
     "undergarden:ditchbulb_paste": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2583,7 +2583,7 @@
     "undergarden:glitterkelp": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2605,7 +2605,7 @@
     "undergarden:blood_globule": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2623,7 +2623,7 @@
     "undergarden:goo_ball": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2641,7 +2641,7 @@
     "undergarden:brute_tusk": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2659,7 +2659,7 @@
     "undergarden:raw_gloomper_leg": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2677,7 +2677,7 @@
     "undergarden:raw_dweller_meat": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2695,7 +2695,7 @@
     "undergarden:twistytwig": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2713,7 +2713,7 @@
     "undergarden:underbeans": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2731,7 +2731,7 @@
     "undergarden:blisterberry": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2749,7 +2749,7 @@
     "undergarden:gloomgourd": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2767,7 +2767,7 @@
     "undergarden:shimmerweed": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2785,7 +2785,7 @@
     "undergarden:grongle_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2803,7 +2803,7 @@
     "undergarden:smogstem_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2821,7 +2821,7 @@
     "undergarden:wigglewood_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2839,7 +2839,7 @@
     "undergarden:ancient_root": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2857,7 +2857,7 @@
     "undergarden:depthrock": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2871,7 +2871,7 @@
     "undergarden:shiverstone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2889,7 +2889,7 @@
     "undergarden:tremblecrust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2907,7 +2907,7 @@
     "undergarden:denizen_mask": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "undergarden"
         }
       ],
@@ -2929,7 +2929,7 @@
     "voidscape:voidic_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -2951,7 +2951,7 @@
     "voidscape:ichor": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -2973,7 +2973,7 @@
     "voidscape:ichor_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -2995,7 +2995,7 @@
     "voidscape:astral_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3017,7 +3017,7 @@
     "voidscape:astral_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3039,7 +3039,7 @@
     "voidscape:astral_shards": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3057,7 +3057,7 @@
     "voidscape:ethereal_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3079,7 +3079,7 @@
     "voidscape:ethereal_fruit_void": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3097,7 +3097,7 @@
     "voidscape:titanite_chunk": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3115,7 +3115,7 @@
     "voidscape:titanite_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3133,7 +3133,7 @@
     "voidscape:tendril": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3151,7 +3151,7 @@
     "voidscape:flesh_chunk": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3169,7 +3169,7 @@
     "voidscape:strange_pearl": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3187,7 +3187,7 @@
     "voidscape:shroud_thread": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3209,7 +3209,7 @@
     "voidscape:charred_bone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3227,7 +3227,7 @@
     "voidscape:null_black": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3245,7 +3245,7 @@
     "voidscape:null_white": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3263,7 +3263,7 @@
     "voidscape:thunder_wart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3281,7 +3281,7 @@
     "voidscape:thunder_stem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3303,7 +3303,7 @@
     "voidscape:ethereal_spider_fang": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3325,7 +3325,7 @@
     "voidscape:antirock": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "voidscape"
         }
       ],
@@ -3343,7 +3343,7 @@
     "rootsclassic:oak_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3361,7 +3361,7 @@
     "rootsclassic:birch_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3379,7 +3379,7 @@
     "rootsclassic:spruce_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3397,7 +3397,7 @@
     "rootsclassic:jungle_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3415,7 +3415,7 @@
     "rootsclassic:acacia_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3433,7 +3433,7 @@
     "rootsclassic:dark_oak_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3451,7 +3451,7 @@
     "rootsclassic:mangrove_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3469,7 +3469,7 @@
     "rootsclassic:cherry_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3487,7 +3487,7 @@
     "rootsclassic:pale_oak_bark": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3505,7 +3505,7 @@
     "rootsclassic:old_root": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3527,7 +3527,7 @@
     "rootsclassic:verdant_sprig": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3549,7 +3549,7 @@
     "rootsclassic:infernal_bulb": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3571,7 +3571,7 @@
     "rootsclassic:dragons_eye": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3593,7 +3593,7 @@
     "rootsclassic:midnight_bloom": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3611,7 +3611,7 @@
     "rootsclassic:flare_orchid": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3629,7 +3629,7 @@
     "rootsclassic:radiant_daisy": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3647,7 +3647,7 @@
     "rootsclassic:nightshade": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3669,7 +3669,7 @@
     "rootsclassic:blackcurrant": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3687,7 +3687,7 @@
     "rootsclassic:redcurrant": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3705,7 +3705,7 @@
     "rootsclassic:whitecurrant": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3723,7 +3723,7 @@
     "rootsclassic:elderberry": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3745,7 +3745,7 @@
     "rootsclassic:growth_powder": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3763,7 +3763,7 @@
     "rootsclassic:mutating_powder": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3781,7 +3781,7 @@
     "rootsclassic:spell_powder": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3799,7 +3799,7 @@
     "rootsclassic:healing_poultice": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3817,7 +3817,7 @@
     "rootsclassic:runic_focus": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3839,7 +3839,7 @@
     "rootsclassic:charged_runic_focus": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3861,7 +3861,7 @@
     "rootsclassic:runic_tablet": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "rootsclassic"
         }
       ],
@@ -3883,7 +3883,7 @@
     "alexsmobs:ambergris": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -3905,7 +3905,7 @@
     "alexsmobs:bear_fur": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -3923,7 +3923,7 @@
     "alexsmobs:bison_fur": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -3941,7 +3941,7 @@
     "alexsmobs:blood_sac": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -3959,7 +3959,7 @@
     "alexsmobs:bone_serpent_tooth": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -3981,7 +3981,7 @@
     "alexsmobs:cachalot_whale_tooth": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4003,7 +4003,7 @@
     "alexsmobs:centipede_leg": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4021,7 +4021,7 @@
     "alexsmobs:cockroach_wing_fragment": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4039,7 +4039,7 @@
     "alexsmobs:crocodile_scute": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4057,7 +4057,7 @@
     "alexsmobs:dropbear_claw": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4079,7 +4079,7 @@
     "alexsmobs:emu_feather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4093,7 +4093,7 @@
     "alexsmobs:emu_egg": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4111,7 +4111,7 @@
     "alexsmobs:ender_residue": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4129,7 +4129,7 @@
     "alexsmobs:fish_oil": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4147,7 +4147,7 @@
     "alexsmobs:froststalker_horn": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4165,7 +4165,7 @@
     "alexsmobs:gazelle_horn": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4183,7 +4183,7 @@
     "alexsmobs:gongylidia": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4201,7 +4201,7 @@
     "alexsmobs:guster_eye": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4219,7 +4219,7 @@
     "alexsmobs:hemolymph_sac": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4237,7 +4237,7 @@
     "alexsmobs:kangaroo_hide": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4255,7 +4255,7 @@
     "alexsmobs:komodo_spit": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4273,7 +4273,7 @@
     "alexsmobs:lost_tentacle": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4295,7 +4295,7 @@
     "alexsmobs:maggot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4317,7 +4317,7 @@
     "alexsmobs:mimicream": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4335,7 +4335,7 @@
     "alexsmobs:moose_antler": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4353,7 +4353,7 @@
     "alexsmobs:mosquito_proboscis": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4375,7 +4375,7 @@
     "alexsmobs:mysterious_worm": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4397,7 +4397,7 @@
     "alexsmobs:pocket_sand": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4415,7 +4415,7 @@
     "alexsmobs:rainbow_jelly": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4433,7 +4433,7 @@
     "alexsmobs:rattlesnake_rattle": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4451,7 +4451,7 @@
     "alexsmobs:roadrunner_feather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4469,7 +4469,7 @@
     "alexsmobs:rocky_shell": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4487,7 +4487,7 @@
     "alexsmobs:serrated_shark_tooth": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4509,7 +4509,7 @@
     "alexsmobs:shark_tooth": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4531,7 +4531,7 @@
     "alexsmobs:shed_snake_skin": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4549,7 +4549,7 @@
     "alexsmobs:skreecher_soul": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4567,7 +4567,7 @@
     "alexsmobs:soul_heart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4589,7 +4589,7 @@
     "alexsmobs:spiked_scute": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4607,7 +4607,7 @@
     "alexsmobs:straddlite": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4629,7 +4629,7 @@
     "alexsmobs:tarantula_hawk_wing_fragment": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4647,7 +4647,7 @@
     "alexsmobs:void_worm_beak": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4669,7 +4669,7 @@
     "alexsmobs:void_worm_eye": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4691,7 +4691,7 @@
     "alexsmobs:void_worm_mandible": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4713,7 +4713,7 @@
     "alexsmobs:warped_muscle": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4735,7 +4735,7 @@
     "alexsmobs:elastic_tendon": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4753,7 +4753,7 @@
     "alexsmobs:capsid": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4771,7 +4771,7 @@
     "alexsmobs:fish_bones": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4789,7 +4789,7 @@
     "alexsmobs:acacia_blossom": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4807,7 +4807,7 @@
     "alexsmobs:banana": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4825,7 +4825,7 @@
     "alexsmobs:cosmic_cod": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "alexsmobs"
         }
       ],
@@ -4847,7 +4847,7 @@
     "conjurer_illager:conjurer_hat": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "conjurer_illager"
         }
       ],
@@ -4869,7 +4869,7 @@
     "conjurer_illager:throwing_card": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "conjurer_illager"
         }
       ],
@@ -4887,7 +4887,7 @@
     "aether_ii:ambrosium_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -4909,7 +4909,7 @@
     "aether_ii:zanite_gemstone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -4927,7 +4927,7 @@
     "aether_ii:inert_gravitite": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -4949,7 +4949,7 @@
     "aether_ii:gravitite_plate": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -4971,7 +4971,7 @@
     "aether_ii:inert_arkenium": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -4989,7 +4989,7 @@
     "aether_ii:arkenium_plate": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5007,7 +5007,7 @@
     "aether_ii:golden_amber": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5029,7 +5029,7 @@
     "aether_ii:glint_gemstone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5047,7 +5047,7 @@
     "aether_ii:corrobonite_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5065,7 +5065,7 @@
     "aether_ii:swet_gel": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5083,7 +5083,7 @@
     "aether_ii:swet_jelly": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5101,7 +5101,7 @@
     "aether_ii:aechor_petal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5119,7 +5119,7 @@
     "aether_ii:cockatrice_feather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5137,7 +5137,7 @@
     "aether_ii:moa_feather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5151,7 +5151,7 @@
     "aether_ii:moa_egg": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5169,7 +5169,7 @@
     "aether_ii:blueberry": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5187,7 +5187,7 @@
     "aether_ii:orange": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5205,7 +5205,7 @@
     "aether_ii:wyndberry": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5223,7 +5223,7 @@
     "aether_ii:enchanted_blueberry": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5241,7 +5241,7 @@
     "aether_ii:skyroot_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5259,7 +5259,7 @@
     "aether_ii:holystone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5277,7 +5277,7 @@
     "aether_ii:quicksoil": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5295,7 +5295,7 @@
     "aether_ii:icestone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5313,7 +5313,7 @@
     "aether_ii:cloudwool": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5331,7 +5331,7 @@
     "aether_ii:valkyrie_sprout": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5353,7 +5353,7 @@
     "aether_ii:neptune_scale": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5371,7 +5371,7 @@
     "aether_ii:beast_pelt": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5389,7 +5389,7 @@
     "aether_ii:irradiated_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5407,7 +5407,7 @@
     "aether_ii:zephyr_husk": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "aether_ii"
         }
       ],
@@ -5425,7 +5425,7 @@
     "betternether:cincinnasite_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5447,7 +5447,7 @@
     "betternether:cincinnasite": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5465,7 +5465,7 @@
     "betternether:nether_ruby": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5487,7 +5487,7 @@
     "betternether:black_apple": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5509,7 +5509,7 @@
     "betternether:agave_leaf": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5527,7 +5527,7 @@
     "betternether:glowstone_pile": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5545,7 +5545,7 @@
     "betternether:lapis_pile": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5563,7 +5563,7 @@
     "betternether:rubeus_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5585,7 +5585,7 @@
     "betternether:stalagnate_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5603,7 +5603,7 @@
     "betternether:anchor_tree_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5621,7 +5621,7 @@
     "betternether:willow_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5639,7 +5639,7 @@
     "betternether:herbal_medicine": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5657,7 +5657,7 @@
     "betternether:agave_medicine": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betternether"
         }
       ],
@@ -5675,7 +5675,7 @@
     "betterend:terminite_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5697,7 +5697,7 @@
     "betterend:terminite_nugget": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5711,7 +5711,7 @@
     "betterend:thallasium_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5729,7 +5729,7 @@
     "betterend:thallasium_nugget": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5743,7 +5743,7 @@
     "betterend:thallasium_raw": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5761,7 +5761,7 @@
     "betterend:aeternium_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5783,7 +5783,7 @@
     "betterend:eternal_crystal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5805,7 +5805,7 @@
     "betterend:ender_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5823,7 +5823,7 @@
     "betterend:ender_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5841,7 +5841,7 @@
     "betterend:crystal_shards": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5859,7 +5859,7 @@
     "betterend:amber_gem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5877,7 +5877,7 @@
     "betterend:raw_amber": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5895,7 +5895,7 @@
     "betterend:crystalline_sulphur": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5913,7 +5913,7 @@
     "betterend:enchanted_membrane": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5931,7 +5931,7 @@
     "betterend:enchanted_petal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5949,7 +5949,7 @@
     "betterend:silk_fiber": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5963,7 +5963,7 @@
     "betterend:gelatine": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5981,7 +5981,7 @@
     "betterend:glowing_bulb": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -5999,7 +5999,7 @@
     "betterend:hydralux_petal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -6021,7 +6021,7 @@
     "betterend:end_fish_raw": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -6043,7 +6043,7 @@
     "betterend:jellyshroom_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -6065,7 +6065,7 @@
     "betterend:lucernia_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -6083,7 +6083,7 @@
     "betterend:dragon_tree_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -6101,7 +6101,7 @@
     "betterend:helix_tree_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "betterend"
         }
       ],
@@ -6119,7 +6119,7 @@
     "netherex:wither_bone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6141,7 +6141,7 @@
     "netherex:wither_bone_meal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6159,7 +6159,7 @@
     "netherex:ribs": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6177,7 +6177,7 @@
     "netherex:cooked_ribs": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6195,7 +6195,7 @@
     "netherex:ash": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6213,7 +6213,7 @@
     "netherex:boomstone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6231,7 +6231,7 @@
     "netherex:glowing_obsidian": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6253,7 +6253,7 @@
     "netherex:hoglin_tusk": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6271,7 +6271,7 @@
     "netherex:shroomfruit": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6289,7 +6289,7 @@
     "netherex:netherite_nugget": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6307,7 +6307,7 @@
     "netherex:warped_wart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6329,7 +6329,7 @@
     "netherex:elder_mushroom_stem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         }
       ],
@@ -6347,7 +6347,7 @@
     "iceandfire:dragonbone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6369,7 +6369,7 @@
     "iceandfire:witherbone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6387,7 +6387,7 @@
     "iceandfire:fire_dragon_flesh": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6409,7 +6409,7 @@
     "iceandfire:ice_dragon_flesh": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6431,7 +6431,7 @@
     "iceandfire:lightning_dragon_flesh": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6453,7 +6453,7 @@
     "iceandfire:fire_dragon_blood": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6475,7 +6475,7 @@
     "iceandfire:ice_dragon_blood": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6497,7 +6497,7 @@
     "iceandfire:lightning_dragon_blood": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6519,7 +6519,7 @@
     "iceandfire:fire_dragon_heart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6545,7 +6545,7 @@
     "iceandfire:ice_dragon_heart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6571,7 +6571,7 @@
     "iceandfire:lightning_dragon_heart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6597,7 +6597,7 @@
     "iceandfire:dragonsteel_fire_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6619,7 +6619,7 @@
     "iceandfire:dragonsteel_ice_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6641,7 +6641,7 @@
     "iceandfire:dragonsteel_lightning_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6663,7 +6663,7 @@
     "iceandfire:dragonscales_red": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6685,7 +6685,7 @@
     "iceandfire:dragonscales_blue": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6707,7 +6707,7 @@
     "iceandfire:dragonscales_electric": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6729,7 +6729,7 @@
     "iceandfire:silver_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6747,7 +6747,7 @@
     "iceandfire:raw_silver": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6765,7 +6765,7 @@
     "iceandfire:sapphire_gem": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6787,7 +6787,7 @@
     "iceandfire:pixie_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6809,7 +6809,7 @@
     "iceandfire:siren_tear": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6831,7 +6831,7 @@
     "iceandfire:hydra_fang": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6853,7 +6853,7 @@
     "iceandfire:hydra_heart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6875,7 +6875,7 @@
     "iceandfire:gorgon_head": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6901,7 +6901,7 @@
     "iceandfire:cyclops_eye": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6919,7 +6919,7 @@
     "iceandfire:cockatrice_eye": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6937,7 +6937,7 @@
     "iceandfire:troll_tusk": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6955,7 +6955,7 @@
     "iceandfire:troll_leather_forest": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6977,7 +6977,7 @@
     "iceandfire:troll_leather_frost": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -6999,7 +6999,7 @@
     "iceandfire:troll_leather_mountain": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7021,7 +7021,7 @@
     "iceandfire:deathworm_chitin_yellow": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7039,7 +7039,7 @@
     "iceandfire:deathworm_chitin_white": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7057,7 +7057,7 @@
     "iceandfire:deathworm_chitin_red": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7079,7 +7079,7 @@
     "iceandfire:stymphalian_bird_feather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7097,7 +7097,7 @@
     "iceandfire:amphithere_feather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7115,7 +7115,7 @@
     "iceandfire:hippogryph_talon": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7133,7 +7133,7 @@
     "iceandfire:sea_serpent_fang": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7151,7 +7151,7 @@
     "iceandfire:shiny_scales": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7169,7 +7169,7 @@
     "iceandfire:dread_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7191,7 +7191,7 @@
     "iceandfire:ectoplasm": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7209,7 +7209,7 @@
     "iceandfire:ghost_ingot": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7227,7 +7227,7 @@
     "iceandfire:dreadwood_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         }
       ],
@@ -7249,7 +7249,7 @@
     "reliquary:zombie_heart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7267,7 +7267,7 @@
     "reliquary:rib_bone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7281,7 +7281,7 @@
     "reliquary:withered_rib": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7299,7 +7299,7 @@
     "reliquary:chelicerae": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7317,7 +7317,7 @@
     "reliquary:catalyzing_gland": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7335,7 +7335,7 @@
     "reliquary:slime_pearl": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7353,7 +7353,7 @@
     "reliquary:bat_wing": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7371,7 +7371,7 @@
     "reliquary:squid_beak": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7389,7 +7389,7 @@
     "reliquary:nebulous_heart": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7411,7 +7411,7 @@
     "reliquary:frozen_core": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7429,7 +7429,7 @@
     "reliquary:molten_core": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7447,7 +7447,7 @@
     "reliquary:eye_of_the_storm": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7465,7 +7465,7 @@
     "reliquary:guardian_spike": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7483,7 +7483,7 @@
     "reliquary:infernal_claw": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7501,7 +7501,7 @@
     "reliquary:kraken_shell_fragment": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7519,7 +7519,7 @@
     "reliquary:void_tear": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7541,7 +7541,7 @@
     "reliquary:infernal_tear": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7563,7 +7563,7 @@
     "reliquary:angelic_feather": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7585,7 +7585,7 @@
     "reliquary:phoenix_down": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7607,7 +7607,7 @@
     "reliquary:fertile_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7625,7 +7625,7 @@
     "reliquary:witch_hat": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "reliquary"
         }
       ],
@@ -7643,7 +7643,7 @@
     "apotheosis:gem_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "apotheosis"
         }
       ],
@@ -7661,7 +7661,7 @@
     "apotheosis:luminous_crystal_shard": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "apotheosis"
         }
       ],
@@ -7683,7 +7683,7 @@
     "apotheosis:mysterious_scrap_metal": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "apotheosis"
         }
       ],
@@ -7701,7 +7701,7 @@
     "apotheosis:timeworn_fabric": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "apotheosis"
         }
       ],
@@ -7719,7 +7719,7 @@
     "apotheosis:godforged_pearl": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "apotheosis"
         }
       ],
@@ -7741,7 +7741,7 @@
     "apotheosis:arcane_sands": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "apotheosis"
         }
       ],
@@ -7759,7 +7759,7 @@
     "apotheosis:spawner_chain": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "apotheosis"
         }
       ],
@@ -7777,7 +7777,7 @@
     "hauntedharvest:candy_corn": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "hauntedharvest"
         }
       ],
@@ -7795,7 +7795,7 @@
     "hauntedharvest:popcorn": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "hauntedharvest"
         }
       ],
@@ -7813,7 +7813,7 @@
     "hauntedharvest:corn": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "hauntedharvest"
         }
       ],
@@ -7831,7 +7831,7 @@
     "hauntedharvest:kernels": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "hauntedharvest"
         }
       ],
@@ -7845,7 +7845,7 @@
     "hauntedharvest:corn_on_the_cob": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "hauntedharvest"
         }
       ],
@@ -7863,7 +7863,7 @@
     "hauntedharvest:grim_apple": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "hauntedharvest"
         }
       ],
@@ -7885,7 +7885,7 @@
     "hauntedharvest:rotten_apple": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "hauntedharvest"
         }
       ],
@@ -7903,7 +7903,7 @@
     "arsmagicalegacy:vinteum_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -7921,7 +7921,7 @@
     "arsmagicalegacy:purified_vinteum_dust": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -7943,7 +7943,7 @@
     "arsmagicalegacy:arcane_ash": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -7961,7 +7961,7 @@
     "arsmagicalegacy:arcane_compound": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -7979,7 +7979,7 @@
     "arsmagicalegacy:chimerite": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -7997,7 +7997,7 @@
     "arsmagicalegacy:moonstone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -8019,7 +8019,7 @@
     "arsmagicalegacy:sunstone": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -8041,7 +8041,7 @@
     "arsmagicalegacy:topaz": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -8059,7 +8059,7 @@
     "arsmagicalegacy:affinity_essence": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -8077,7 +8077,7 @@
     "arsmagicalegacy:infinity_orb": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -8095,7 +8095,7 @@
     "arsmagicalegacy:wakebloom": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -8113,7 +8113,7 @@
     "arsmagicalegacy:witchwood_log": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "arsmagicalegacy"
         }
       ],
@@ -8338,6 +8338,60 @@
         "amount": 1
       }
     ],
+    "forsakenmagic:hood_wrath": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:leggings_wrath": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:boots_wrath": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
     "forsakenmagic:robe_envy": [
       {
         "aspect": "thaumaturge:fabrico",
@@ -8350,6 +8404,60 @@
       {
         "aspect": "forsakenmagic:invidia",
         "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:hood_envy": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:invidia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:leggings_envy": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:invidia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:boots_envy": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:invidia",
+        "amount": 1
       },
       {
         "aspect": "thaumaturge:praecantatio",
@@ -8374,6 +8482,60 @@
         "amount": 1
       }
     ],
+    "forsakenmagic:hood_gluttony": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:leggings_gluttony": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:boots_gluttony": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
     "forsakenmagic:robe_greed": [
       {
         "aspect": "thaumaturge:fabrico",
@@ -8386,6 +8548,60 @@
       {
         "aspect": "thaumaturge:desiderium",
         "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:hood_greed": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:leggings_greed": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:boots_greed": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
       },
       {
         "aspect": "thaumaturge:praecantatio",
@@ -8410,6 +8626,60 @@
         "amount": 1
       }
     ],
+    "forsakenmagic:hood_lust": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:leggings_lust": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:boots_lust": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
     "forsakenmagic:robe_pride": [
       {
         "aspect": "thaumaturge:fabrico",
@@ -8428,6 +8698,60 @@
         "amount": 1
       }
     ],
+    "forsakenmagic:hood_pride": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:leggings_pride": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:boots_pride": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
     "forsakenmagic:robe_sloth": [
       {
         "aspect": "thaumaturge:fabrico",
@@ -8440,6 +8764,60 @@
       {
         "aspect": "forsakenmagic:desidia",
         "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:hood_sloth": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:leggings_sloth": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "forsakenmagic:boots_sloth": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 1
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 1
       },
       {
         "aspect": "thaumaturge:praecantatio",
@@ -8993,7 +9371,7 @@
     "forsakenmagic:eldritch_orb": {
       "neoforge:conditions": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "neovitae"
         }
       ],
@@ -10521,6 +10899,222 @@
         "aspect": "thaumaturge:potentia",
         "amount": 4
       }
-    ]
+    ],
+    "forsakenmagic:sin_focus_wrath": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 8
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:sin_focus_envy": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:invidia",
+        "amount": 8
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:sin_focus_pride": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 8
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:sin_focus_lust": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 8
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:sin_focus_sloth": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 8
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:sin_focus_greed": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 8
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:sin_focus_gluttony": [
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 8
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "forsakenmagic:dragon_heart_golem_core_fire": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 6
+        },
+        {
+          "aspect": "forsakenmagic:superbia",
+          "amount": 2
+        }
+      ]
+    },
+    "forsakenmagic:dragon_heart_golem_core_ice": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 6
+        },
+        {
+          "aspect": "forsakenmagic:superbia",
+          "amount": 2
+        }
+      ]
+    },
+    "forsakenmagic:dragon_heart_golem_core_lightning": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "iceandfire"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 6
+        },
+        {
+          "aspect": "forsakenmagic:superbia",
+          "amount": 2
+        }
+      ]
+    }
   }
 }

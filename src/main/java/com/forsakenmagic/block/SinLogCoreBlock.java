@@ -51,10 +51,22 @@ public class SinLogCoreBlock extends Block {
         int max = (int) FMTuning.get("sin_log_core.cage_max_spawns");
         boolean fed = false;
         if (spawns > 0) {
-            for (BlockPos at : BlockPos.betweenClosed(pos.offset(-radius, -radius, -radius), pos.offset(radius, radius, radius))) {
-                BlockEntity entity = level.getBlockEntity(at);
-                if (entity instanceof WrathCageBlockEntity cage && cage.addSpawns(spawns, max)) {
-                    fed = true;
+            for (int cx = (pos.getX() - radius) >> 4; cx <= ((pos.getX() + radius) >> 4); cx++) {
+                for (int cz = (pos.getZ() - radius) >> 4; cz <= ((pos.getZ() + radius) >> 4); cz++) {
+                    var chunk = level.getChunkSource().getChunkNow(cx, cz);
+                    if (chunk == null) {
+                        continue;
+                    }
+                    for (BlockEntity entity : chunk.getBlockEntities().values()) {
+                        BlockPos at = entity.getBlockPos();
+                        if (entity instanceof WrathCageBlockEntity cage && !cage.isRemoved()
+                                && Math.abs(at.getX() - pos.getX()) <= radius
+                                && Math.abs(at.getY() - pos.getY()) <= radius
+                                && Math.abs(at.getZ() - pos.getZ()) <= radius
+                                && cage.addSpawns(spawns, max)) {
+                            fed = true;
+                        }
+                    }
                 }
             }
         }
@@ -62,6 +74,9 @@ public class SinLogCoreBlock extends Block {
         for (int i = 0; i < tries; i++) {
             BlockPos at = pos.offset(random.nextInt(radius * 2 + 1) - radius, random.nextInt(radius * 2 + 1) - radius,
                     random.nextInt(radius * 2 + 1) - radius);
+            if (!level.isLoaded(at)) {
+                continue;
+            }
             BlockState plant = level.getBlockState(at);
             if (plant.is(GROWABLES) && plant.isRandomlyTicking()) {
                 plant.randomTick(level, at, random);

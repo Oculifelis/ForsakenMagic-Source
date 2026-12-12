@@ -83,6 +83,7 @@ public class WrathCageBlockEntity extends BlockEntity {
 
     private @Nullable Identifier mob;
     private boolean tainted;
+    private ItemStack crystal = ItemStack.EMPTY;
     private int special;
     private int wrath;
     private int sloth;
@@ -98,6 +99,7 @@ public class WrathCageBlockEntity extends BlockEntity {
     private final Map<String, Float> upgrades = new HashMap<>();
     /** A Bound Djinni gathers the drops of this cage's spawns (new, 0.17); see {@link CageDjinni}. Ends when the cage breaks. */
     private boolean djinni;
+    private String djinniBinding = "";
     private final Sink sink = new Sink();
 
     public WrathCageBlockEntity(BlockPos pos, BlockState state) {
@@ -129,10 +131,15 @@ public class WrathCageBlockEntity extends BlockEntity {
     }
 
     public ItemStack swapMob(EntityType<?> type, boolean tainted) {
+        return swapMob(type, tainted, ItemStack.EMPTY);
+    }
+
+    public ItemStack swapMob(EntityType<?> type, boolean tainted, ItemStack stack) {
         ItemStack old = mobCrystal();
         ResourceKey<IAspect> before = mobAspect();
         mob = BuiltInRegistries.ENTITY_TYPE.getKey(type);
         this.tainted = tainted;
+        crystal = stack.copyWithCount(1);
         if (!before.equals(mobAspect())) {
             special = 0;
         }
@@ -141,6 +148,9 @@ public class WrathCageBlockEntity extends BlockEntity {
     }
 
     private ItemStack mobCrystal() {
+        if (!crystal.isEmpty()) {
+            return crystal.copy();
+        }
         EntityType<?> type = type();
         return type == null ? ItemStack.EMPTY : MobCrystalItem.of(FMRegistry.MOB_CRYSTAL.get(), type, tainted);
     }
@@ -157,6 +167,15 @@ public class WrathCageBlockEntity extends BlockEntity {
 
     public boolean djinni() {
         return djinni;
+    }
+
+    String djinniBinding() {
+        if (djinni && djinniBinding.isEmpty()) {
+            // Existing bound cages get an identity before they next mark a spawn.
+            djinniBinding = java.util.UUID.randomUUID().toString();
+            setChanged();
+        }
+        return djinniBinding;
     }
 
     /** False when a djinni already serves this cage. */
@@ -231,9 +250,9 @@ public class WrathCageBlockEntity extends BlockEntity {
     private void draw(ServerLevel level, BlockPos pos, int cost) {
         if (special < BUCKET && pull(level, pos, mobAspect())) {
             special++;
-        } else if (special < cost && pull(level, pos, IRA)) {
+        } else if (special < cost && wrath < BUCKET && pull(level, pos, IRA)) {
             wrath++;
-        } else if (special < cost && wrath < cost && pull(level, pos, DESIDIA)) {
+        } else if (special < cost && wrath < cost && sloth < BUCKET && pull(level, pos, DESIDIA)) {
             sloth++;
         } else {
             return;
@@ -315,9 +334,7 @@ public class WrathCageBlockEntity extends BlockEntity {
                 return;
             }
             CageUpgrades.applyToSpawn(upgrades, entity);
-            if (djinni) {
-                entity.getPersistentData().putLong(CageDjinni.TAG, pos.asLong());
-            }
+            CageDjinni.mark(level, pos, this, entity);
             if (!level.tryAddFreshEntityWithPassengers(entity)) {
                 continue;
             }
@@ -330,6 +347,9 @@ public class WrathCageBlockEntity extends BlockEntity {
             if (cost > 0) {
                 setFuel(fuel - 1, slothful);
             }
+        }
+        if (spawnDelay <= 0) {
+            delay(level);
         }
     }
 
@@ -392,8 +412,12 @@ public class WrathCageBlockEntity extends BlockEntity {
         if (!upgrades.isEmpty()) {
             out.store("Upgrades", CageUpgrades.CODEC, upgrades);
         }
+        if (!crystal.isEmpty()) {
+            out.store("Crystal", ItemStack.CODEC, crystal);
+        }
         if (djinni) {
             out.putBoolean("Djinni", true);
+            out.putString("DjinniBinding", djinniBinding);
         }
     }
 
@@ -412,6 +436,8 @@ public class WrathCageBlockEntity extends BlockEntity {
         upgrades.clear();
         in.read("Upgrades", CageUpgrades.CODEC).ifPresent(upgrades::putAll);
         djinni = in.getBooleanOr("Djinni", false);
+        djinniBinding = in.getStringOr("DjinniBinding", "");
+        crystal = in.read("Crystal", ItemStack.CODEC).orElse(ItemStack.EMPTY);
     }
 
     /** Upgrades ride on the dropped cage (loot table copy_components) and come back when it is placed. */

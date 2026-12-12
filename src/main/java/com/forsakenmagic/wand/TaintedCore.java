@@ -27,7 +27,7 @@ public final class TaintedCore implements IWandRodOnUpdate {
         int ceiling = (int) (WandVisHelper.capacityOf(wand) * FMTuning.get("tainted_core.max_fill"));
         for (ResourceKey<IAspect> primal : PartRules.rod(wand).aspects()) {
             if (WandVisHelper.storedIn(wand, primal) < ceiling) {
-                WandVisHelper.topUp(wand, primal, 1, true);
+                WandVisHelper.topUpCentivis(wand, primal, Math.min(100, ceiling - WandVisHelper.storedIn(wand, primal)), true);
             }
         }
     }

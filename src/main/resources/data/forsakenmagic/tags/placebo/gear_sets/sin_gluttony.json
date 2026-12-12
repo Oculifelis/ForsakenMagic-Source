@@ -1,5 +1,8 @@
 {
   "values": [
-    "forsakenmagic:sin/gluttony"
+    {
+      "id": "forsakenmagic:sin/gluttony",
+      "required": false
+    }
   ]
 }

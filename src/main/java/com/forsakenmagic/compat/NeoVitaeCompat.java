@@ -22,15 +22,17 @@ public final class NeoVitaeCompat {
 
     public static boolean loaded() {
         if (loaded == null) {
-            loaded = ModList.get().isLoaded(MODID);
+            loaded = FMCompat.enabled(MODID);
         }
         return loaded;
     }
 
     /** Registers the Neo Vitae-only content (the Eldritch Blood Orb, the Ritual of Sanity) when Neo Vitae is present. */
     public static void register(IEventBus bus) {
-        if (loaded()) {
+        if (ModList.get().isLoaded(MODID)) {
             NeoVitaeContent.register(bus);
+        }
+        if (loaded()) {
             NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> SEALED.clear());
             NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SEALED.remove(e.getEntity().getUUID()));
         }
@@ -45,10 +47,8 @@ public final class NeoVitaeCompat {
     }
 
     /** Takes {@code lp} from the network, and whatever the network lacks from the player's health (Neo Vitae's rule). */
-    public static void syphonAndDamage(Player player, int lp) {
-        if (loaded()) {
-            Impl.syphonAndDamage(player, lp);
-        }
+    public static boolean syphonAndDamage(Player player, int lp) {
+        return loaded() && Impl.syphonAndDamage(player, lp);
     }
 
     /** FM ItemBloodRapier: drains {@code max(floor, ev / 4)} from the victim's network (down to zero). */
@@ -75,11 +75,16 @@ public final class NeoVitaeCompat {
             return anima.syphon(com.breakinblocks.neovitae.api.soul.AnimaTicket.create(lp)) >= lp;
         }
 
-        static void syphonAndDamage(Player player, int lp) {
+        static boolean syphonAndDamage(Player player, int lp) {
             var anima = com.breakinblocks.neovitae.util.helper.AnimaHelper.getAnima(player);
-            if (anima != null) {
-                anima.syphonAndDamage(player, com.breakinblocks.neovitae.api.soul.AnimaTicket.create(lp));
+            if (anima == null) {
+                return false;
             }
+            var paid = anima.syphonAndDamage(player, com.breakinblocks.neovitae.api.soul.AnimaTicket.create(lp));
+            if (!paid.success() && paid.amount() > 0 && player.isAlive()) {
+                set(anima, (int) Math.min(Integer.MAX_VALUE, (long) anima.getCurrentEV() + paid.amount()));
+            }
+            return paid.success() && player.isAlive();
         }
 
         static void drain(Player victim, int floor) {

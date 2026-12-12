@@ -35,39 +35,144 @@
         "thaumaturge:aqua": 5
       }
     },
+    "forsakenmagic:hood_wrath": {
+      "aspects": {
+        "thaumaturge:ignis": 0.5
+      }
+    },
     "forsakenmagic:robe_wrath": {
       "aspects": {
-        "thaumaturge:ignis": 3
+        "thaumaturge:ignis": 1
+      }
+    },
+    "forsakenmagic:leggings_wrath": {
+      "aspects": {
+        "thaumaturge:ignis": 1
+      }
+    },
+    "forsakenmagic:boots_wrath": {
+      "aspects": {
+        "thaumaturge:ignis": 0.5
+      }
+    },
+    "forsakenmagic:hood_envy": {
+      "aspects": {
+        "thaumaturge:perditio": 0.5
       }
     },
     "forsakenmagic:robe_envy": {
       "aspects": {
-        "thaumaturge:perditio": 3
+        "thaumaturge:perditio": 1
+      }
+    },
+    "forsakenmagic:leggings_envy": {
+      "aspects": {
+        "thaumaturge:perditio": 1
+      }
+    },
+    "forsakenmagic:boots_envy": {
+      "aspects": {
+        "thaumaturge:perditio": 0.5
+      }
+    },
+    "forsakenmagic:hood_gluttony": {
+      "aspects": {
+        "thaumaturge:aqua": 0.5
       }
     },
     "forsakenmagic:robe_gluttony": {
       "aspects": {
-        "thaumaturge:aqua": 3
+        "thaumaturge:aqua": 1
+      }
+    },
+    "forsakenmagic:leggings_gluttony": {
+      "aspects": {
+        "thaumaturge:aqua": 1
+      }
+    },
+    "forsakenmagic:boots_gluttony": {
+      "aspects": {
+        "thaumaturge:aqua": 0.5
+      }
+    },
+    "forsakenmagic:hood_greed": {
+      "aspects": {
+        "thaumaturge:ordo": 0.5
       }
     },
     "forsakenmagic:robe_greed": {
       "aspects": {
-        "thaumaturge:ordo": 3
+        "thaumaturge:ordo": 1
+      }
+    },
+    "forsakenmagic:leggings_greed": {
+      "aspects": {
+        "thaumaturge:ordo": 1
+      }
+    },
+    "forsakenmagic:boots_greed": {
+      "aspects": {
+        "thaumaturge:ordo": 0.5
+      }
+    },
+    "forsakenmagic:hood_lust": {
+      "aspects": {
+        "thaumaturge:ignis": 0.5
       }
     },
     "forsakenmagic:robe_lust": {
       "aspects": {
-        "thaumaturge:ignis": 3
+        "thaumaturge:ignis": 1
+      }
+    },
+    "forsakenmagic:leggings_lust": {
+      "aspects": {
+        "thaumaturge:ignis": 1
+      }
+    },
+    "forsakenmagic:boots_lust": {
+      "aspects": {
+        "thaumaturge:ignis": 0.5
+      }
+    },
+    "forsakenmagic:hood_pride": {
+      "aspects": {
+        "thaumaturge:aer": 0.5
       }
     },
     "forsakenmagic:robe_pride": {
       "aspects": {
-        "thaumaturge:aer": 3
+        "thaumaturge:aer": 1
+      }
+    },
+    "forsakenmagic:leggings_pride": {
+      "aspects": {
+        "thaumaturge:aer": 1
+      }
+    },
+    "forsakenmagic:boots_pride": {
+      "aspects": {
+        "thaumaturge:aer": 0.5
+      }
+    },
+    "forsakenmagic:hood_sloth": {
+      "aspects": {
+        "thaumaturge:terra": 0.5
       }
     },
     "forsakenmagic:robe_sloth": {
       "aspects": {
-        "thaumaturge:terra": 3
+        "thaumaturge:terra": 1
+      }
+    },
+    "forsakenmagic:leggings_sloth": {
+      "aspects": {
+        "thaumaturge:terra": 1
+      }
+    },
+    "forsakenmagic:boots_sloth": {
+      "aspects": {
+        "thaumaturge:terra": 0.5
       }
     }
   }

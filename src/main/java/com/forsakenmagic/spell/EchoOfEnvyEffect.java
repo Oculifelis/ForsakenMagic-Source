@@ -7,14 +7,14 @@ import com.leclowndu93150.thaumaturge.api.spell.behavior.AbstractEffectBehavior;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
-import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
-import com.leclowndu93150.thaumaturge.api.spell.event.SpellEffectEvent;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -28,9 +28,8 @@ import net.minecraft.world.item.ItemStack;
  * aimed at the target. Only spells from the last {@code window_seconds} count, the echo works at a share of the power
  * the spell first had, and a spell that itself holds Echo of Envy is never echoed. One echo per caster per tick.
  *
- * <p>Wand casts are recorded with their power when they start; other casts (scrolls, other mods' casters) are recorded
- * once they finish, at power 1. A creature counts as struck by a spell when one of its effects reaches it; the spell
- * recorded is the striking caster's newest cast.
+ * <p>The spell engine records the origin and starting power of each cast. Effects use the cast ID carried by their
+ * continuation, so a later cast cannot replace the origin of a projectile or rune that is already in flight.
  */
 public final class EchoOfEnvyEffect extends AbstractEffectBehavior {
     public static final MapCodec<EchoOfEnvyEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -43,6 +42,11 @@ public final class EchoOfEnvyEffect extends AbstractEffectBehavior {
 
     private record Memory(Spell spell, float power, long tick) {
     }
+
+    /** The origin of each recent cast, in cast order. */
+    private static final LinkedHashMap<UUID, Memory> ORIGINS = new LinkedHashMap<>();
+    private static final int MAX_TRACKED_CASTS = 16_384;
+    private static final long TRACK_TICKS = 24_000;
 
     /** The newest spell each creature cast. */
     private static final Map<LivingEntity, Memory> CAST = new WeakHashMap<>();
@@ -124,37 +128,35 @@ public final class EchoOfEnvyEffect extends AbstractEffectBehavior {
         return false;
     }
 
-    static void onPre(SpellCastEvent.Pre event) {
-        LivingEntity caster = event.caster();
-        if (event.isCanceled() || echoing || caster == null || !(caster.level() instanceof ServerLevel level)) {
+    public static void rememberCast(LivingEntity caster, Spell spell, float power, UUID castId) {
+        if (echoing || !(caster.level() instanceof ServerLevel level)) {
             return;
         }
-        CAST.put(caster, new Memory(event.spell(), event.power(), level.getGameTime()));
+        Memory memory = new Memory(spell, power, level.getGameTime());
+        CAST.put(caster, memory);
+        while (!ORIGINS.isEmpty() && (ORIGINS.size() >= MAX_TRACKED_CASTS
+                || memory.tick() - ORIGINS.firstEntry().getValue().tick() > TRACK_TICKS)) {
+            ORIGINS.pollFirstEntry();
+        }
+        ORIGINS.put(castId, memory);
     }
 
-    static void onPost(SpellCastEvent.Post event) {
-        LivingEntity caster = event.caster();
-        if (echoing || caster == null || !(caster.level() instanceof ServerLevel level)) {
+    public static void rememberHit(CastContext context, SpellTarget target) {
+        LivingEntity caster = context.caster();
+        if (echoing || caster == null || !(target.entity().orElse(null) instanceof LivingEntity struck) || struck == caster) {
             return;
         }
-        Memory known = CAST.get(caster);
-        if (known != null && known.spell() == event.spell() && level.getGameTime() - known.tick() <= 1) {
-            return;
+        Memory spell = ORIGINS.get(context.castId());
+        long now = context.level().getGameTime();
+        if (spell != null && now - spell.tick() <= TRACK_TICKS) {
+            STRUCK.put(struck, new Memory(spell.spell(), spell.power(), now));
         }
-        CAST.put(caster, new Memory(event.spell(), 1.0F, level.getGameTime()));
     }
 
-    static void onEffect(SpellEffectEvent event) {
-        if (event.isCanceled() || echoing) {
-            return;
-        }
-        LivingEntity caster = event.context().caster();
-        if (caster == null || !(event.target().entity().orElse(null) instanceof LivingEntity struck) || struck == caster) {
-            return;
-        }
-        Memory spell = CAST.get(caster);
-        if (spell != null) {
-            STRUCK.put(struck, new Memory(spell.spell(), spell.power(), event.context().level().getGameTime()));
-        }
+    static void clear(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        CAST.clear();
+        STRUCK.clear();
+        LAST_ECHO.clear();
+        ORIGINS.clear();
     }
 }

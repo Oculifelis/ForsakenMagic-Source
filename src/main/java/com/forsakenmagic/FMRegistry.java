@@ -55,6 +55,8 @@ public final class FMRegistry {
     private static final String MODID = ForsakenMagic.MODID;
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    /** Every vice robe set piece, for the client armour models (client/ViceRobeModels). */
+    public static final java.util.List<DeferredItem<Item>> VICE_PIECES = new java.util.ArrayList<>();
     public static final DeferredRegister<WandRod> RODS = DeferredRegister.create(WandRod.REGISTRY_KEY, MODID);
     public static final DeferredRegister<WandCap> CAPS = DeferredRegister.create(WandCap.REGISTRY_KEY, MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
@@ -403,21 +405,44 @@ public final class FMRegistry {
             p -> p.stacksTo(16)));
 
     /**
-     * Vice robes (new, 0.18): a chest-slot robe for each sin (item/FMArmor). Worn, each shows as a tunic in its sin's
-     * colour; while worn it counts toward that sin's aspect discount like the ring (data/fundamentum/data_maps).
+     * Vice robes (new, 0.18; full sets 0.19): hood, robe, leggings and boots for each sin (item/FMArmor). Worn, each piece
+     * counts toward its sin's aspect discount like the ring (data/fundamentum/data_maps); the robe also carries the sin
+     * perk (item/RobePerks). The robe and hood use their own models (client/ViceRobeModels).
      */
-    public static final DeferredItem<Item> ROBE_WRATH = robe("wrath");
-    public static final DeferredItem<Item> ROBE_ENVY = robe("envy");
-    public static final DeferredItem<Item> ROBE_GLUTTONY = robe("gluttony");
-    public static final DeferredItem<Item> ROBE_GREED = robe("greed");
-    public static final DeferredItem<Item> ROBE_LUST = robe("lust");
-    public static final DeferredItem<Item> ROBE_PRIDE = robe("pride");
-    public static final DeferredItem<Item> ROBE_SLOTH = robe("sloth");
+    public static final DeferredItem<Item> HOOD_WRATH = vice("hood", "wrath", net.minecraft.world.item.equipment.ArmorType.HELMET);
+    public static final DeferredItem<Item> ROBE_WRATH = vice("robe", "wrath", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> LEGGINGS_WRATH = vice("leggings", "wrath", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> BOOTS_WRATH = vice("boots", "wrath", net.minecraft.world.item.equipment.ArmorType.BOOTS);
+    public static final DeferredItem<Item> HOOD_ENVY = vice("hood", "envy", net.minecraft.world.item.equipment.ArmorType.HELMET);
+    public static final DeferredItem<Item> ROBE_ENVY = vice("robe", "envy", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> LEGGINGS_ENVY = vice("leggings", "envy", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> BOOTS_ENVY = vice("boots", "envy", net.minecraft.world.item.equipment.ArmorType.BOOTS);
+    public static final DeferredItem<Item> HOOD_GLUTTONY = vice("hood", "gluttony", net.minecraft.world.item.equipment.ArmorType.HELMET);
+    public static final DeferredItem<Item> ROBE_GLUTTONY = vice("robe", "gluttony", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> LEGGINGS_GLUTTONY = vice("leggings", "gluttony", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> BOOTS_GLUTTONY = vice("boots", "gluttony", net.minecraft.world.item.equipment.ArmorType.BOOTS);
+    public static final DeferredItem<Item> HOOD_GREED = vice("hood", "greed", net.minecraft.world.item.equipment.ArmorType.HELMET);
+    public static final DeferredItem<Item> ROBE_GREED = vice("robe", "greed", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> LEGGINGS_GREED = vice("leggings", "greed", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> BOOTS_GREED = vice("boots", "greed", net.minecraft.world.item.equipment.ArmorType.BOOTS);
+    public static final DeferredItem<Item> HOOD_LUST = vice("hood", "lust", net.minecraft.world.item.equipment.ArmorType.HELMET);
+    public static final DeferredItem<Item> ROBE_LUST = vice("robe", "lust", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> LEGGINGS_LUST = vice("leggings", "lust", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> BOOTS_LUST = vice("boots", "lust", net.minecraft.world.item.equipment.ArmorType.BOOTS);
+    public static final DeferredItem<Item> HOOD_PRIDE = vice("hood", "pride", net.minecraft.world.item.equipment.ArmorType.HELMET);
+    public static final DeferredItem<Item> ROBE_PRIDE = vice("robe", "pride", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> LEGGINGS_PRIDE = vice("leggings", "pride", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> BOOTS_PRIDE = vice("boots", "pride", net.minecraft.world.item.equipment.ArmorType.BOOTS);
+    public static final DeferredItem<Item> HOOD_SLOTH = vice("hood", "sloth", net.minecraft.world.item.equipment.ArmorType.HELMET);
+    public static final DeferredItem<Item> ROBE_SLOTH = vice("robe", "sloth", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> LEGGINGS_SLOTH = vice("leggings", "sloth", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> BOOTS_SLOTH = vice("boots", "sloth", net.minecraft.world.item.equipment.ArmorType.BOOTS);
 
-    private static DeferredItem<Item> robe(String sin) {
-        return tab(ITEMS.registerItem("robe_" + sin, Item::new,
-                p -> p.humanoidArmor(com.forsakenmagic.item.FMArmor.robe(sin), net.minecraft.world.item.equipment.ArmorType.CHESTPLATE)
-                        .rarity(Rarity.UNCOMMON)));
+    private static DeferredItem<Item> vice(String piece, String sin, net.minecraft.world.item.equipment.ArmorType type) {
+        DeferredItem<Item> item = tab(ITEMS.registerItem(piece + "_" + sin, Item::new,
+                p -> p.humanoidArmor(com.forsakenmagic.item.FMArmor.robe(sin), type).rarity(Rarity.UNCOMMON)));
+        VICE_PIECES.add(item);
+        return item;
     }
 
     // ---- phase 4: scribing tools, worn items ----

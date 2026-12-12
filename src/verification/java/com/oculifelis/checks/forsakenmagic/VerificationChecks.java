@@ -30,10 +30,11 @@ public final class VerificationChecks {
     private static final String TARGET = "forsakenmagic";
     private static final Logger LOG = LogUtils.getLogger();
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, ID);
-    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load");
+    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load", "vice_robe_sets");
     static {
         FUNCTIONS.register(TESTS.get(0), () -> VerificationChecks::items);
         FUNCTIONS.register(TESTS.get(1), () -> VerificationChecks::recipes);
+        FUNCTIONS.register(TESTS.get(2), () -> VerificationChecks::robes);
     }
 
     public VerificationChecks(IEventBus bus) {
@@ -103,6 +104,60 @@ public final class VerificationChecks {
         }
         h.assertTrue(required > 0, "The mod has unconditional recipes to verify");
         LOG.info("CHECKS {} recipes: {} required loaded, {} conditional loaded, {} conditional absent (conditions left to the loader)", TARGET, required, conditionalLoaded, conditionalAbsent);
+        h.succeed();
+    }
+
+    private static final String[] SINS = {"wrath", "envy", "gluttony", "greed", "lust", "pride", "sloth"};
+    private static final String[] PIECES = {"hood", "robe", "leggings", "boots"};
+    private static final net.minecraft.world.entity.EquipmentSlot[] SLOTS = {net.minecraft.world.entity.EquipmentSlot.HEAD,
+            net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+
+    /** Translation keys of a tooltip line and its translatable arguments. */
+    private static void keys(net.minecraft.network.chat.Component c, java.util.Set<String> out) {
+        if (c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t) {
+            out.add(t.getKey());
+        }
+        for (var sib : c.getSiblings()) keys(sib, out);
+    }
+
+    /** Vice robe sets: every piece exists, goes in its armour slot, carries its share of the 3% discount and shows the
+     * discount line; only the robe shows its sin perk line, and every line has English text. */
+    private static void robes(GameTestHelper h) {
+        JsonObject lang = asset("lang/en_us.json");
+        java.util.Map<String, net.minecraft.world.item.Item> items = new java.util.HashMap<>();
+        for (var item : BuiltInRegistries.ITEM) {
+            Identifier key = BuiltInRegistries.ITEM.getKey(item);
+            if (TARGET.equals(key.getNamespace())) items.put(key.getPath(), item);
+        }
+        var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        int lines = 0;
+        for (String sin : SINS) {
+            double total = 0;
+            for (int i = 0; i < PIECES.length; i++) {
+                String path = PIECES[i] + "_" + sin;
+                var item = items.get(path);
+                h.assertTrue(item != null, "Vice robe piece registered: " + path);
+                var stack = item.getDefaultInstance();
+                h.assertTrue(player.getEquipmentSlotForItem(stack) == SLOTS[i], path + " equips to " + SLOTS[i] + ", not " + player.getEquipmentSlotForItem(stack));
+                var d = stack.typeHolder().getData(com.fundamentum.compat.discount.AspectDiscounts.ITEM_MAP);
+                h.assertTrue(d != null && !d.aspects().isEmpty(), path + " has a vis discount");
+                for (float v : d.aspects().values()) total += v;
+                List<net.minecraft.network.chat.Component> tip = new java.util.ArrayList<>();
+                net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.ItemTooltipEvent(stack, player, tip,
+                        net.minecraft.world.item.TooltipFlag.NORMAL, net.minecraft.world.item.Item.TooltipContext.of(h.getLevel())));
+                java.util.Set<String> keys = new java.util.HashSet<>();
+                for (var c : tip) keys(c, keys);
+                h.assertTrue(keys.contains("tooltip.forsakenmagic.aspect_discount"), path + " tooltip shows its vis discount, got " + keys);
+                String perk = "tooltip.forsakenmagic.robe_perk." + sin;
+                h.assertTrue(keys.contains(perk) == PIECES[i].equals("robe"), path + (PIECES[i].equals("robe") ? " tooltip shows " : " tooltip does not show ") + perk + ", got " + keys);
+                for (String k : keys) {
+                    if (k.startsWith("tooltip.forsakenmagic.")) h.assertTrue(lang.has(k) && !lang.get(k).getAsString().isBlank(), "English text for " + k);
+                }
+                lines += tip.size();
+            }
+            h.assertTrue(Math.abs(total - 3.0) < 1.0E-4, "the " + sin + " set saves 3% vis in total, got " + total);
+        }
+        LOG.info("CHECKS {} vice robe sets: {} sets, {} pieces, {} tooltip lines checked", TARGET, SINS.length, SINS.length * PIECES.length, lines);
         h.succeed();
     }
 }

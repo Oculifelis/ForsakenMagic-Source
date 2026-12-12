@@ -79,21 +79,33 @@ public final class FMJeiPlugin implements IModPlugin {
     /** Mob crystals differ only by their mob and taint, so JEI keeps each imprint apart. */
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {
+        if (!FMCompat.on("jei")) {
+            return;
+        }
         registration.registerFromDataComponentTypes(FMRegistry.MOB_CRYSTAL.get(), FMComponents.MOB.get(), FMComponents.TAINTED_IMPRINT.get());
     }
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
+        if (!FMCompat.on("jei")) {
+            return;
+        }
         registration.addRecipeCategories(new WrathCageCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        if (!FMCompat.on("jei")) {
+            return;
+        }
         registration.addCraftingStation(WRATH_CAGE, FMBlocks.WRATH_CAGE.get());
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        if (!FMCompat.on("jei")) {
+            return;
+        }
         List<Cage> cages = new ArrayList<>();
         var level = Minecraft.getInstance().level;
         if (level != null) {

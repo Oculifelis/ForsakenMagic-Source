@@ -1,5 +1,7 @@
 package com.forsakenmagic.compat.castersgauntlet;
 
+import com.forsakenmagic.compat.FMCompat;
+
 import com.forsakenmagic.ForsakenMagic;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
@@ -29,6 +31,9 @@ public final class GauntletCompat {
     }
 
     private static void addPacks(AddPackFindersEvent event) {
+        if (event.getPackType() == PackType.SERVER_DATA && !FMCompat.enabled(CG)) {
+            return;
+        }
         event.addPackFinders(ForsakenMagic.id(PACK), event.getPackType(), Component.literal("Forsaken Magic: Caster's Gauntlet"),
                 PackSource.BUILT_IN, true, Pack.Position.TOP);
         if (event.getPackType() == PackType.SERVER_DATA) {
