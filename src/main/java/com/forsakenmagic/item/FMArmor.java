@@ -16,9 +16,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Vice robes (new, 0.18): one chest-slot robe per sin, a little sturdier than leather and well enchantable, mended with
- * wool. Each sin has its own armour material, forsakenmagic:robe_&lt;sin&gt;, worn as
- * textures/models/armor/robe_&lt;sin&gt;_layer_1.png (tools/robe_worn.py).
+ * Vice robes (new, 0.18; full sets 0.19): hood, robe, leggings and boots per sin (8 armour for the set), a little sturdier
+ * than leather and well enchantable, mended with wool. Each sin has one armour material, forsakenmagic:robe_&lt;sin&gt;, shared
+ * by its four pieces: textures/models/armor/robe_&lt;sin&gt;_layer_1.png (128x64: hood, robe and boots, drawn on
+ * client/ViceRobeModels) and robe_&lt;sin&gt;_layer_2.png (64x32, vanilla leggings).
  */
 public final class FMArmor {
     /** Durability multiplier (leather 5, chain 15): a chest robe takes 192 hits. */
@@ -29,17 +30,19 @@ public final class FMArmor {
     private FMArmor() {
     }
 
-    /** Registers the robe material for {@code sin}; call while the registers are being filled (class init). */
+    private static final Map<String, DeferredHolder<ArmorMaterial, ArmorMaterial>> BY_SIN = new java.util.HashMap<>();
+
+    /** The material of every piece of the {@code sin} set, registered on first ask (class init of FMRegistry). */
     public static DeferredHolder<ArmorMaterial, ArmorMaterial> robe(String sin) {
-        return MATERIALS.register("robe_" + sin, () -> {
+        return BY_SIN.computeIfAbsent(sin, s -> MATERIALS.register("robe_" + s, () -> {
             Map<ArmorItem.Type, Integer> defense = new EnumMap<>(ArmorItem.Type.class);
             for (ArmorItem.Type type : ArmorItem.Type.values()) {
-                defense.put(type, type == ArmorItem.Type.CHESTPLATE ? 4 : 1);
+                defense.put(type, type == ArmorItem.Type.CHESTPLATE ? 4 : type == ArmorItem.Type.LEGGINGS ? 2 : 1);
             }
             TagKey<Item> repair = TagKey.create(Registries.ITEM, ForsakenMagic.id("repairs_vice_robe"));
             return new ArmorMaterial(defense, 20, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(repair),
                     List.of(new ArmorMaterial.Layer(ForsakenMagic.id("robe_" + sin))), 0.0F, 0.0F);
-        });
+        }));
     }
 
     public static void register(IEventBus bus) {

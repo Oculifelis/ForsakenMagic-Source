@@ -46,7 +46,7 @@ public final class TinkererCompat {
     }
 
     public static boolean loaded() {
-        return ModList.get().isLoaded(MODID);
+        return FMCompat.enabled(MODID);
     }
 
     public static void register() {

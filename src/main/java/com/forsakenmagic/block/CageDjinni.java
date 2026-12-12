@@ -1,15 +1,20 @@
 package com.forsakenmagic.block;
 
 import com.forsakenmagic.FMRegistry;
+import com.forsakenmagic.compat.FMCompat;
 import java.util.Iterator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -26,14 +31,16 @@ import javax.annotation.Nullable;
 
 /**
  * The Bound Djinni on a Wrath Cage (new, 0.17). The item comes from an Occultism djinni ritual (a recipe that only loads
- * with Occultism); nothing here touches an Occultism type. A bound cage marks each mob it spawns with its own position.
+ * with Occultism); nothing here touches an Occultism type. A bound cage marks its spawns with its dimension, position and binding ID.
  * When such a mob dies while its cage is loaded and still bound, its drops go into a container beside the cage; what
  * does not fit, or everything when there is no container, drops as usual. The binding lasts until the cage is broken,
  * and the djinni is not given back.
  */
 public final class CageDjinni {
-    /** Persistent data on a caged spawn: the packed position of the bound cage that made it. */
-    public static final String TAG = "forsakenmagic:cage_djinni";
+    /** Persistent data keys on a caged spawn, including the legacy position key. */
+    private static final String TAG = "forsakenmagic:cage_djinni";
+    private static final String DIMENSION = TAG + "_dimension";
+    private static final String BINDING = TAG + "_binding";
 
     private CageDjinni() {
     }
@@ -48,6 +55,9 @@ public final class CageDjinni {
     public static @Nullable Boolean useOnCage(ItemStack stack, Level level, BlockPos pos, Player player, WrathCageBlockEntity cage) {
         if (!stack.is(FMRegistry.BOUND_DJINNI.get())) {
             return null;
+        }
+        if (!FMCompat.enabled("occultism")) {
+            return Boolean.FALSE;
         }
         if (level.isClientSide()) {
             return Boolean.TRUE;
@@ -64,17 +74,40 @@ public final class CageDjinni {
         return Boolean.TRUE;
     }
 
-    private static void collect(LivingDropsEvent event) {
-        LivingEntity dead = event.getEntity();
-        if (!dead.getPersistentData().contains(TAG, Tag.TAG_LONG) || event.getDrops().isEmpty()
-                || !(dead.level() instanceof ServerLevel level)) {
+    static void mark(ServerLevel level, BlockPos pos, WrathCageBlockEntity cage, Entity spawn) {
+        if (!cage.djinni() || !FMCompat.enabled("occultism")) {
             return;
         }
-        BlockPos cagePos = BlockPos.of(dead.getPersistentData().getLong(TAG));
-        if (!level.isLoaded(cagePos) || !(level.getBlockEntity(cagePos) instanceof WrathCageBlockEntity cage) || !cage.djinni()) {
+        var data = spawn.getPersistentData();
+        data.putLong(TAG, pos.asLong());
+        data.putString(DIMENSION, level.dimension().location().toString());
+        data.putString(BINDING, cage.djinniBinding());
+    }
+
+    private static void collect(LivingDropsEvent event) {
+        LivingEntity dead = event.getEntity();
+        if (!FMCompat.enabled("occultism") || event.getDrops().isEmpty()
+                || !(dead.level() instanceof ServerLevel deathLevel)) {
+            return;
+        }
+        var data = dead.getPersistentData();
+        String binding = data.getString(BINDING);
+        ResourceLocation dimension = ResourceLocation.tryParse(data.getString(DIMENSION));
+        // Old marks lacked an identity. Their drops stay with the mob.
+        if (!data.contains(TAG, Tag.TAG_LONG) || binding.isEmpty() || dimension == null) {
+            return;
+        }
+        ServerLevel level = deathLevel.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, dimension));
+        BlockPos cagePos = BlockPos.of(data.getLong(TAG));
+        if (level == null || !level.isLoaded(cagePos)
+                || !(level.getBlockEntity(cagePos) instanceof WrathCageBlockEntity cage)
+                || !cage.djinni() || !binding.equals(cage.djinniBinding())) {
             return;
         }
         for (Direction d : Direction.values()) {
+            if (!level.isLoaded(cagePos.relative(d))) {
+                continue;
+            }
             IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, cagePos.relative(d), d.getOpposite());
             if (handler == null) {
                 continue;

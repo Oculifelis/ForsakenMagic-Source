@@ -87,6 +87,12 @@ public final class FMSpellBehaviors {
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<RotbaneModifier>> ROTBANE = BEHAVIORS.register("rotbane",
             () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, RotbaneModifier.CODEC));
 
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<VoidBargainEffect>> VOID_BARGAIN = BEHAVIORS.register("void_bargain",
+            () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, VoidBargainEffect.CODEC));
+
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<TomeBindingModifier>> TOME_BINDING = BEHAVIORS.register("tome_binding",
+            () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, TomeBindingModifier.CODEC));
+
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<TaglockHexModifier>> TAGLOCK_HEX = BEHAVIORS.register("taglock_hex",
             () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, TaglockHexModifier.CODEC));
 

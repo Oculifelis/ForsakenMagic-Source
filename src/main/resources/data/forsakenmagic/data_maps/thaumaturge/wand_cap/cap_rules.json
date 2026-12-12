@@ -223,6 +223,24 @@
         "stronger_in": "undergarden:undergarden",
         "stronger_factor": 2
       }
+    },
+    "forsakenmagic:ichor": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 7,
+      "hit_effect": {
+        "type": "void",
+        "duration": 100,
+        "strength": 1,
+        "mob_effect": "voidscape:ichor"
+      }
+    },
+    "forsakenmagic:titanite": {
+      "base": 1,
+      "special": 0,
+      "aspects": [],
+      "craft_cost": 7
     }
   }
 }

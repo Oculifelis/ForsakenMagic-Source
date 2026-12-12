@@ -63,7 +63,7 @@ public final class PartRules {
      * instead of hurting the creature.
      */
     public enum Element implements StringRepresentable {
-        FIRE, ICE, LIGHTNING, SOUL;
+        FIRE, ICE, LIGHTNING, SOUL, VOID;
 
         public static final Codec<Element> CODEC = StringRepresentable.fromEnum(Element::values);
 

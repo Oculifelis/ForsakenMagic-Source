@@ -165,6 +165,7 @@ public final class FMTuning {
         DEFAULTS.put("cincinnasite_cap.discount", new Spec(20, 0, 100));
         DEFAULTS.put("cincinnasite_cap.min_light", new Spec(12, 0, 15));
         DEFAULTS.put("terminite_cap.max_discount", new Spec(30, 0, 100));
+        DEFAULTS.put("titanite_cap.max_discount", new Spec(30, 0, 100));
         DEFAULTS.put("thallasium_cap.discount", new Spec(25, 0, 100));
         DEFAULTS.put("luminous_cap.per_luck", new Spec(5, 0, 100));
         DEFAULTS.put("luminous_cap.max_discount", new Spec(30, 0, 100));
@@ -319,6 +320,20 @@ public final class FMTuning {
         DEFAULTS.put("moonworm_lantern.cone_degrees", new Spec(30, 1, 90));
         DEFAULTS.put("moonworm_lantern.max_marks", new Spec(64, 0, 512));
         DEFAULTS.put("moonworm_lantern.cooldown_ticks", new Spec(100, 1, 6000));
+        // Vice robe sin perks (new, 0.19): Wrath Strength level below a share of max health, Envy Weakness level and seconds
+        // on attackers, Pride armour toughness, Lust Regeneration level and seconds after a kill, Sloth share of hunger drain
+        // kept while standing still, Greed Luck and extra experience share, Gluttony extra hunger per food.
+        DEFAULTS.put("vice_robe.wrath_health_fraction", new Spec(0.5, 0, 1));
+        DEFAULTS.put("vice_robe.wrath_strength_level", new Spec(1, 1, 5));
+        DEFAULTS.put("vice_robe.envy_weakness_level", new Spec(1, 1, 5));
+        DEFAULTS.put("vice_robe.envy_weakness_seconds", new Spec(3, 0, 600));
+        DEFAULTS.put("vice_robe.pride_toughness", new Spec(2, 0, 20));
+        DEFAULTS.put("vice_robe.lust_regen_level", new Spec(1, 1, 5));
+        DEFAULTS.put("vice_robe.lust_regen_seconds", new Spec(4, 0, 600));
+        DEFAULTS.put("vice_robe.sloth_drain_kept", new Spec(0, 0, 1));
+        DEFAULTS.put("vice_robe.greed_luck", new Spec(1, 0, 10));
+        DEFAULTS.put("vice_robe.greed_xp_bonus", new Spec(0.2, 0, 10));
+        DEFAULTS.put("vice_robe.gluttony_hunger", new Spec(1, 0, 20));
     }
 
     private static volatile Map<String, Double> values = Map.of();

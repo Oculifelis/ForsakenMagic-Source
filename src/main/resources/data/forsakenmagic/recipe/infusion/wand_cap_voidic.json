@@ -1,7 +1,7 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
+      "type": "forsakenmagic:compat",
       "modid": "voidscape"
     }
   ],
@@ -36,7 +36,7 @@
   ],
   "instability": 3,
   "research": {
-    "entry": "forsakenmagic:cap_voidic"
+    "entry": "forsakenmagic:caps_voidscape"
   },
   "result": {
     "id": "forsakenmagic:wand_cap_voidic"

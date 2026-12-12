@@ -1,5 +1,7 @@
 package com.forsakenmagic;
 
+import com.forsakenmagic.compat.FMCompat;
+
 import com.forsakenmagic.block.WrathCageBlockEntity;
 import com.forsakenmagic.item.MobCrystalItem;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
@@ -13,7 +15,16 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.api.capability.IPlayerKnowledge;
+import com.leclowndu93150.thaumaturge.api.spell.CastStyle;
+import com.leclowndu93150.thaumaturge.api.spell.Spell;
+import com.leclowndu93150.thaumaturge.api.spell.SpellNode;
+import com.leclowndu93150.thaumaturge.api.spell.Spells;
+import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
+import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -44,6 +55,8 @@ final class SelfTest {
             NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
                 run(e.getServer().registryAccess());
                 runAuditFixes(e.getServer().overworld());
+                checkResearchMigration();
+                checkPaidSpell(e.getServer().overworld());
             });
         }
     }
@@ -134,7 +147,7 @@ final class SelfTest {
                     "plain=" + plainOk + " badDuration=" + badDuration + " badType=" + badType);
 
             // Botania flowers on 1.21.1 must use their own block loot tables, never minecraft:blocks/poppy.
-            if (ModList.get().isLoaded("botania")) {
+            if (FMCompat.enabled("botania")) {
                 List<String> flowers = List.of("bloodthorn", "euclidaisy", "tainthistle", "whisperweed");
                 int ownLoot = 0;
                 for (String name : flowers) {
@@ -183,6 +196,44 @@ final class SelfTest {
         } catch (Exception ex) {
             ForsakenMagic.LOG.error("SELFTEST FAIL audit fixes crashed", ex);
         }
+    }
+
+    private static void checkResearchMigration() {
+        var backing = new PlayerKnowledge();
+        var knowledge = IPlayerKnowledge.viewOf(backing);
+        var base = ForsakenMagic.id("rod_infernal");
+        var legacy = ForsakenMagic.legacyId("rod_tainted");
+        var merged = ForsakenMagic.id("rods_forsaken");
+        knowledge.addResearch(base);
+        knowledge.addResearch(legacy);
+        knowledge.setResearchStage(base, 2);
+        knowledge.setResearchStage(legacy, 1);
+        backing.markComplete(legacy);
+        int migrated = LegacyIds.migrate(knowledge, backing::markComplete);
+        if (migrated != 2 || !knowledge.isResearchComplete(merged) || knowledge.researchStage(merged) < 2
+                || knowledge.researchList().contains(base) || knowledge.researchList().contains(legacy)
+                || LegacyIds.migrate(knowledge, backing::markComplete) != 0) {
+            throw new IllegalStateException("Research migration must retain progress and completion and be safe to repeat");
+        }
+        report(true, "merged rod research survives migration", merged.toString());
+    }
+
+    private static void checkPaidSpell(ServerLevel level) {
+        var caster = EntityType.PIG.create(level);
+        if (caster == null) {
+            throw new IllegalStateException("Could not create Blood Price test caster");
+        }
+        var disarm = new SpellNode(ResourceKey.create(SpellPart.REGISTRY_KEY, ForsakenMagic.id("disarm")),
+                Optional.empty(), Map.of(), List.of());
+        var bloodPrice = new SpellNode(ResourceKey.create(SpellPart.REGISTRY_KEY, ForsakenMagic.id("blood_price")),
+                Optional.empty(), Map.of("level", 1), List.of(disarm));
+        Spell spell = new Spell(CastStyle.INSTANT, bloodPrice);
+        float before = caster.getHealth();
+        Spells.cast(caster, spell, 1);
+        if (caster.getHealth() != before - 2) {
+            throw new IllegalStateException("Blood Price must debit the quoted amount exactly once");
+        }
+        report(true, "Blood Price exact payment through spell API", "2 health");
     }
 
     private static void report(boolean ok, String name, String detail) {

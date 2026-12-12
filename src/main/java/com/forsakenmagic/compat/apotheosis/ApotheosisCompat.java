@@ -1,5 +1,7 @@
 package com.forsakenmagic.compat.apotheosis;
 
+import com.forsakenmagic.compat.FMCompat;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 
@@ -20,7 +22,7 @@ public final class ApotheosisCompat {
     }
 
     public static boolean loaded() {
-        return ModList.get().isLoaded(MODID);
+        return FMCompat.enabled(MODID);
     }
 
     public static void register(IEventBus modBus) {

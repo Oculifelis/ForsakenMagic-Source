@@ -1,5 +1,7 @@
 package com.forsakenmagic.event;
 
+import com.forsakenmagic.compat.FMCompat;
+
 import com.forsakenmagic.FMComponents;
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.ForsakenMagic;
@@ -46,7 +48,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 public final class FMCurioEvents {
     public static final TagKey<Block> HELLFIRE_KINDLING = TagKey.create(Registries.BLOCK, ForsakenMagic.id("hellfire_kindling"));
-    private static final boolean CURIOS = ModList.get().isLoaded("curios");
+    private static final boolean CURIOS = FMCompat.enabled("curios");
 
     private FMCurioEvents() {
     }
@@ -96,7 +98,7 @@ public final class FMCurioEvents {
         RandomSource rand = player.getRandom();
         List<ResourceKey<IAspect>> primals = TTAspects.PRIMALS;
         for (int i = 0; i < doses; i++) {
-            vis.merge(primals.get(rand.nextInt(primals.size())), scale, (a, b) -> Math.min(cap, a + b));
+            vis.merge(primals.get(rand.nextInt(primals.size())), Math.min(cap, scale), (a, b) -> (int) Math.min(cap, (long) a + b));
         }
         collar.set(FMComponents.COLLAR_VIS.get(), Map.copyOf(vis));
     }

@@ -53,17 +53,19 @@ public final class SlothfulSigilDelivery implements SpellBehavior {
         final SpellContinuation rest;
         final UUID caster;
         final long expires;
+        final long order;
         final int cooldown;
         final Optional<Holder<SoundEvent>> sound;
         int charges;
         long readyAt;
 
-        Sigil(BlockPos pos, SpellContinuation rest, UUID caster, long expires, int cooldown, int charges,
+        Sigil(BlockPos pos, SpellContinuation rest, UUID caster, long expires, long order, int cooldown, int charges,
               Optional<Holder<SoundEvent>> sound) {
             this.pos = pos;
             this.rest = rest;
             this.caster = caster;
             this.expires = expires;
+            this.order = order;
             this.cooldown = cooldown;
             this.charges = charges;
             this.sound = sound;
@@ -72,6 +74,8 @@ public final class SlothfulSigilDelivery implements SpellBehavior {
 
     /** Live runes for each dimension, oldest first. */
     private static final Map<ResourceKey<Level>, List<Sigil>> SIGILS = new HashMap<>();
+
+    private static long nextOrder;
 
     private final int charges;
     private final float chargesPerPower;
@@ -116,12 +120,16 @@ public final class SlothfulSigilDelivery implements SpellBehavior {
         int count = Math.min(maxCharges, Math.max(1, charges + Math.round(chargesPerPower * ctx.power())));
         List<Sigil> list = SIGILS.computeIfAbsent(level.dimension(), k -> new ArrayList<>());
         list.removeIf(s -> s.pos.equals(pos));
-        List<Sigil> own = list.stream().filter(s -> s.caster.equals(caster.getUUID())).toList();
+        long now = level.getGameTime();
+        List<Sigil> own = SIGILS.values().stream().flatMap(List::stream)
+                .filter(s -> s.caster.equals(caster.getUUID()) && s.expires >= now && s.charges > 0)
+                .sorted(java.util.Comparator.comparingLong(s -> s.order)).toList();
         for (int n = 0; n <= own.size() - maxSigils; n++) {
-            list.remove(own.get(n));
+            Sigil oldest = own.get(n);
+            SIGILS.values().forEach(runes -> runes.remove(oldest));
         }
-        list.add(new Sigil(pos.immutable(), ctx.continuation(), caster.getUUID(), level.getGameTime() + lifetimeSeconds * 20L,
-                cooldownTicks, count, sound));
+        list.add(new Sigil(pos.immutable(), ctx.continuation(), caster.getUUID(), now + lifetimeSeconds * 20L,
+                nextOrder++, cooldownTicks, count, sound));
         level.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 20, 0.4, 0.05, 0.4, 0.3);
         FMSpell.play(ctx, sound, pos.getCenter(), 0.6F, 0.5F);
     }
@@ -172,5 +180,6 @@ public final class SlothfulSigilDelivery implements SpellBehavior {
 
     static void onStopping(ServerStoppingEvent event) {
         SIGILS.clear();
+        nextOrder = 0;
     }
 }

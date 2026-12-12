@@ -82,7 +82,9 @@ final class FMSpell {
         LivingEntity caster = ctx.caster();
         Vec3 eye = target.position();
         Vec3 look = target.direction().normalize().scale(reach);
-        EntityHitResult hit = ProjectileUtil.getEntityHitResult(ctx.level(), caster, eye, eye.add(look),
+        Vec3 end = ctx.level().clip(new ClipContext(eye, eye.add(look),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster)).getLocation();
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(ctx.level(), caster, eye, end,
                 caster.getBoundingBox().expandTowards(look).inflate(1), e -> e.isAlive() && e != caster && !e.isSpectator(), 0F);
         return hit == null ? Optional.empty() : Optional.of(hit.getEntity());
     }

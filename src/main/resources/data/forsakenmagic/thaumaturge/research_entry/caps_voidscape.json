@@ -1,12 +1,12 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
+      "type": "forsakenmagic:compat",
       "modid": "voidscape"
     }
   ],
   "category": "forsakenmagic:forsakenmagic",
-  "name": "research.forsakenmagic.cap_voidic.title",
+  "name": "research.forsakenmagic.caps_voidscape.title",
   "parents": [
     "forsakenmagic:forsakenmagic_basics",
     "thaumaturge:cap_thaumium"
@@ -14,11 +14,13 @@
   "column": -2,
   "row": 10,
   "icons": [
-    "forsakenmagic:wand_cap_voidic"
+    "forsakenmagic:wand_cap_voidic",
+    "forsakenmagic:wand_cap_ichor",
+    "forsakenmagic:wand_cap_titanite"
   ],
   "stages": [
     {
-      "text": "research.forsakenmagic.cap_voidic.stage_0",
+      "text": "research.forsakenmagic.caps_voidscape.stage_0",
       "required_knowledge": [
         {
           "type": "theory",
@@ -33,9 +35,11 @@
       ]
     },
     {
-      "text": "research.forsakenmagic.cap_voidic.stage_1",
+      "text": "research.forsakenmagic.caps_voidscape.stage_1",
       "recipes": [
-        "forsakenmagic:infusion/wand_cap_voidic"
+        "forsakenmagic:infusion/wand_cap_voidic",
+        "forsakenmagic:infusion/wand_cap_ichor",
+        "forsakenmagic:infusion/wand_cap_titanite"
       ]
     }
   ],

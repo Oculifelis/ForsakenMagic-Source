@@ -4,11 +4,11 @@
       "type": "neoforge:or",
       "values": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "neovitae"
         },
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "bloodmagic"
         }
       ]

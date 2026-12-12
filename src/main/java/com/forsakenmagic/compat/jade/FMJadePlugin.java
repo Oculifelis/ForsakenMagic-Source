@@ -1,5 +1,7 @@
 package com.forsakenmagic.compat.jade;
 
+import com.forsakenmagic.compat.FMCompat;
+
 import com.forsakenmagic.ForsakenMagic;
 import com.forsakenmagic.block.CageUpgrades;
 import com.forsakenmagic.block.WrathCageBlock;
@@ -33,11 +35,17 @@ public final class FMJadePlugin implements IWailaPlugin {
 
     @Override
     public void register(IWailaCommonRegistration registration) {
+        if (!FMCompat.on("jade")) {
+            return;
+        }
         registration.registerBlockDataProvider(CageData.INSTANCE, WrathCageBlockEntity.class);
     }
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
+        if (!FMCompat.on("jade")) {
+            return;
+        }
         registration.registerBlockComponent(CageLines.INSTANCE, WrathCageBlock.class);
     }
 

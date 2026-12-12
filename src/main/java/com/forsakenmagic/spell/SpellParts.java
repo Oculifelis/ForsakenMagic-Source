@@ -18,12 +18,12 @@ public final class SpellParts {
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BloodPriceModifier::onPre);
         NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, SpellParts::onPost);
         NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, ViceBrandEffect::onDeath);
+        NeoForge.EVENT_BUS.addListener(ViceBrandEffect::clean);
+        NeoForge.EVENT_BUS.addListener(ViceBrandEffect::clear);
+        NeoForge.EVENT_BUS.addListener(EchoOfEnvyEffect::clear);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, InscriptionCosts::onInscribe);
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, EchoOfEnvyEffect::onPre);
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, EchoOfEnvyEffect::onEffect);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, FeastModifier::onEffect);
         NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, FeastModifier::onDamage);
         NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, SlothfulSigilDelivery::onLevelTick);
@@ -32,11 +32,10 @@ public final class SpellParts {
     }
 
     private static void onPost(SpellCastEvent.Post event) {
-        BloodPriceModifier.onPost(event);
         WarpSurgeModifier.onPost(event);
         FeastModifier.onPost(event);
-        EchoOfEnvyEffect.onPost(event);
         RotbaneModifier.onPost(event);
+        TomeBindingModifier.onPost(event);
     }
 
     /** The behaviour of a spell node's part, or null when the part is unknown. */

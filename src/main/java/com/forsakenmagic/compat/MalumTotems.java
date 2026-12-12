@@ -16,7 +16,7 @@ public final class MalumTotems {
     }
 
     public static void register(IEventBus modBus) {
-        if (MalumCompat.loaded()) {
+        if (net.neoforged.fml.ModList.get().isLoaded(MalumCompat.MODID)) {
             com.forsakenmagic.compat.malum.SinTotemContent.init(modBus);
         }
     }

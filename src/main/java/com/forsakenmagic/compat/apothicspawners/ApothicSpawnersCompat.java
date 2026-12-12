@@ -1,5 +1,7 @@
 package com.forsakenmagic.compat.apothicspawners;
 
+import com.forsakenmagic.compat.FMCompat;
+
 import com.forsakenmagic.FMComponents;
 import com.forsakenmagic.block.CageUpgrades;
 import com.forsakenmagic.block.WrathCageBlockEntity;
@@ -34,7 +36,7 @@ public final class ApothicSpawnersCompat {
     }
 
     public static boolean loaded() {
-        return ModList.get().isLoaded(MODID);
+        return FMCompat.enabled(MODID);
     }
 
     public static void register() {

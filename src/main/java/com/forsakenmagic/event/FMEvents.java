@@ -365,8 +365,13 @@ public final class FMEvents {
             return;
         }
         if (BuiltInRegistries.ITEM.getKey(event.getResult().getItem()).equals(ForsakenMagic.id("eldritch_orb"))) {
-            ItemStack pearl = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("thaumaturge",
-                    "primordial_pearl")));
+            ItemStack catalyst = event.getCatalyst();
+            if (!com.forsakenmagic.compat.NeoVitaeCompat.loaded()
+                    || !BuiltInRegistries.ITEM.getKey(catalyst.getItem()).equals(
+                            ResourceLocation.fromNamespaceAndPath("thaumaturge", "primordial_pearl"))) {
+                return;
+            }
+            ItemStack pearl = catalyst.copyWithCount(1);
             if (!player.getInventory().add(pearl)) {
                 player.drop(pearl, false);
             }

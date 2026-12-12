@@ -2,6 +2,7 @@ package com.forsakenmagic;
 
 import com.leclowndu93150.thaumaturge.api.capability.IPlayerKnowledge;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
+import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.api.capability.ResearchFlag;
 import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
@@ -86,7 +87,27 @@ public final class LegacyIds {
     }
 
     private static ResourceLocation renamed(ResourceLocation old) {
-        return old.getNamespace().equals(ForsakenMagic.LEGACY_MODID) ? ForsakenMagic.id(old.getPath().replace(ForsakenMagic.LEGACY_MODID, ForsakenMagic.MODID)) : null;
+        boolean legacy = old.getNamespace().equals(ForsakenMagic.LEGACY_MODID);
+        if (!legacy && !old.getNamespace().equals(ForsakenMagic.MODID)) {
+            return null;
+        }
+        String path = legacy ? old.getPath().replace(ForsakenMagic.LEGACY_MODID, ForsakenMagic.MODID) : old.getPath();
+        String merged = switch (path) {
+            case "cap_aeternium", "cap_terminite", "cap_thallasium" -> "caps_betterend";
+            case "cap_arsonist", "cap_lunatic", "cap_shadow", "cap_volucite" -> "caps_aerialhell";
+            case "cap_froststeel", "cap_utherium" -> "caps_undergarden";
+            case "cap_sunstone", "cap_vinteum" -> "caps_arsmagica";
+            case "cap_voidic" -> "caps_voidscape";
+            case "cap_elementium", "cap_manasteel", "cap_terrasteel" -> "caps_botania";
+            case "rod_darkwood" -> "rods_trees_of_power";
+            case "rod_dragonbone", "rod_dreadwood" -> "rods_iceandfire";
+            case "rod_golden_beech", "rod_shadow_pine", "rod_stellar" -> "rods_aerialhell";
+            case "rod_grongle", "rod_smogstem" -> "rods_undergarden";
+            case "rod_infernal", "rod_tainted" -> "rods_forsaken";
+            case "rod_skyroot", "rod_wisproot" -> "rods_aether";
+            default -> path;
+        };
+        return legacy || !merged.equals(path) ? ForsakenMagic.id(merged) : null;
     }
 
     private static void migrateKnowledge(PlayerEvent.PlayerLoggedInEvent event) {
@@ -97,16 +118,21 @@ public final class LegacyIds {
         if (knowledge == null) {
             return;
         }
-        int moved = migrate(knowledge);
+        Object backing = PlayerResearchAccess.of(player);
+        int moved = migrate(knowledge, id -> {
+            if (backing instanceof PlayerKnowledge impl) {
+                impl.markComplete(id);
+            }
+        });
         if (moved > 0) {
             knowledge.sync(player);
-            ForsakenMagic.LOG.info("Moved {} research records of {} from the old forbidden ids", moved,
+            ForsakenMagic.LOG.info("Moved {} research records of {} to current ids", moved,
                     player.getScoreboardName());
         }
     }
 
-    /** Moves research, stages, flags, completion and research points from the old namespace. Returns records moved. */
-    static int migrate(IPlayerKnowledge knowledge) {
+    /** Moves research, stages, flags and completion from retired IDs and transfers legacy research points. Returns records moved. */
+    static int migrate(IPlayerKnowledge knowledge, java.util.function.Consumer<ResourceLocation> complete) {
         int moved = 0;
         for (ResourceLocation old : new ArrayList<>(knowledge.researchList())) {
             ResourceLocation now = renamed(old);
@@ -123,8 +149,12 @@ public final class LegacyIds {
                     knowledge.setResearchFlag(now, flag);
                 }
             }
-            if (knowledge.isResearchComplete(old) && (Object) knowledge instanceof PlayerKnowledge impl) {
-                impl.markComplete(now);
+            // Either completed predecessor grandfathers the shared entry and its recipes.
+            if (knowledge.isResearchComplete(old) && !knowledge.isResearchComplete(now)) {
+                complete.accept(now);
+                if (!knowledge.isResearchComplete(now)) {
+                    continue;
+                }
             }
             knowledge.removeResearch(old);
             moved++;

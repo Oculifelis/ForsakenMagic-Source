@@ -86,6 +86,9 @@ public final class BotaniaContent {
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
         BREWS.register(bus);
+        if (!com.forsakenmagic.compat.BotaniaCompat.loaded()) {
+            return;
+        }
         InkwellMana.register(bus);
         SmelterExoflame.register(bus);
         UrnApothecary.register();

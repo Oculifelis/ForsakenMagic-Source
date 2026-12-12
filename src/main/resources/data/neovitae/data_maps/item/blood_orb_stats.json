@@ -1,10 +1,18 @@
 {
   "values": {
     "forsakenmagic:eldritch_orb": {
-      "tier": 5,
-      "animaCapacity": 25000000,
-      "fillRate": 50,
-      "fluidCapacity": 14000
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "neovitae"
+        }
+      ],
+      "value": {
+        "tier": 5,
+        "animaCapacity": 25000000,
+        "fillRate": 50,
+        "fluidCapacity": 14000
+      }
     }
   }
 }

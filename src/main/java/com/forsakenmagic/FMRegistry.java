@@ -119,6 +119,8 @@ public final class FMRegistry {
 
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    /** Every vice robe set piece, for the client armour models (client/ViceRobeModels). */
+    public static final java.util.List<DeferredItem<ArmorItem>> VICE_PIECES = new java.util.ArrayList<>();
 
     public static final DeferredRegister<WandRod> RODS = DeferredRegister.create(WandRod.REGISTRY_KEY, MODID);
 
@@ -453,6 +455,10 @@ public final class FMRegistry {
     // Undergarden Froststeel caps (new, 0.17): damaging spells chill and slow, twice as hard in the Undergarden
     // (cap_rules hit_effect).
     public static final DeferredHolder<WandCap, WandCap> CAP_FROSTSTEEL = cap("froststeel");
+    // Voidscape caps (new, 0.19 on 1.21.1): ichor puts Voidscape's Ichor and a voidic hit on what damaging spells strike
+    // (cap_rules hit_effect), titanite costs less vis the higher the caster's Voidscape paranoia (event/WandBonusEvents).
+    public static final DeferredHolder<WandCap, WandCap> CAP_ICHOR = cap("ichor");
+    public static final DeferredHolder<WandCap, WandCap> CAP_TITANITE = cap("titanite");
 
     public static final DeferredHolder<WandCap, WandCap> CAP_SUNSTONE = cap("sunstone");
 
@@ -631,6 +637,8 @@ public final class FMRegistry {
     public static final DeferredItem<ItemWandCap> WAND_CAP_KNIGHTMETAL = capItem("knightmetal", CAP_KNIGHTMETAL);
     public static final DeferredItem<ItemWandCap> WAND_CAP_STEELEAF = capItem("steeleaf", CAP_STEELEAF);
     public static final DeferredItem<ItemWandCap> WAND_CAP_FROSTSTEEL = capItem("froststeel", CAP_FROSTSTEEL);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_ICHOR = capItem("ichor", CAP_ICHOR);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_TITANITE = capItem("titanite", CAP_TITANITE);
     // Twilight Forest trophy charges (new, 0.17): one is used up when a spell holding the matching trophy part is
     // inscribed (spell/TrophyTraitEffect).
     public static final DeferredItem<Item> TROPHY_CHARGE_NAGA = tab(item("trophy_charge_naga", Item::new,
@@ -779,23 +787,46 @@ public final class FMRegistry {
             p -> p.stacksTo(16)));
 
     /**
-     * Vice robes (new, 0.18): a chest-slot robe for each sin (item/FMArmor). Each has its own worn texture and
-     * armour material; while worn it counts toward that sin's aspect discount like the ring (data/fundamentum/data_maps).
+     * Vice robes (new, 0.18; full sets 0.19): hood, robe, leggings and boots for each sin (item/FMArmor). Worn, each piece
+     * counts toward its sin's aspect discount like the ring (data/fundamentum/data_maps); the robe also carries the sin
+     * perk (item/RobePerks). The robe, hood and boots use their own models (client/ViceRobeModels).
      */
-    public static final DeferredItem<ArmorItem> ROBE_WRATH = robe("wrath");
-    public static final DeferredItem<ArmorItem> ROBE_ENVY = robe("envy");
-    public static final DeferredItem<ArmorItem> ROBE_GLUTTONY = robe("gluttony");
-    public static final DeferredItem<ArmorItem> ROBE_GREED = robe("greed");
-    public static final DeferredItem<ArmorItem> ROBE_LUST = robe("lust");
-    public static final DeferredItem<ArmorItem> ROBE_PRIDE = robe("pride");
-    public static final DeferredItem<ArmorItem> ROBE_SLOTH = robe("sloth");
+    public static final DeferredItem<ArmorItem> HOOD_WRATH = vice("hood", "wrath", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> ROBE_WRATH = vice("robe", "wrath", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> LEGGINGS_WRATH = vice("leggings", "wrath", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> BOOTS_WRATH = vice("boots", "wrath", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<ArmorItem> HOOD_ENVY = vice("hood", "envy", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> ROBE_ENVY = vice("robe", "envy", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> LEGGINGS_ENVY = vice("leggings", "envy", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> BOOTS_ENVY = vice("boots", "envy", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<ArmorItem> HOOD_GLUTTONY = vice("hood", "gluttony", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> ROBE_GLUTTONY = vice("robe", "gluttony", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> LEGGINGS_GLUTTONY = vice("leggings", "gluttony", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> BOOTS_GLUTTONY = vice("boots", "gluttony", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<ArmorItem> HOOD_GREED = vice("hood", "greed", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> ROBE_GREED = vice("robe", "greed", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> LEGGINGS_GREED = vice("leggings", "greed", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> BOOTS_GREED = vice("boots", "greed", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<ArmorItem> HOOD_LUST = vice("hood", "lust", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> ROBE_LUST = vice("robe", "lust", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> LEGGINGS_LUST = vice("leggings", "lust", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> BOOTS_LUST = vice("boots", "lust", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<ArmorItem> HOOD_PRIDE = vice("hood", "pride", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> ROBE_PRIDE = vice("robe", "pride", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> LEGGINGS_PRIDE = vice("leggings", "pride", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> BOOTS_PRIDE = vice("boots", "pride", ArmorItem.Type.BOOTS);
+    public static final DeferredItem<ArmorItem> HOOD_SLOTH = vice("hood", "sloth", ArmorItem.Type.HELMET);
+    public static final DeferredItem<ArmorItem> ROBE_SLOTH = vice("robe", "sloth", ArmorItem.Type.CHESTPLATE);
+    public static final DeferredItem<ArmorItem> LEGGINGS_SLOTH = vice("leggings", "sloth", ArmorItem.Type.LEGGINGS);
+    public static final DeferredItem<ArmorItem> BOOTS_SLOTH = vice("boots", "sloth", ArmorItem.Type.BOOTS);
 
-    private static DeferredItem<ArmorItem> robe(String sin) {
+    private static DeferredItem<ArmorItem> vice(String piece, String sin, ArmorItem.Type type) {
         var material = com.forsakenmagic.item.FMArmor.robe(sin);
-        return tab(item("robe_" + sin,
-                p -> new ArmorItem(material, ArmorItem.Type.CHESTPLATE, p),
-                p -> p.durability(ArmorItem.Type.CHESTPLATE.getDurability(com.forsakenmagic.item.FMArmor.ROBE_DURABILITY))
-                        .rarity(Rarity.UNCOMMON)));
+        DeferredItem<ArmorItem> item = tab(item(piece + "_" + sin,
+                p -> new ArmorItem(material, type, p),
+                p -> p.durability(type.getDurability(com.forsakenmagic.item.FMArmor.ROBE_DURABILITY)).rarity(Rarity.UNCOMMON)));
+        VICE_PIECES.add(item);
+        return item;
     }
 
     // ---- phase 4: scribing tools, worn items ----

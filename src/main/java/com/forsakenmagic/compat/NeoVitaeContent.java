@@ -40,7 +40,7 @@ final class NeoVitaeContent {
                 .set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 1)
                 .set(TTDataComponents.STACK_WARP.get(), 5)));
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey().equals(com.forsakenmagic.FMRegistry.TAB.getKey())) {
+            if (NeoVitaeCompat.loaded() && e.getTabKey().equals(com.forsakenmagic.FMRegistry.TAB.getKey())) {
                 e.accept(ELDRITCH_ORB.get());
             }
         });

@@ -4,35 +4,35 @@
       "type": "neoforge:or",
       "values": [
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "netherex"
         },
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "architects_palette"
         },
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "iceandfire"
         },
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "bhc"
         },
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "eternalnether"
         },
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "legendary_monsters"
         },
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "mna"
         },
         {
-          "type": "neoforge:mod_loaded",
+          "type": "forsakenmagic:compat",
           "modid": "tconstruct"
         }
       ]

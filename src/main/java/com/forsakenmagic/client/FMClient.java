@@ -10,6 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
  * Client hooks that 26.1 does in assets/forsakenmagic/items: the morphic tools tint their second layer with the colour
@@ -30,5 +31,10 @@ public final class FMClient {
     static void setup(FMLClientSetupEvent e) {
         e.enqueueWork(() -> ItemProperties.register(FMRegistry.MOB_CRYSTAL.get(), ForsakenMagic.id("filled"),
                 (stack, level, entity, seed) -> stack.has(FMComponents.MOB.get()) ? 1.0F : 0.0F));
+    }
+
+    @SubscribeEvent
+    static void extensions(RegisterClientExtensionsEvent e) {
+        ViceRobeModels.extensions(e);
     }
 }

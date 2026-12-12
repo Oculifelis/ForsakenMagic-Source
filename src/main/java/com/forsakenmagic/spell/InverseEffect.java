@@ -62,9 +62,10 @@ public final class InverseEffect extends AbstractEffectBehavior {
         }
         int left = Math.round(count + perPower * power);
         List<MobEffectInstance> active = new ArrayList<>(living.getActiveEffects());
-        int turned = 0;
+        List<MobEffectInstance> remove = new ArrayList<>();
+        List<MobEffectInstance> add = new ArrayList<>();
         for (MobEffectInstance e : active) {
-            if (turned >= left) {
+            if (remove.size() >= left) {
                 break;
             }
             ResourceLocation from = e.getEffect().unwrapKey().map(k -> k.location()).orElse(null);
@@ -73,10 +74,13 @@ public final class InverseEffect extends AbstractEffectBehavior {
             if (opposite.isEmpty()) {
                 continue;
             }
-            living.removeEffect(e.getEffect());
-            living.addEffect(new MobEffectInstance(opposite.get(), e.getDuration(), e.getAmplifier(), e.isAmbient(), e.isVisible()), ctx.caster());
-            turned++;
+            remove.add(e);
+            add.add(new MobEffectInstance(opposite.get(), e.getDuration(), e.getAmplifier(),
+                    e.isAmbient(), e.isVisible(), e.showIcon()));
         }
+        remove.forEach(e -> living.removeEffect(e.getEffect()));
+        add.forEach(e -> living.addEffect(e, ctx.caster()));
+        int turned = add.size();
         if (turned > 0) {
             ctx.level().sendParticles(ParticleTypes.REVERSE_PORTAL, living.getX(), living.getY(0.6), living.getZ(), 12 * turned, 0.3, 0.4, 0.3, 0.05);
             FMSpell.play(ctx, sound, living.position(), 0.8F, 0.6F);

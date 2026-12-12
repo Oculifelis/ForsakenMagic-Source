@@ -23,7 +23,8 @@ public final class ForsakenMagic {
     public static final String LEGACY_MODID = "forbidden";
     public static final Logger LOG = LogUtils.getLogger();
 
-    public ForsakenMagic(IEventBus modBus) {
+    public ForsakenMagic(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        com.forsakenmagic.compat.FMCompat.register(container, modBus);
         LegacyIds.register(modBus);
         com.forsakenmagic.item.FMArmor.register(modBus);
         FMRegistry.register(modBus);
@@ -44,6 +45,7 @@ public final class ForsakenMagic {
         com.forsakenmagic.compat.TinkererCompat.register();
         com.forsakenmagic.compat.TwilightCompat.register();
         com.forsakenmagic.compat.UndergardenCompat.register();
+        com.forsakenmagic.compat.VoidscapeCompat.register();
         com.forsakenmagic.compat.WitcheryCompat.register();
         com.forsakenmagic.item.WarpPactItem.register();
         com.forsakenmagic.compat.apotheosis.ApotheosisCompat.register(modBus);
@@ -51,6 +53,8 @@ public final class ForsakenMagic {
         com.forsakenmagic.compat.apothicspawners.ApothicSpawnersCompat.register();
         com.forsakenmagic.block.CageDjinni.register();
         com.forsakenmagic.item.CorruptedPrimewell.register();
+        com.forsakenmagic.item.DiscountTooltip.register();
+        com.forsakenmagic.item.RobePerks.register();
         com.forsakenmagic.spell.SpellParts.register();
         com.forsakenmagic.golem.FMGolems.register(modBus);
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {

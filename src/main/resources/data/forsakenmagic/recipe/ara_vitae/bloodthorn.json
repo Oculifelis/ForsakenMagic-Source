@@ -1,11 +1,11 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
+      "type": "forsakenmagic:compat",
       "modid": "botania"
     },
     {
-      "type": "neoforge:mod_loaded",
+      "type": "forsakenmagic:compat",
       "modid": "neovitae"
     }
   ],

@@ -26,6 +26,9 @@ public final class EvilCraftCompat {
         if (mb <= 0) {
             return true;
         }
+        if (!FMCompat.on("evilcraft")) {
+            return false;
+        }
         var inventory = player.getInventory();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack stack = inventory.getItem(slot);

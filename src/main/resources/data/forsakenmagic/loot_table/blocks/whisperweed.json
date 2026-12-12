@@ -1,5 +1,5 @@
 {
-  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "botania"}],
+  "neoforge:conditions": [{"type": "forsakenmagic:compat", "modid": "botania"}],
   "type": "minecraft:block",
   "pools": [
     {

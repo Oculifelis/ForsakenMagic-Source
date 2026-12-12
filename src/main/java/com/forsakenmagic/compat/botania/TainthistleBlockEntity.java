@@ -30,6 +30,9 @@ public final class TainthistleBlockEntity extends GeneratingFlowerBlockEntity {
 
     @Override
     public void tickFlower() {
+        if (!com.forsakenmagic.compat.BotaniaCompat.loaded()) {
+            return;
+        }
         super.tickFlower();
         ticks++;
         if (level == null || level.isClientSide()) {

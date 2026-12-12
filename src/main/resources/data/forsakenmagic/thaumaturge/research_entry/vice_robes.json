@@ -1,0 +1,77 @@
+{
+  "category": "forsakenmagic:forsakenmagic",
+  "name": "research.forsakenmagic.vice_robes.title",
+  "parents": [
+    "forsakenmagic:forsakenmagic_basics"
+  ],
+  "column": -5,
+  "row": 2,
+  "icons": [
+    "forsakenmagic:robe_wrath"
+  ],
+  "stages": [
+    {
+      "text": "research.forsakenmagic.vice_robes.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forsakenmagic.vice_robes.stage_1",
+      "recipes": [
+        "forsakenmagic:hood_wrath",
+        "forsakenmagic:robe_wrath",
+        "forsakenmagic:leggings_wrath",
+        "forsakenmagic:boots_wrath",
+        "forsakenmagic:hood_envy",
+        "forsakenmagic:robe_envy",
+        "forsakenmagic:leggings_envy",
+        "forsakenmagic:boots_envy",
+        "forsakenmagic:hood_gluttony",
+        "forsakenmagic:robe_gluttony",
+        "forsakenmagic:leggings_gluttony",
+        "forsakenmagic:boots_gluttony",
+        "forsakenmagic:hood_greed",
+        "forsakenmagic:robe_greed",
+        "forsakenmagic:leggings_greed",
+        "forsakenmagic:boots_greed",
+        "forsakenmagic:hood_lust",
+        "forsakenmagic:robe_lust",
+        "forsakenmagic:leggings_lust",
+        "forsakenmagic:boots_lust",
+        "forsakenmagic:hood_pride",
+        "forsakenmagic:robe_pride",
+        "forsakenmagic:leggings_pride",
+        "forsakenmagic:boots_pride",
+        "forsakenmagic:hood_sloth",
+        "forsakenmagic:robe_sloth",
+        "forsakenmagic:leggings_sloth",
+        "forsakenmagic:boots_sloth"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forsakenmagic:ira",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -36,6 +36,9 @@ public final class WhisperweedBlockEntity extends FunctionalFlowerBlockEntity {
 
     @Override
     public void tickFlower() {
+        if (!com.forsakenmagic.compat.BotaniaCompat.loaded()) {
+            return;
+        }
         super.tickFlower();
         ticks++;
         if (level == null || level.isClientSide() || redstoneSignal > 0) {

@@ -63,7 +63,9 @@ public final class SinTotemContent {
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
-        SinTotemEvents.register();
+        if (com.forsakenmagic.compat.MalumCompat.loaded()) {
+            SinTotemEvents.register();
+        }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             SinTotemClient.register(modBus);
         }

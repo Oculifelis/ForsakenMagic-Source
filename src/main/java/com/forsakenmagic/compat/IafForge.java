@@ -36,19 +36,26 @@ public final class IafForge {
         return "iceandfire".equals(key.getNamespace()) && key.getPath().contains("forge") && key.getPath().contains(element.id());
     }
 
-    /** Sends one tick of breath into the forge at {@code pos}; false when there is no forge part that took it. */
-    public static boolean push(Level level, BlockPos pos, HeartElement element, double power) {
-        if (!isForge(level, pos, element)) {
-            return false;
+    /** Checks that a loaded forge part actually exposes a compatible receiver. */
+    public static boolean canPush(Level level, BlockPos pos, HeartElement element) {
+        return receiver(level, pos, element) != null;
+    }
+
+    private static BlockEntity receiver(Level level, BlockPos pos, HeartElement element) {
+        if (!FMCompat.enabled("iceandfire") || !level.isLoaded(pos) || !isForge(level, pos, element)) {
+            return null;
         }
         BlockEntity be = level.getBlockEntity(pos);
+        return be != null && METHODS.computeIfAbsent(be.getClass(), IafForge::find) != NONE ? be : null;
+    }
+
+    /** Sends one tick of breath into the forge at the specified position. */
+    public static boolean push(Level level, BlockPos pos, HeartElement element, double power) {
+        BlockEntity be = receiver(level, pos, element);
         if (be == null) {
             return false;
         }
-        Method m = METHODS.computeIfAbsent(be.getClass(), IafForge::find);
-        if (m == NONE) {
-            return false;
-        }
+        Method m = METHODS.get(be.getClass());
         try {
             if (m.getParameterCount() == 0) {
                 m.invoke(be);

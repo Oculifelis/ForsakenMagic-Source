@@ -128,7 +128,7 @@ public class SinTotemPoleBlockEntity extends BlockEntity {
     }
 
     void serverTick(ServerLevel server) {
-        if (!active) {
+        if (!com.forsakenmagic.compat.MalumCompat.loaded() || !active) {
             return;
         }
         if (server.getGameTime() % 20 == 0 && !onBase()) {
@@ -144,7 +144,7 @@ public class SinTotemPoleBlockEntity extends BlockEntity {
 
     void clientTick() {
         glowOld = glow;
-        glow = lit ? Math.min(1.0F, glow + 0.05F) : Math.max(0.0F, glow - 0.05F);
+        glow = lit && com.forsakenmagic.compat.MalumCompat.loaded() ? Math.min(1.0F, glow + 0.05F) : Math.max(0.0F, glow - 0.05F);
     }
 
     /** 0 dark to 1 fully lit, for the renderer. */

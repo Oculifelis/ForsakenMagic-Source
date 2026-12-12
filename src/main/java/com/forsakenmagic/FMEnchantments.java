@@ -190,6 +190,7 @@ public final class FMEnchantments {
                     if (!e.getItem().is(corruption.value().drops())) {
                         return false;
                     }
+                    int converted = 0;
                     for (int n = 0; n < e.getItem().getCount(); n++) {
                         ItemStack out = ItemStack.EMPTY;
                         if (!aspects.isEmpty()) {
@@ -202,8 +203,13 @@ public final class FMEnchantments {
                             out = new ItemStack(shards.get(rand.nextInt(shards.size())));
                         }
                         if (!out.isEmpty()) {
+                            converted++;
                             extra.add(new ItemEntity(level, e.getX(), e.getY(), e.getZ(), out));
                         }
+                    }
+                    if (converted < e.getItem().getCount()) {
+                        e.getItem().shrink(converted);
+                        return false;
                     }
                     return true;
                 });

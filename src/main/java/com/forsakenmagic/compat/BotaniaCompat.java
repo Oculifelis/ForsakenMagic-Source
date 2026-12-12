@@ -16,7 +16,7 @@ public final class BotaniaCompat {
 
     public static boolean loaded() {
         if (loaded == null) {
-            loaded = ModList.get().isLoaded(MODID);
+            loaded = FMCompat.enabled(MODID);
         }
         return loaded;
     }
@@ -24,7 +24,7 @@ public final class BotaniaCompat {
     /** True when the Botania present is Botania Revived (same modid, API under velrondevs.botania). */
     public static boolean revived() {
         if (revived == null) {
-            revived = loaded() && hasClass("velrondevs.botania.api.BotaniaAPI") && !hasClass("vazkii.botania.api.BotaniaAPI");
+            revived = hasClass("velrondevs.botania.api.BotaniaAPI") && !hasClass("vazkii.botania.api.BotaniaAPI");
         }
         return revived;
     }
@@ -40,7 +40,7 @@ public final class BotaniaCompat {
 
     /** Registers the Botania-only content (the four flowers) when Botania or Botania Revived is present. */
     public static void register(IEventBus bus) {
-        if (!loaded()) {
+        if (!ModList.get().isLoaded(MODID)) {
             return;
         }
         if (revived()) {

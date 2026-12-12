@@ -2,6 +2,7 @@ package com.forsakenmagic.item;
 
 import com.forsakenmagic.ForsakenMagic;
 import com.forsakenmagic.data.FMTuning;
+import com.forsakenmagic.compat.FMCompat;
 import com.leclowndu93150.thaumaturge.api.warp.IPlayerWarp;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
@@ -44,6 +45,9 @@ public class WarpPactItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (!FMCompat.enabled("witchery")) {
+            return InteractionResultHolder.pass(stack);
+        }
         if (!(player instanceof ServerPlayer sp)) {
             return InteractionResultHolder.success(stack);
         }
@@ -79,6 +83,9 @@ public class WarpPactItem extends Item {
         if (player.level().getGameTime() >= pact.getLong("End")) {
             player.getPersistentData().remove(TAG);
             player.displayClientMessage(Component.translatable("message.forsakenmagic.warp_pact.ended"), true);
+            return;
+        }
+        if (!FMCompat.enabled("witchery")) {
             return;
         }
         IPlayerWarp warp = WarpHelper.getWarp(player);

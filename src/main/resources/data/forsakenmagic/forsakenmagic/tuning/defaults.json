@@ -162,6 +162,9 @@
   "terminite_cap": {
     "max_discount": 30
   },
+  "titanite_cap": {
+    "max_discount": 30
+  },
   "thallasium_cap": {
     "discount": 25
   },
@@ -420,5 +423,18 @@
     "cone_degrees": 30,
     "max_marks": 64,
     "cooldown_ticks": 100
+  },
+  "vice_robe": {
+    "wrath_health_fraction": 0.5,
+    "wrath_strength_level": 1,
+    "envy_weakness_level": 1,
+    "envy_weakness_seconds": 3,
+    "pride_toughness": 2,
+    "lust_regen_level": 1,
+    "lust_regen_seconds": 4,
+    "sloth_drain_kept": 0,
+    "greed_luck": 1,
+    "greed_xp_bonus": 0.2,
+    "gluttony_hunger": 1
   }
 }
