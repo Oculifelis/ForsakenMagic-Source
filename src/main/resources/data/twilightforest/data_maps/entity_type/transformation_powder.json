@@ -13,7 +13,18 @@
       "transform_to": "thaumaturge:taint_crawler"
     },
     "thaumaturge:brainy_zombie": {
-      "transform_to": "minecraft:zombie"
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
+        }
+      ],
+      "value": {
+        "transform_to": "minecraft:zombie"
+      }
     },
     "thaumaturge:brainy_husk": {
       "transform_to": "minecraft:husk"

@@ -96,7 +96,6 @@ public final class LegacyIds {
             case "cap_aeternium", "cap_terminite", "cap_thallasium" -> "caps_betterend";
             case "cap_arsonist", "cap_lunatic", "cap_shadow", "cap_volucite" -> "caps_aerialhell";
             case "cap_froststeel", "cap_utherium" -> "caps_undergarden";
-            case "cap_sunstone", "cap_vinteum" -> "caps_arsmagica";
             case "cap_voidic" -> "caps_voidscape";
             case "cap_elementium", "cap_manasteel", "cap_terrasteel" -> "caps_botania";
             case "rod_darkwood" -> "rods_trees_of_power";

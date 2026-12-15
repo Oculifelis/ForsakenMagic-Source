@@ -120,10 +120,6 @@
     {
       "id": "betterend:cubozoa",
       "required": false
-    },
-    {
-      "id": "arsmagicalegacy:mana_creeper",
-      "required": false
     }
   ]
 }

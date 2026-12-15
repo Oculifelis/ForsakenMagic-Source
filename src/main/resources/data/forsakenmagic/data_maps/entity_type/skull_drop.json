@@ -1,0 +1,10 @@
+{
+  "values": {
+    "minecraft:skeleton": {"item": "minecraft:skeleton_skull", "base": 3, "per_looting": 1},
+    "minecraft:wither_skeleton": {"item": "minecraft:wither_skeleton_skull", "base": 3, "per_looting": 1},
+    "minecraft:zombie": {"item": "minecraft:zombie_head", "base": 2, "per_looting": 2},
+    "minecraft:creeper": {"item": "minecraft:creeper_head", "base": 2, "per_looting": 2},
+    "minecraft:piglin": {"item": "minecraft:piglin_head", "base": 2, "per_looting": 2},
+    "minecraft:piglin_brute": {"item": "minecraft:piglin_head", "base": 2, "per_looting": 2}
+  }
+}

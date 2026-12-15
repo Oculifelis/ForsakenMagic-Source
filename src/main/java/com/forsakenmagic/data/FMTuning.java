@@ -169,13 +169,8 @@ public final class FMTuning {
         DEFAULTS.put("thallasium_cap.discount", new Spec(25, 0, 100));
         DEFAULTS.put("luminous_cap.per_luck", new Spec(5, 0, 100));
         DEFAULTS.put("luminous_cap.max_discount", new Spec(30, 0, 100));
-        DEFAULTS.put("sunstone_cap.discount", new Spec(20, 0, 100));
         // Haunted Harvest treats count as Nether eating anywhere.
         DEFAULTS.put("gluttony_treats.chance", new Spec(0.2, 0, 1));
-        // FM: ManaWandUpdate getCost 1.4 mana per centivis, 0.8 with vinteum caps (now per vis: x100).
-        DEFAULTS.put("witchwood_core.interval_ticks", new Spec(100, 1, 1200));
-        DEFAULTS.put("witchwood_core.mana_per_vis", new Spec(140, 0, 100_000));
-        DEFAULTS.put("witchwood_core.vinteum_mana_per_vis", new Spec(80, 0, 100_000));
         // Occultism compat (new): the otherworld core refills only under the Third Eye.
         DEFAULTS.put("otherworld_core.interval_ticks", new Spec(100, 1, 1200));
         DEFAULTS.put("otherworld_core.fill", new Spec(0.5, 0, 1));

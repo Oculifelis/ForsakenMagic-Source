@@ -53,7 +53,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * while burning or in the Nether, lunatic crystal under the night sky (most at full moon), shadow crystal in the dark.
  *
  * <p>Phase 9 caps (0.11.0): cincinnasite in bright light, terminite the lower your health, thallasium in water or rain,
- * luminous crystal with Luck, sunstone by day under open sky, sinwoven (Thaumaturgic Tinkerer) with warp.
+ * luminous crystal with Luck, sinwoven (Thaumaturgic Tinkerer) with warp.
  *
  * <p>Cores fed by events rather than by ticking: the golden beech core takes a share of the experience its holder gains,
  * the jellyshroom core turns falls into vis and softens them, the dreadwood core feeds on undead kills and the nebulous
@@ -153,9 +153,6 @@ public final class WandBonusEvents {
         if (cap == FMRegistry.CAP_LUMINOUS.get()) {
             return Math.min(FMTuning.get("luminous_cap.max_discount"),
                     Math.max(0, player.getAttributeValue(Attributes.LUCK)) * FMTuning.get("luminous_cap.per_luck"));
-        }
-        if (cap == FMRegistry.CAP_SUNSTONE.get()) {
-            return level.isDay() && level.canSeeSky(pos) ? FMTuning.get("sunstone_cap.discount") : 0;
         }
         if (cap == FMRegistry.CAP_SHADOW.get()) {
             return level.getMaxLocalRawBrightness(pos) <= FMTuning.get("shadow_cap.max_light") ? FMTuning.get("shadow_cap.discount") : 0;

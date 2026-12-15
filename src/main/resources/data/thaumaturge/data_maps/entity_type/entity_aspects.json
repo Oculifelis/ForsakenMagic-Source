@@ -841,6 +841,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -863,6 +870,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -889,6 +903,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -915,6 +936,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -945,6 +973,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -967,6 +1002,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -989,6 +1031,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -4364,270 +4413,6 @@
         },
         {
           "aspect": "thaumaturge:gelum",
-          "amount": 2
-        }
-      ]
-    },
-    "arsmagicalegacy:water_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:aqua",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:fire_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:ignis",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:earth_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:terra",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:air_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:aer",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:ice_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:gelum",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:lightning_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:potentia",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:nature_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:life_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:victus",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:arcane_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:cognitio",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:ender_guardian": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 12
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:alienis",
-          "amount": 10
-        }
-      ]
-    },
-    "arsmagicalegacy:mana_creeper": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:perditio",
-          "amount": 4
-        },
-        {
-          "aspect": "forsakenmagic:ira",
-          "amount": 2
-        }
-      ]
-    },
-    "arsmagicalegacy:dryad": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 6
-        },
-        {
-          "aspect": "forsakenmagic:luxuria",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:humanus",
           "amount": 2
         }
       ]

@@ -13,7 +13,9 @@ only with Botania; recipes and research gated on `botania`).
 
 Off on 1.21.1 because the other mod has no 1.21.1 build (recipes and entries stay gated on the mod id, code is inert):
 - Warp Transfer focus (Warp Theory port), Tithe focus (Thaumaturgic Concilium), Hexblight focus (Tainted Magic).
-- Ars Magica Legacy mana refill for the witchwood core and staff (`compat/ArsMagicaCompat` is a stub).
+
+Left out of 1.21.1 entirely because Ars Magica Legacy has no 1.21.1 build: the witchwood core and staff, the vinteum
+and sunstone caps, their research, recipes, aspects and mob entries (removed 2026-12-15).
 
 Cosmetic: taint leaves are plain leaves; 1.21.1 has no falling-leaf particles.
 

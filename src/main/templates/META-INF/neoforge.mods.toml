@@ -57,12 +57,6 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
-[[dependencies.${mod_id}]]
-    modId="arsmagicalegacy"
-    type="optional"
-    versionRange="[0,)"
-    ordering="NONE"
-    side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="occultism"

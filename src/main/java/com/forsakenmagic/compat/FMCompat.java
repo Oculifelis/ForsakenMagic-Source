@@ -25,11 +25,11 @@ public final class FMCompat {
     /** Mod ids with compat in this mod, one config key each. */
     public static final List<String> MODULES = List.of(
             "aerialhell", "aether_ii", "alexsmobs", "apotheosis", "apothic_spawners", "architects_palette",
-            "arsmagicalegacy", "betterend", "betternether", "bhc", "bloodmagic", "botania", "casters_gauntlet",
+            "betterend", "betternether", "bhc", "bloodmagic", "botania", "casters_gauntlet",
             "conjurer_illager", "curios", "eternalnether", "evilcraft", "forbidden_arcanus", "hauntedharvest",
             "iceandfire", "jade", "jei", "legendary_monsters", "malum", "mna", "neovitae", "netherex", "occultism",
             "reliquary", "rootsclassic", "taintedmagic", "tconstruct", "thaumaturgicconcilium", "thaumaturgictinkerer",
-            "twilightforest", "undergarden", "voidscape", "warptheory", "witchery");
+            "thaumictwilight", "twilightforest", "undergarden", "voidscape", "warptheory", "witchery");
 
     public static final String FILE = ForsakenMagic.MODID + "-common.toml";
     private static final Map<String, ModConfigSpec.BooleanValue> TOGGLES = new LinkedHashMap<>();

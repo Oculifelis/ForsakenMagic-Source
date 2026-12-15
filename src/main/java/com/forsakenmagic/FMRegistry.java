@@ -17,8 +17,6 @@ import com.forsakenmagic.wand.SmokeCore;
 
 import com.forsakenmagic.wand.InfernalCore;
 
-import com.forsakenmagic.wand.ManaCore;
-
 import com.forsakenmagic.wand.LivingwoodCore;
 
 import com.forsakenmagic.wand.OtherworldCore;
@@ -38,6 +36,7 @@ import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 
+import com.forsakenmagic.compat.FMCompat;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWandCap;
 
 import com.leclowndu93150.thaumaturge.content.wands.ItemWandRod;
@@ -188,22 +187,6 @@ public final class FMRegistry {
 
 
 
-    // FM: Config.witchwoodCoreCap 100. Refills from the holder's Ars Magica Legacy mana.
-
-    public static final DeferredHolder<WandRod, WandRod> ROD_WITCHWOOD = RODS.register("witchwood", () -> makeRod("witchwood",
-
-            ForsakenMagic.id("textures/models/wand_rod_witchwood.png"), new ManaCore(), false, false, false,
-
-            ForsakenMagic.id("rod_witchwood")));
-
-    // FM: STAFF_ROD_WITCHWOOD. Thaumaturge staves hold 2.5x their wand rod (silverwood 100 -> 250, cost 9 -> 24).
-
-    public static final DeferredHolder<WandRod, WandRod> ROD_WITCHWOOD_STAFF = RODS.register("witchwood_staff", () -> makeRod("witchwood_staff",
-
-            ForsakenMagic.id("textures/models/wand_rod_witchwood.png"), new ManaCore(), false, true, false,
-
-            ForsakenMagic.id("rod_witchwood_staff")));
-
     // FM: Config.livingwoodCoreCap / dreamwoodCoreCap 100, YandereWandUpdate. Refill from Botania mana, hotbar only.
 
     public static final DeferredHolder<WandRod, WandRod> ROD_LIVINGWOOD = RODS.register("livingwood", () -> makeRod("livingwood",
@@ -218,7 +201,7 @@ public final class FMRegistry {
 
             ForsakenMagic.id("rod_dreamwood")));
 
-    // FM: STAFF_ROD_DREAMWOOD, runes on. Sized like the witchwood staff.
+    // FM: STAFF_ROD_DREAMWOOD, runes on. Thaumaturge staves hold 2.5x their wand rod.
 
     public static final DeferredHolder<WandRod, WandRod> ROD_DREAMWOOD_STAFF = RODS.register("dreamwood_staff", () -> makeRod("dreamwood_staff",
 
@@ -433,9 +416,9 @@ public final class FMRegistry {
 
     // Phase 9 caps (0.11.0): cincinnasite (BetterNether) in bright light, terminite (BetterEnd) the lower your health,
 
-    // thallasium (BetterEnd) in water or rain, luminous crystal (Apotheosis) with Luck, sunstone (Ars Magica Legacy) by
+    // thallasium (BetterEnd) in water or rain, luminous crystal (Apotheosis) with Luck.
 
-    // day. Aeternium (BetterEnd) is plainly better than thaumium; the Ice and Fire dragonsteels hold their element.
+    // Aeternium (BetterEnd) is plainly better than thaumium; the Ice and Fire dragonsteels hold their element.
 
     public static final DeferredHolder<WandCap, WandCap> CAP_CINCINNASITE = cap("cincinnasite");
 
@@ -460,8 +443,6 @@ public final class FMRegistry {
     public static final DeferredHolder<WandCap, WandCap> CAP_ICHOR = cap("ichor");
     public static final DeferredHolder<WandCap, WandCap> CAP_TITANITE = cap("titanite");
 
-    public static final DeferredHolder<WandCap, WandCap> CAP_SUNSTONE = cap("sunstone");
-
     public static final DeferredHolder<WandCap, WandCap> CAP_AETERNIUM = cap("aeternium");
 
     public static final DeferredHolder<WandCap, WandCap> CAP_DRAGONSTEEL_FIRE = cap("dragonsteel_fire");
@@ -483,10 +464,6 @@ public final class FMRegistry {
     // FM: DarkWandCap("alchemical", 0.9, [WATER], 0.8, 7). Cheaper aqua; a blood core with these caps costs less LP.
 
     public static final DeferredHolder<WandCap, WandCap> CAP_ALCHEMICAL = cap("alchemical");
-
-    // FM: DarkWandCap("vinteum", 0.9, 6). Every cost down a tenth; a witchwood core with these caps costs less mana.
-
-    public static final DeferredHolder<WandCap, WandCap> CAP_VINTEUM = cap("vinteum");
 
     // FM: DarkWandCap("manasteel", 0.9, 6), ("elementium", 0.8, 9), ("terrasteel", 1.8, 1): terrasteel costs more, as in FM.
 
@@ -525,14 +502,6 @@ public final class FMRegistry {
     public static final DeferredItem<ItemWandRod> STAFF_ROD_BLOOD = tab(item("staff_rod_blood",
 
             p -> new ItemWandRod(p, ROD_BLOOD_STAFF), p -> p.rarity(Rarity.RARE)));
-
-    public static final DeferredItem<ItemWandRod> WAND_ROD_WITCHWOOD = tab(item("wand_rod_witchwood",
-
-            p -> new ItemWandRod(p, ROD_WITCHWOOD), p -> p.rarity(Rarity.UNCOMMON)));
-
-    public static final DeferredItem<ItemWandRod> STAFF_ROD_WITCHWOOD = tab(item("staff_rod_witchwood",
-
-            p -> new ItemWandRod(p, ROD_WITCHWOOD_STAFF), p -> p.rarity(Rarity.RARE)));
 
     public static final DeferredItem<ItemWandRod> WAND_ROD_OTHERWORLD = tab(item("wand_rod_otherworld",
 
@@ -633,8 +602,8 @@ public final class FMRegistry {
 
     public static final DeferredItem<ItemWandCap> WAND_CAP_LUMINOUS = capItem("luminous", CAP_LUMINOUS);
     public static final DeferredItem<ItemWandCap> WAND_CAP_SINWOVEN = capItem("sinwoven", CAP_SINWOVEN);
-    public static final DeferredItem<ItemWandCap> WAND_CAP_FIERY = capItem("fiery", CAP_FIERY);
-    public static final DeferredItem<ItemWandCap> WAND_CAP_KNIGHTMETAL = capItem("knightmetal", CAP_KNIGHTMETAL);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_FIERY = twilightCapItem("fiery", CAP_FIERY);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_KNIGHTMETAL = twilightCapItem("knightmetal", CAP_KNIGHTMETAL);
     public static final DeferredItem<ItemWandCap> WAND_CAP_STEELEAF = capItem("steeleaf", CAP_STEELEAF);
     public static final DeferredItem<ItemWandCap> WAND_CAP_FROSTSTEEL = capItem("froststeel", CAP_FROSTSTEEL);
     public static final DeferredItem<ItemWandCap> WAND_CAP_ICHOR = capItem("ichor", CAP_ICHOR);
@@ -668,8 +637,6 @@ public final class FMRegistry {
     public static final DeferredItem<Item> ROTTEN_SLOTH_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_sloth_crystal"));
     public static final DeferredItem<Item> ROTTEN_WRATH_CRYSTAL = tab(ITEMS.registerSimpleItem("rotten_wrath_crystal"));
 
-    public static final DeferredItem<ItemWandCap> WAND_CAP_SUNSTONE = capItem("sunstone", CAP_SUNSTONE);
-
     public static final DeferredItem<ItemWandCap> WAND_CAP_AETERNIUM = capItem("aeternium", CAP_AETERNIUM);
 
     public static final DeferredItem<ItemWandCap> WAND_CAP_DRAGONSTEEL_FIRE = capItem("dragonsteel_fire", CAP_DRAGONSTEEL_FIRE);
@@ -687,10 +654,6 @@ public final class FMRegistry {
     public static final DeferredItem<ItemWandCap> WAND_CAP_ALCHEMICAL = tab(item("wand_cap_alchemical",
 
             p -> new ItemWandCap(p, CAP_ALCHEMICAL), p -> p.rarity(Rarity.UNCOMMON)));
-
-    public static final DeferredItem<ItemWandCap> WAND_CAP_VINTEUM = tab(item("wand_cap_vinteum",
-
-            p -> new ItemWandCap(p, CAP_VINTEUM), p -> p.rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<ItemWandRod> WAND_ROD_LIVINGWOOD = rodItem("livingwood", ROD_LIVINGWOOD, Rarity.UNCOMMON);
 
@@ -985,6 +948,18 @@ public final class FMRegistry {
 
         return tab(item("wand_cap_" + metal, p -> new ItemWandCap(p, cap), p -> p.rarity(Rarity.UNCOMMON)));
 
+    }
+
+    /**
+     * A Twilight Forest cap that Thaumic Twilight also makes under the same name. While that mod is loaded and its compat
+     * switch is on, ours reads "(Forsaken Magic)" after the name so the two can be told apart; the item id stays the same.
+     */
+    private static DeferredItem<ItemWandCap> twilightCapItem(String metal, DeferredHolder<WandCap, WandCap> cap) {
+        return tab(item("wand_cap_" + metal, p -> new ItemWandCap(p, cap), p -> {
+            p.rarity(Rarity.UNCOMMON);
+            return FMCompat.enabled("thaumictwilight") ? p.component(DataComponents.ITEM_NAME,
+                    Component.translatable("item." + MODID + ".wand_cap_" + metal + ".thaumictwilight")) : p;
+        }));
     }
 
 

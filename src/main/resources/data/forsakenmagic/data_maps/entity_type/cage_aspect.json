@@ -1980,24 +1980,6 @@
         }
       ],
       "value": "thaumaturge:terra"
-    },
-    "arsmagicalegacy:dryad": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": "thaumaturge:herba"
-    },
-    "arsmagicalegacy:mana_creeper": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "arsmagicalegacy"
-        }
-      ],
-      "value": "thaumaturge:praecantatio"
     }
   }
 }

@@ -18,11 +18,6 @@
     "blood_mb_per_vis": 50,
     "alchemical_blood_mb_per_vis": 40
   },
-  "witchwood_core": {
-    "interval_ticks": 100,
-    "mana_per_vis": 140,
-    "vinteum_mana_per_vis": 80
-  },
   "otherworld_core": {
     "interval_ticks": 100,
     "fill": 0.5,
@@ -171,9 +166,6 @@
   "luminous_cap": {
     "per_luck": 5,
     "max_discount": 30
-  },
-  "sunstone_cap": {
-    "discount": 20
   },
   "gluttony_treats": {
     "chance": 0.2

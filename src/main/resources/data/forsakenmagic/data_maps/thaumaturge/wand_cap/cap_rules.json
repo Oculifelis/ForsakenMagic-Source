@@ -76,12 +76,6 @@
       "aspects": [],
       "craft_cost": 7
     },
-    "forsakenmagic:sunstone": {
-      "base": 1,
-      "special": 0,
-      "aspects": [],
-      "craft_cost": 6
-    },
     "forsakenmagic:aeternium": {
       "base": 0.85,
       "special": 0,
@@ -143,12 +137,6 @@
         "thaumaturge:aqua"
       ],
       "craft_cost": 7
-    },
-    "forsakenmagic:vinteum": {
-      "base": 0.9,
-      "special": 0,
-      "aspects": [],
-      "craft_cost": 6
     },
     "forsakenmagic:manasteel": {
       "base": 0.9,

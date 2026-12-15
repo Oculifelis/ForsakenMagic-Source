@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "forsakenmagic:wand_cap_alchemical",
-    "forsakenmagic:wand_cap_vinteum",
     "forsakenmagic:wand_cap_iesnium",
     "forsakenmagic:wand_cap_volucite",
     "forsakenmagic:wand_cap_utherium",
@@ -19,7 +18,6 @@
     "forsakenmagic:wand_cap_dragonsteel_ice",
     "forsakenmagic:wand_cap_dragonsteel_lightning",
     "forsakenmagic:wand_cap_luminous",
-    "forsakenmagic:wand_cap_sunstone",
     "forsakenmagic:wand_cap_manasteel",
     "forsakenmagic:wand_cap_elementium",
     "forsakenmagic:wand_cap_terrasteel",
