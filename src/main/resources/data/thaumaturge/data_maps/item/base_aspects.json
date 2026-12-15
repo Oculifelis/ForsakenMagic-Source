@@ -11115,6 +11115,168 @@
           "amount": 2
         }
       ]
+    },
+    "forsakenmagic:magic_circuit_inlay_blood": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "casters_gauntlet"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        }
+      ]
+    },
+    "forsakenmagic:magic_circuit_inlay_infernal": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "casters_gauntlet"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "forsakenmagic:infernus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        }
+      ]
+    },
+    "forsakenmagic:magic_circuit_inlay_wildwood": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "casters_gauntlet"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        }
+      ]
+    },
+    "forsakenmagic:magic_circuit_inlay_dragonbone": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "casters_gauntlet"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 2
+        }
+      ]
+    },
+    "forsakenmagic:magic_circuit_inlay_rubeus": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "casters_gauntlet"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 2
+        }
+      ]
     }
   }
 }

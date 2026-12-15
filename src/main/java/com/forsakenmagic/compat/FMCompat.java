@@ -29,7 +29,7 @@ public final class FMCompat {
             "conjurer_illager", "curios", "eternalnether", "evilcraft", "forbidden_arcanus", "hauntedharvest",
             "iceandfire", "jade", "jei", "legendary_monsters", "malum", "mna", "neovitae", "netherex", "occultism",
             "reliquary", "rootsclassic", "taintedmagic", "tconstruct", "thaumaturgicconcilium", "thaumaturgictinkerer",
-            "twilightforest", "undergarden", "voidscape", "warptheory", "witchery");
+            "thaumictwilight", "twilightforest", "undergarden", "voidscape", "warptheory", "witchery");
 
     public static final String FILE = ForsakenMagic.MODID + "-common.toml";
     private static final Map<String, ModConfigSpec.BooleanValue> TOGGLES = new LinkedHashMap<>();

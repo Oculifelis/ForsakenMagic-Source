@@ -37,6 +37,22 @@ public final class FMDataMaps {
             ForsakenMagic.id("sin_focus"), Registries.ITEM, com.forsakenmagic.spell.SinFocusRules.CODEC)
             .synced(com.forsakenmagic.spell.SinFocusRules.CODEC, false).build();
 
+    /**
+     * Axe of the Skulltaker heads (data map since 0.20): the head a mob drops and its odds, (base + per_looting x looting)
+     * in 26. Player heads stay in code, since they carry the victim's profile.
+     */
+    public static final DataMapType<EntityType<?>, SkullDrop> SKULL_DROP = DataMapType.builder(ForsakenMagic.id("skull_drop"),
+            Registries.ENTITY_TYPE, SkullDrop.CODEC).build();
+
+    public record SkullDrop(net.minecraft.world.item.Item item, int base, int perLooting) {
+        public static final com.mojang.serialization.Codec<SkullDrop> CODEC =
+                com.mojang.serialization.codecs.RecordCodecBuilder.create(i -> i.group(
+                        net.minecraft.core.registries.BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(SkullDrop::item),
+                        com.mojang.serialization.Codec.INT.fieldOf("base").forGetter(SkullDrop::base),
+                        com.mojang.serialization.Codec.INT.optionalFieldOf("per_looting", 0).forGetter(SkullDrop::perLooting))
+                        .apply(i, SkullDrop::new));
+    }
+
     private FMDataMaps() {
     }
 
@@ -47,6 +63,7 @@ public final class FMDataMaps {
             e.register(CORE_RULES);
             e.register(CAP_RULES);
             e.register(SIN_FOCUS);
+            e.register(SKULL_DROP);
         });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PartRules::reload);
     }

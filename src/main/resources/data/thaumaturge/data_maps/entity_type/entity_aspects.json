@@ -841,6 +841,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -863,6 +870,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -889,6 +903,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -915,6 +936,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -945,6 +973,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -967,6 +1002,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [
@@ -989,6 +1031,13 @@
         {
           "type": "forsakenmagic:compat",
           "modid": "twilightforest"
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "forsakenmagic:compat",
+            "modid": "thaumictwilight"
+          }
         }
       ],
       "value": [

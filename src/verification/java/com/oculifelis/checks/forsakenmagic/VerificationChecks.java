@@ -30,11 +30,13 @@ public final class VerificationChecks {
     private static final String TARGET = "forsakenmagic";
     private static final Logger LOG = LogUtils.getLogger();
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, ID);
-    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load", "vice_robe_sets");
+    private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load", "vice_robe_sets",
+            "thaumic_twilight_overlap");
     static {
         FUNCTIONS.register(TESTS.get(0), () -> VerificationChecks::items);
         FUNCTIONS.register(TESTS.get(1), () -> VerificationChecks::recipes);
         FUNCTIONS.register(TESTS.get(2), () -> VerificationChecks::robes);
+        FUNCTIONS.register(TESTS.get(3), () -> VerificationChecks::twilightOverlap);
     }
 
     public VerificationChecks(IEventBus bus) {
@@ -158,6 +160,43 @@ public final class VerificationChecks {
             h.assertTrue(Math.abs(total - 3.0) < 1.0E-4, "the " + sin + " set saves 3% vis in total, got " + total);
         }
         LOG.info("CHECKS {} vice robe sets: {} sets, {} pieces, {} tooltip lines checked", TARGET, SINS.length, SINS.length * PIECES.length, lines);
+        h.succeed();
+    }
+
+    private static final String[] TWILIGHT_OVERLAP = {"carminite_ghastguard", "carminite_ghastling", "dwarf_rabbit",
+            "king_spider", "lich", "pinch_beetle", "ur_ghast"};
+
+    /** With Thaumic Twilight loaded (and its compat switch on) its aspects and Transformation Powder result win the
+     * entries both mods set, and our Fiery and Knightmetal caps take the "(Forsaken Magic)" name; without it, ours. */
+    private static void twilightOverlap(GameTestHelper h) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("twilightforest")) {
+            LOG.info("CHECKS {} Thaumic Twilight overlap: Twilight Forest absent, nothing to check", TARGET);
+            h.succeed();
+            return;
+        }
+        boolean yield = com.forsakenmagic.compat.FMCompat.enabled("thaumictwilight");
+        Identifier crepusculum = Identifier.fromNamespaceAndPath("thaumictwilight", "crepusculum");
+        for (String mob : TWILIGHT_OVERLAP) {
+            var holder = BuiltInRegistries.ENTITY_TYPE.get(Identifier.fromNamespaceAndPath("twilightforest", mob)).orElseThrow();
+            var list = holder.getData(com.leclowndu93150.thaumaturge.api.aspect.AspectDataMaps.ENTITY_ASPECTS);
+            h.assertTrue(list != null, "twilightforest:" + mob + " has entity aspects");
+            boolean theirs = list.aspects().stream().anyMatch(a -> a.is(crepusculum));
+            h.assertTrue(theirs == yield, "twilightforest:" + mob + (yield ? " uses Thaumic Twilight's aspects" : " uses ours"));
+        }
+        var powder = net.neoforged.neoforge.registries.RegistryManager.getDataMap(Registries.ENTITY_TYPE,
+                Identifier.fromNamespaceAndPath("twilightforest", "transformation_powder"));
+        h.assertTrue(powder != null, "Transformation Powder data map exists");
+        String to = String.valueOf(BuiltInRegistries.ENTITY_TYPE.get(Identifier.fromNamespaceAndPath("thaumaturge", "brainy_zombie"))
+                .orElseThrow().getData(powder));
+        h.assertTrue(yield ? to.contains("loyal_zombie") : to.contains("zombie") && !to.contains("loyal_zombie"),
+                "Brainy zombie powder result " + (yield ? "is Thaumic Twilight's" : "is ours") + ", got " + to);
+        JsonObject lang = asset("lang/en_us.json");
+        for (var cap : List.of(com.forsakenmagic.FMRegistry.WAND_CAP_FIERY, com.forsakenmagic.FMRegistry.WAND_CAP_KNIGHTMETAL)) {
+            var name = new net.minecraft.world.item.ItemStack(cap.get()).getHoverName();
+            String key = name.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getKey() : "";
+            h.assertTrue(key.endsWith(".thaumictwilight") == yield && lang.has(key), cap.getId() + " name key " + key);
+        }
+        LOG.info("CHECKS {} Thaumic Twilight overlap: yield={}, {} mobs, powder, 2 cap names checked", TARGET, yield, TWILIGHT_OVERLAP.length);
         h.succeed();
     }
 }

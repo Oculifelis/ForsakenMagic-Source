@@ -209,7 +209,10 @@ public final class FMEvents {
         }
     }
 
-    /** FM: the Axe of the Skulltaker takes heads, (base + per-looting x looting) in 26; players 1 + looting in 11. */
+    /**
+     * FM: the Axe of the Skulltaker takes heads, (base + per-looting x looting) in 26, from the
+     * {@code forsakenmagic:skull_drop} entity data map; players 1 + looting in 11.
+     */
     private static ItemStack skull(LivingEntity victim, Player killer, int looting, RandomSource rand) {
         EntityType<?> type = victim.getType();
         if (victim instanceof Player target) {
@@ -220,28 +223,12 @@ public final class FMEvents {
             }
             return null;
         }
-        Item item;
-        int odds;
-        if (type == EntityType.SKELETON) {
-            item = Items.SKELETON_SKULL;
-            odds = 3 + looting;
-        } else if (type == EntityType.WITHER_SKELETON) {
-            item = Items.WITHER_SKELETON_SKULL;
-            odds = 3 + looting;
-        } else if (type == EntityType.ZOMBIE) {
-            item = Items.ZOMBIE_HEAD;
-            odds = 2 + 2 * looting;
-        } else if (type == EntityType.CREEPER) {
-            item = Items.CREEPER_HEAD;
-            odds = 2 + 2 * looting;
-        } else if (type == EntityType.PIGLIN || type == EntityType.PIGLIN_BRUTE) {
-            // Not in FM (1.7.10 had no piglins); same odds as zombies.
-            item = Items.PIGLIN_HEAD;
-            odds = 2 + 2 * looting;
-        } else {
+        FMDataMaps.SkullDrop drop = type.builtInRegistryHolder().getData(FMDataMaps.SKULL_DROP);
+        if (drop == null) {
             return null;
         }
-        return rand.nextInt(26) <= odds ? new ItemStack(item) : null;
+        int odds = drop.base() + drop.perLooting() * looting;
+        return rand.nextInt(26) <= odds ? new ItemStack(drop.item()) : null;
     }
 
     private static void add(LivingDropsEvent event, ItemStack stack) {

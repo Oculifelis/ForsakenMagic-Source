@@ -20,6 +20,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess;
 import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
+import com.forsakenmagic.compat.FMCompat;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWandCap;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWandRod;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -305,8 +306,8 @@ public final class FMRegistry {
     public static final DeferredItem<ItemWandCap> WAND_CAP_THALLASIUM = capItem("thallasium", CAP_THALLASIUM);
     public static final DeferredItem<ItemWandCap> WAND_CAP_LUMINOUS = capItem("luminous", CAP_LUMINOUS);
     public static final DeferredItem<ItemWandCap> WAND_CAP_SINWOVEN = capItem("sinwoven", CAP_SINWOVEN);
-    public static final DeferredItem<ItemWandCap> WAND_CAP_FIERY = capItem("fiery", CAP_FIERY);
-    public static final DeferredItem<ItemWandCap> WAND_CAP_KNIGHTMETAL = capItem("knightmetal", CAP_KNIGHTMETAL);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_FIERY = twilightCapItem("fiery", CAP_FIERY);
+    public static final DeferredItem<ItemWandCap> WAND_CAP_KNIGHTMETAL = twilightCapItem("knightmetal", CAP_KNIGHTMETAL);
     public static final DeferredItem<ItemWandCap> WAND_CAP_STEELEAF = capItem("steeleaf", CAP_STEELEAF);
     public static final DeferredItem<ItemWandCap> WAND_CAP_FROSTSTEEL = capItem("froststeel", CAP_FROSTSTEEL);
     public static final DeferredItem<ItemWandCap> WAND_CAP_ICHOR = capItem("ichor", CAP_ICHOR);
@@ -551,6 +552,18 @@ public final class FMRegistry {
 
     private static DeferredItem<ItemWandCap> capItem(String metal, DeferredHolder<WandCap, WandCap> cap) {
         return tab(ITEMS.registerItem("wand_cap_" + metal, p -> new ItemWandCap(p, cap), p -> p.rarity(Rarity.UNCOMMON)));
+    }
+
+    /**
+     * A Twilight Forest cap that Thaumic Twilight also makes under the same name. While that mod is loaded and its compat
+     * switch is on, ours reads "(Forsaken Magic)" after the name so the two can be told apart; the item id stays the same.
+     */
+    private static DeferredItem<ItemWandCap> twilightCapItem(String metal, DeferredHolder<WandCap, WandCap> cap) {
+        return tab(ITEMS.registerItem("wand_cap_" + metal, p -> new ItemWandCap(p, cap), p -> {
+            p.rarity(Rarity.UNCOMMON);
+            return FMCompat.enabled("thaumictwilight")
+                    ? p.overrideDescription("item." + MODID + ".wand_cap_" + metal + ".thaumictwilight") : p;
+        }));
     }
 
     private static DeferredItem<Item> vice(String vice) {
