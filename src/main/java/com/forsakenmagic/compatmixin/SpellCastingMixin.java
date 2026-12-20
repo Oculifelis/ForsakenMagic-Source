@@ -11,7 +11,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import com.leclowndu93150.thaumaturge.api.spell.SpellSummary;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,10 +31,10 @@ public abstract class SpellCastingMixin {
         return event;
     }
 
+    // 1.1.1 inserted InteractionHand after the player. Capture just the player on both signatures.
     @Inject(method = "cast", at = @At("RETURN"))
-    private static void forsakenmagic$refundFailedCast(Player player, ItemStack wand, ItemStack focus, Spell spell,
-            SpellSummary summary, float power, float visFactor, CallbackInfoReturnable<Boolean> result,
-            @Share("bloodPrice") LocalFloatRef paid) {
+    private static void forsakenmagic$refundFailedCast(CallbackInfoReturnable<Boolean> result,
+            @Local(argsOnly = true) Player player, @Share("bloodPrice") LocalFloatRef paid) {
         if (!result.getReturnValue() && paid.get() > 0 && player.isAlive()) {
             player.setHealth(Math.min(player.getMaxHealth(), player.getHealth() + paid.get()));
         }

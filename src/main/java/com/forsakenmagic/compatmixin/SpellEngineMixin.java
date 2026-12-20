@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = SpellEngine.class, remap = false)
 public abstract class SpellEngineMixin {
-    @ModifyExpressionValue(method = "execute", at = @At(value = "INVOKE", target = "Ljava/util/UUID;randomUUID()Ljava/util/UUID;"))
+    // 1.1.1 creates the cast ID in an overload with a trailing InteractionHand. Match the sole UUID allocation.
+    @ModifyExpressionValue(method = "execute*", allow = 1, at = @At(value = "INVOKE", target = "Ljava/util/UUID;randomUUID()Ljava/util/UUID;"))
     private static UUID forsakenmagic$rememberOrigin(UUID castId, LivingEntity caster, ItemStack focus,
             Spell spell, List<SpellTarget> targets, float power) {
         EchoOfEnvyEffect.rememberCast(caster, spell, power, castId);
