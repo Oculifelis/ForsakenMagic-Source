@@ -24,7 +24,21 @@
       "type": "neoforge:components"
     },
     {
-      "item": "forsakenmagic:greed_shard"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        {
+          "item": "forsakenmagic:greed_shard"
+        }
+      ]
     },
     {
       "items": "thaumaturge:essentia_crystal",
@@ -36,7 +50,21 @@
       "type": "neoforge:components"
     },
     {
-      "item": "forsakenmagic:greed_shard"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        {
+          "item": "forsakenmagic:greed_shard"
+        }
+      ]
     }
   ],
   "instability": 4,

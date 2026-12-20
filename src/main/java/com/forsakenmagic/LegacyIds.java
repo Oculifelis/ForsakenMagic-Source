@@ -42,6 +42,12 @@ public final class LegacyIds {
 
     private static void aliasRegistry(RegisterEvent event) {
         Registry<?> registry = event.getRegistry();
+        // Concilium 0.10.0 still decodes the removed Witchwood rod in its thaumaturge trades.
+        // Keep the trade and saved stacks usable without adding Ars Magica content to this port.
+        if (registry == BuiltInRegistries.ITEM) {
+            registry.addAlias(ForsakenMagic.id("wand_rod_witchwood"), ForsakenMagic.id("wand_rod_infernal"));
+            registry.addAlias(ForsakenMagic.legacyId("wand_rod_witchwood"), ForsakenMagic.id("wand_rod_infernal"));
+        }
         int count = 0;
         for (ResourceLocation id : new ArrayList<>(registry.keySet())) {
             if (id.getNamespace().equals(ForsakenMagic.MODID)) {

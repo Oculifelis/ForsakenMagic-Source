@@ -6,7 +6,21 @@
       "item": "thaumaturge:seal_blank"
     },
     {
-      "item": "forsakenmagic:pride_shard"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:superbia"
+            }
+          }
+        },
+        {
+          "item": "forsakenmagic:pride_shard"
+        }
+      ]
     }
   ],
   "result": {

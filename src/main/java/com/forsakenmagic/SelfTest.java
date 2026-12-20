@@ -13,6 +13,9 @@ import com.forsakenmagic.wand.PartRules;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess;
+import com.leclowndu93150.thaumaturge.content.infusion.InfusionInput;
+import com.leclowndu93150.thaumaturge.content.infusion.InfusionRecipe;
+import com.leclowndu93150.thaumaturge.content.spell.casting.SpellCasting;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.api.capability.IPlayerKnowledge;
@@ -37,6 +40,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
@@ -56,6 +61,16 @@ final class SelfTest {
                 run(e.getServer().registryAccess());
                 runAuditFixes(e.getServer().overworld());
                 checkResearchMigration();
+                checkViceCrafts(e.getServer().overworld());
+                report(BuiltInRegistries.ITEM.getHolder(ForsakenMagic.id("wand_rod_witchwood"))
+                        .map(h -> h.value() == FMRegistry.WAND_ROD_INFERNAL.get()).orElse(false),
+                        "Concilium Witchwood trade resolves", "infernal rod");
+                var level = e.getServer().overworld();
+                var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+                var item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("thaumaturge", "wand"));
+                var wand = ItemWand.create(item, FMRegistry.CAP_ALCHEMICAL.get(), FMRegistry.ROD_INFERNAL.get(), false);
+                item.onUseTick(level, player, wand, 19);
+                report(!SpellCasting.channels(ItemStack.EMPTY), "unfocused wand loads SpellCasting", "empty focus");
                 checkPaidSpell(e.getServer().overworld());
             });
         }
@@ -105,14 +120,7 @@ final class SelfTest {
 
             // All 8 vice crystals resolve to valid essentia crystal stacks.
             var aspectReg = reg.lookupOrThrow(IAspect.REGISTRY_KEY);
-            List<ResourceKey<IAspect>> vices = List.of(
-                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("ira")),
-                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("invidia")),
-                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("superbia")),
-                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("luxuria")),
-                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("desidia")),
-                    ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("gula")),
-                    TTAspects.DESIDERIUM, TTAspects.VITIUM);
+            var vices = viceAspects();
             int validCrystals = 0;
             for (var key : vices) {
                 var holder = aspectReg.get(key).orElse(null);
@@ -216,6 +224,62 @@ final class SelfTest {
             throw new IllegalStateException("Research migration must retain progress and completion and be safe to repeat");
         }
         report(true, "merged rod research survives migration", merged.toString());
+    }
+
+    private static ItemStack craft(ServerLevel level, ItemStack... stacks) {
+        var input = CraftingInput.of(stacks.length, 1, List.of(stacks));
+        return level.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+                .map(r -> r.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+    }
+
+    private static List<ResourceKey<IAspect>> viceAspects() {
+        return List.of(ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("ira")),
+                ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("invidia")),
+                ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("superbia")),
+                ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("luxuria")),
+                ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("desidia")),
+                ResourceKey.create(IAspect.REGISTRY_KEY, ForsakenMagic.id("gula")),
+                TTAspects.DESIDERIUM, TTAspects.VITIUM);
+    }
+
+    private static boolean matchesInfusion(ServerLevel level, String path, ItemStack base, List<ItemStack> components) {
+        var id = ForsakenMagic.id("infusion/" + path);
+        return level.getServer().getRecipeManager().byKey(id)
+                .map(holder -> holder.value() instanceof InfusionRecipe infusion
+                        && infusion.matches(new InfusionInput(base, components), level)).orElse(false);
+    }
+
+    private static void checkViceCrafts(ServerLevel level) {
+        var aspects = level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
+        var blank = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("thaumaturge", "seal_blank"));
+        var names = List.of("wrath", "envy", "pride", "lust", "sloth", "gluttony", "greed", "taint");
+        var keys = viceAspects();
+        var sins = new java.util.ArrayList<ItemStack>();
+        var focus = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("thaumaturge", "focus_2"));
+        for (int i = 0; i < names.size(); i++) {
+            String name = names.get(i);
+            var crystal = EssentiaCrystalAccess.create(aspects.getOrThrow(keys.get(i)), 1);
+            var shard = craft(level, crystal);
+            boolean roundTrip = BuiltInRegistries.ITEM.getKey(shard.getItem()).equals(ForsakenMagic.id(name + "_shard"))
+                    && shard.getCount() == 1 && ItemStack.matches(crystal, craft(level, shard));
+            report(roundTrip, "vice crystal to shard and back", name);
+            if (!name.equals("taint")) {
+                var seal = craft(level, new ItemStack(blank), crystal);
+                report(BuiltInRegistries.ITEM.getKey(seal.getItem()).equals(ForsakenMagic.id("seal_" + name))
+                        && ItemStack.matches(seal, craft(level, new ItemStack(blank), shard)),
+                        "seal accepts matching crystal and shard", name);
+                sins.add(crystal);
+                var wrong = EssentiaCrystalAccess.create(aspects.getOrThrow(TTAspects.VITIUM), 1);
+                String path = "sin_focus_" + name;
+                report(matchesInfusion(level, path, new ItemStack(focus), List.of(crystal, crystal, crystal, crystal))
+                        && matchesInfusion(level, path, new ItemStack(focus), List.of(crystal, shard, crystal, shard))
+                        && !matchesInfusion(level, path, new ItemStack(focus), List.of(crystal, wrong, crystal, wrong)),
+                        "sin focus accepts matching crystals and legacy mix, rejects Vitium", name);
+            }
+        }
+        var fork = BuiltInRegistries.ITEM.get(ForsakenMagic.id("diabolist_fork"));
+        report(matchesInfusion(level, "reaper_of_sins", new ItemStack(fork), sins),
+                "Reaper of Sins accepts seven crystals", "no shards");
     }
 
     private static void checkPaidSpell(ServerLevel level) {
