@@ -6,6 +6,8 @@ import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.api.capability.ResearchFlag;
 import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
+import com.leclowndu93150.thaumaturge.api.wands.WandCap;
+import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import java.util.ArrayList;
 import net.minecraft.core.Registry;
@@ -42,11 +44,20 @@ public final class LegacyIds {
 
     private static void aliasRegistry(RegisterEvent event) {
         Registry<?> registry = event.getRegistry();
-        // Concilium 0.10.0 still decodes the removed Witchwood rod in its thaumaturge trades.
-        // Keep the trade and saved stacks usable without adding Ars Magica content to this port.
+        // Builds up to 0.19.0 had Ars Magica's Witchwood core and staff and the Vinteum and Sunstone caps on 1.21.1.
+        // Wands, loose parts and Concilium trades saved with them take the nearest part that is still here; without this
+        // the wand's parts fail to decode and it falls back to iron and wood.
         if (registry == BuiltInRegistries.ITEM) {
-            registry.addAlias(ForsakenMagic.id("wand_rod_witchwood"), ForsakenMagic.id("wand_rod_infernal"));
-            registry.addAlias(ForsakenMagic.legacyId("wand_rod_witchwood"), ForsakenMagic.id("wand_rod_infernal"));
+            retire(registry, "wand_rod_witchwood", ForsakenMagic.id("wand_rod_infernal"));
+            retire(registry, "staff_rod_witchwood", thaumaturge("staff_rod_silverwood"));
+            retire(registry, "wand_cap_vinteum", thaumaturge("wand_cap_thaumium"));
+            retire(registry, "wand_cap_sunstone", thaumaturge("wand_cap_gold"));
+        } else if (event.getRegistryKey().equals(WandRod.REGISTRY_KEY)) {
+            retire(registry, "witchwood", ForsakenMagic.id("infernal"));
+            retire(registry, "witchwood_staff", thaumaturge("silverwood_staff"));
+        } else if (event.getRegistryKey().equals(WandCap.REGISTRY_KEY)) {
+            retire(registry, "vinteum", thaumaturge("thaumium"));
+            retire(registry, "sunstone", thaumaturge("gold"));
         }
         int count = 0;
         for (ResourceLocation id : new ArrayList<>(registry.keySet())) {
@@ -58,6 +69,16 @@ public final class LegacyIds {
         if (count > 0) {
             ForsakenMagic.LOG.debug("Aliased {} old ids in {}", count, event.getRegistryKey().location());
         }
+    }
+
+    /** Reads a removed id, under the current and the oldest namespace, as {@code now}. */
+    private static void retire(Registry<?> registry, String path, ResourceLocation now) {
+        registry.addAlias(ForsakenMagic.id(path), now);
+        registry.addAlias(ForsakenMagic.legacyId(path), now);
+    }
+
+    private static ResourceLocation thaumaturge(String path) {
+        return ResourceLocation.fromNamespaceAndPath("thaumaturge", path);
     }
 
     /** Development check: every item and block must still resolve from its old id. */

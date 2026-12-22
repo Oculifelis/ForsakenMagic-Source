@@ -88,16 +88,18 @@ public final class FMCurioEvents {
         if (collar.isEmpty()) {
             return;
         }
-        int doses = 3 * (int) Math.ceil(event.getNewDamage());
+        long doses = 3L * (int) Math.ceil(event.getNewDamage());
         if (event.getSource().getEntity() instanceof Player dom && dom.getMainHandItem().is(FMRegistry.RIDING_CROP.get())) {
             doses += 3;
         }
         int scale = (int) FMTuning.get("sub_collar.centivis_per_dose");
         int cap = (int) FMTuning.get("sub_collar.capacity") * 100;
+        // /kill and the Blood Staff deal Float.MAX_VALUE: count no more doses than an empty collar can hold.
+        doses = Math.min(doses, (long) TTAspects.PRIMALS.size() * ((cap + scale - 1L) / scale));
         Map<ResourceKey<IAspect>, Integer> vis = new HashMap<>(collar.getOrDefault(FMComponents.COLLAR_VIS.get(), Map.of()));
         RandomSource rand = player.getRandom();
         List<ResourceKey<IAspect>> primals = TTAspects.PRIMALS;
-        for (int i = 0; i < doses; i++) {
+        for (long i = 0; i < doses; i++) {
             vis.merge(primals.get(rand.nextInt(primals.size())), Math.min(cap, scale), (a, b) -> (int) Math.min(cap, (long) a + b));
         }
         collar.set(FMComponents.COLLAR_VIS.get(), Map.copyOf(vis));
