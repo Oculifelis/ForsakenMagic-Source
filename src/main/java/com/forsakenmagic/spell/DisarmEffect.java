@@ -18,7 +18,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Disarm: knocks the main-hand item out of the creature reached, with a chance of {@code chance + chance_per_power *
- * power}. The item lands at its feet with a short pickup delay. {@code affects_players} false spares players.
+ * power}. The item lands at its feet with a short pickup delay. Allies keep theirs, and players are only disarmed by
+ * someone allowed to harm them. {@code affects_players} false spares players.
  */
 public final class DisarmEffect extends AbstractEffectBehavior {
     public static final MapCodec<DisarmEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -53,7 +54,16 @@ public final class DisarmEffect extends AbstractEffectBehavior {
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
-        if (victim == null || victim == ctx.caster() || (victim instanceof Player && !players) || !ctx.budget().claim(victim)) {
+        LivingEntity caster = ctx.caster();
+        if (victim == null || victim == caster || ctx.isAlly(victim)) {
+            return;
+        }
+        // No caster left to ask (a sigil or delay outlived it): leave players alone.
+        if (victim instanceof Player other
+                && (!players || caster == null || caster instanceof Player thief && !thief.canHarmPlayer(other))) {
+            return;
+        }
+        if (!ctx.budget().claim(victim)) {
             return;
         }
         ItemStack held = victim.getMainHandItem();

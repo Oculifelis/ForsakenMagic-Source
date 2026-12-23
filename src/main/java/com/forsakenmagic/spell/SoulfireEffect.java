@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.spell.behavior.AbstractEffectBehavior;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
+import com.leclowndu93150.thaumaturge.content.spell.engine.SpellBlockAccess;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -12,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
@@ -77,7 +77,7 @@ public final class SoulfireEffect extends AbstractEffectBehavior {
         if (!level.getBlockState(base).is(kindling) || !level.getBlockState(above).isAir() || !ctx.budget().claim(above)) {
             return;
         }
-        if (ctx.caster() instanceof ServerPlayer player && !level.mayInteract(player, above)) {
+        if (!SpellBlockAccess.mayPlace(ctx, above)) {
             return;
         }
         level.setBlockAndUpdate(above, Blocks.SOUL_FIRE.defaultBlockState());

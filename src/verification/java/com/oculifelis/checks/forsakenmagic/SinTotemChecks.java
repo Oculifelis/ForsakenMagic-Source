@@ -12,6 +12,8 @@ import com.mojang.logging.LogUtils;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,7 +33,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.slf4j.Logger;
 
 /**
- * Corrupted sin totem rites with Malum present: the temporary warp roll and the Gluttony flux drain. The totem is driven
+ * Sin totem rites with Malum present: the corrupted warp roll and Gluttony flux drain, and Envy's extra loot. The totem is driven
  * through its own server tick in one go, so no other ticks (aura spread, other tests) run between the steps.
  */
 @GameTestHolder(VerificationChecks.ID)
@@ -58,7 +60,7 @@ public final class SinTotemChecks {
     }
 
     /** Builds a running totem: a Malum Totem Base with one sin pole on it, started as a totemic staff would. */
-    private static SinTotemPoleBlockEntity totem(GameTestHelper h, String base, Block pole) {
+    private static SinTotemPoleBlockEntity totem(GameTestHelper h, String base, Block pole, boolean corrupted) {
         h.setBlock(BASE, block(base));
         h.setBlock(POLE, pole);
         SinTotemPoleBlockEntity be = h.getBlockEntity(POLE);
@@ -66,7 +68,7 @@ public final class SinTotemChecks {
         h.assertTrue(be.onBase(), "pole stands on a Malum Totem Base");
         be.toggle(h.getLevel());
         h.assertTrue(be.active(), "totem started");
-        h.assertTrue(be.corrupted(), "soulwood totem runs the corrupted rite");
+        h.assertTrue(be.corrupted() == corrupted, "totem runs the " + (corrupted ? "corrupted" : "plain") + " rite");
         return be;
     }
 
@@ -124,7 +126,7 @@ public final class SinTotemChecks {
     public static void corruptedWarpRoll(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         // Pride on a soulwood base: the corrupted rite whose own effect works through events, so the tick is the warp roll.
-        SinTotemPoleBlockEntity be = totem(h, "malum:soulwood_totem_base", SinTotemContent.RUNEWOOD.get(SinCenser.PRIDE).get());
+        SinTotemPoleBlockEntity be = totem(h, "malum:soulwood_totem_base", SinTotemContent.RUNEWOOD.get(SinCenser.PRIDE).get(), true);
         ServerPlayer p = player(h, BASE.offset(2, 0, 0));
         try {
             double chance = FMTuning.get("sin_totem.corrupt_warp_chance");
@@ -176,7 +178,7 @@ public final class SinTotemChecks {
     public static void corruptedGluttonyDrain(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         // Gluttony carved into soulwood on a runewood base: corrupted by the carving.
-        SinTotemPoleBlockEntity be = totem(h, "malum:runewood_totem_base", SinTotemContent.SOULWOOD.get(SinCenser.GLUTTONY).get());
+        SinTotemPoleBlockEntity be = totem(h, "malum:runewood_totem_base", SinTotemContent.SOULWOOD.get(SinCenser.GLUTTONY).get(), true);
         try {
             BlockPos at = be.getBlockPos();
             int interval = ticks("corrupt_gluttony_interval_ticks");
@@ -208,6 +210,43 @@ public final class SinTotemChecks {
                     drained, span, flux, interval, start, end);
         } finally {
             be.deactivate(level);
+        }
+        h.succeed();
+    }
+
+    /** Swaps the loaded tuning values and returns the ones that were there. */
+    @SuppressWarnings("unchecked")
+    private static Map<String, Double> tuning(Map<String, Double> values) {
+        try {
+            Field f = FMTuning.class.getDeclaredField("values");
+            f.setAccessible(true);
+            Map<String, Double> before = (Map<String, Double>) f.get(null);
+            f.set(null, values);
+            return before;
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    @GameTest(templateNamespace = NS, template = "totem_floor", batch = "sin_totem_envy", timeoutTicks = 100)
+    public static void envyNeverCopiesGear(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        SinTotemPoleBlockEntity be = totem(h, "malum:runewood_totem_base", SinTotemContent.RUNEWOOD.get(SinCenser.ENVY).get(), false);
+        ServerPlayer p = player(h, BASE.offset(2, 0, 0));
+        Map<String, Double> before = tuning(Map.of());
+        try {
+            Map<String, Double> always = new HashMap<>(before);
+            always.put("sin_totem.envy_chance", 1.0);
+            tuning(always);
+            BlockPos spot = BASE.offset(-2, 0, 0);
+            int[] drops = HotfixChecks.killAndCount(h, HotfixChecks.armedZombie(h, spot, NS + ":one_bone"), p);
+            h.assertTrue(drops[0] == 1 && drops[1] == 2, "Envy rolls the mob's table twice and never its gear: "
+                    + drops[1] + " bones, " + drops[0] + " swords");
+            LOG.info("CHECKS forsakenmagic envy totem: {} bones, {} sword", drops[1], drops[0]);
+        } finally {
+            tuning(before);
+            be.deactivate(level);
+            level.getServer().getPlayerList().remove(p);
         }
         h.succeed();
     }

@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.spell.behavior.AbstractEffectBehavior;
 import com.leclowndu93150.thaumaturge.api.spell.behavior.SpellBehaviorType;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
+import com.leclowndu93150.thaumaturge.content.spell.engine.SpellBlockAccess;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -14,7 +15,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -88,7 +88,7 @@ public final class CrushingEffect extends AbstractEffectBehavior {
         if (next.isEmpty() || !ctx.budget().claim(pos)) {
             return;
         }
-        if (ctx.caster() instanceof ServerPlayer player && !level.mayInteract(player, pos)) {
+        if (!com.forsakenmagic.FMEnchantments.withoutAreaMining(() -> SpellBlockAccess.mayBreak(ctx, pos))) {
             return;
         }
         level.setBlockAndUpdate(pos, next.get().defaultBlockState());

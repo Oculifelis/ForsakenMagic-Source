@@ -55,7 +55,7 @@ public final class RecallEffect extends AbstractEffectBehavior {
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         Entity e = FMSpell.entity(ctx, target, reach).orElse(null);
-        if (e == null || e == ctx.caster() || (e instanceof Player && !players) || !ctx.budget().claim(e)) {
+        if (ctx.caster() == null || e == null || e == ctx.caster() || (e instanceof Player && !players) || !ctx.budget().claim(e)) {
             return;
         }
         Vec3 toward = ctx.caster().position().subtract(e.position());

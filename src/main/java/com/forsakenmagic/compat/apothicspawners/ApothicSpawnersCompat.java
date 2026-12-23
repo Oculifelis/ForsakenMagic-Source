@@ -5,14 +5,11 @@ import com.forsakenmagic.compat.FMCompat;
 import com.forsakenmagic.FMComponents;
 import com.forsakenmagic.block.CageUpgrades;
 import com.forsakenmagic.block.WrathCageBlockEntity;
-import java.util.ArrayList;
-import java.util.List;
+import com.forsakenmagic.loot.ExtraLoot;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -53,20 +50,9 @@ public final class ApothicSpawnersCompat {
         return loaded() ? ApothicSpawnersHooks.use(main, off, level, pos, player, cage) : null;
     }
 
-    /** Echoing: each level adds one more copy of the caged mob's drops. */
+    /** Echoing: each level rolls the caged mob's loot table once more. */
     private static void echoDrops(LivingDropsEvent event) {
-        LivingEntity dead = event.getEntity();
-        int echo = dead.getPersistentData().getInt(CageUpgrades.ECHO_TAG);
-        if (echo <= 0 || event.getDrops().isEmpty()) {
-            return;
-        }
-        List<ItemEntity> extra = new ArrayList<>();
-        for (int i = 0; i < echo; i++) {
-            for (ItemEntity drop : event.getDrops()) {
-                extra.add(new ItemEntity(dead.level(), drop.getX(), drop.getY(), drop.getZ(), drop.getItem().copy()));
-            }
-        }
-        event.getDrops().addAll(extra);
+        ExtraLoot.add(event, event.getEntity().getPersistentData().getInt(CageUpgrades.ECHO_TAG));
     }
 
     private static void echoExperience(LivingExperienceDropEvent event) {

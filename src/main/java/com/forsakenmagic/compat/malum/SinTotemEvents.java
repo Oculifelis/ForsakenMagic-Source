@@ -3,6 +3,7 @@ package com.forsakenmagic.compat.malum;
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.ForsakenMagic;
 import com.forsakenmagic.block.SinCenser;
+import com.forsakenmagic.loot.ExtraLoot;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess;
 import com.sammy.malum.common.block.curiosities.totem.TotemBaseBlock;
 import com.sammy.malum.common.block.curiosities.totem.TotemPoleBlock;
@@ -10,15 +11,12 @@ import com.sammy.malum.common.data.map.TotemPoleMap;
 import com.sammy.malum.registry.common.MalumDataMaps;
 import com.sammy.malum.registry.common.MalumSoundEvents;
 import com.sammy.malum.registry.common.MalumTags;
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -121,22 +119,16 @@ final class SinTotemEvents {
         done(event, level);
     }
 
-    // Envy: a kill may drop its loot twice.
+    // Envy: a kill may roll its loot table twice.
     private static void onDrops(LivingDropsEvent event) {
         var entity = event.getEntity();
         Level level = entity.level();
-        if (level.isClientSide || !(entity instanceof Enemy) || event.getDrops().isEmpty()
+        if (level.isClientSide || !(entity instanceof Enemy)
                 || !SinRites.near(level, entity.position(), SinCenser.ENVY, false)
                 || level.getRandom().nextDouble() >= SinRites.tuning("envy_chance")) {
             return;
         }
-        List<ItemEntity> copies = new ArrayList<>();
-        for (ItemEntity drop : event.getDrops()) {
-            ItemEntity copy = new ItemEntity(level, drop.getX(), drop.getY(), drop.getZ(), drop.getItem().copy());
-            copy.setDefaultPickUpDelay();
-            copies.add(copy);
-        }
-        event.getDrops().addAll(copies);
+        ExtraLoot.add(event, 1);
     }
 
     // Pride: healthy players shrug off a little damage. Corrupted Pride: monsters take more.

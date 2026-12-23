@@ -31,7 +31,7 @@ import org.joml.Vector3f;
  * <ul>
  *   <li>Wrath: every {@code wrath_interval_ticks} one monster turns on the nearest other monster for
  *   {@code wrath_duration_ticks}.</li>
- *   <li>Envy: monsters killed in range drop their loot once more, {@code envy_chance} of the time.</li>
+ *   <li>Envy: monsters killed in range roll their loot table once more, {@code envy_chance} of the time.</li>
  *   <li>Pride: players above {@code pride_health_fraction} of their health take {@code pride_reduction} less damage.</li>
  *   <li>Lust: experience orbs picked up in range are worth {@code lust_xp_bonus} more.</li>
  *   <li>Sloth: monsters get Slowness ({@code sloth_amplifier} 0 is Slowness I).</li>
