@@ -46,6 +46,7 @@ public final class ForsakenMagic {
         com.forsakenmagic.compat.WitcheryCompat.register();
         com.forsakenmagic.item.WarpPactItem.register();
         com.forsakenmagic.compat.apotheosis.ApotheosisCompat.register(modBus);
+        com.forsakenmagic.loot.ExtraLoot.register();
         com.forsakenmagic.compat.apothicspawners.ApothicSpawnersCompat.register();
         com.forsakenmagic.block.CageDjinni.register();
         com.forsakenmagic.item.CorruptedPrimewell.register();

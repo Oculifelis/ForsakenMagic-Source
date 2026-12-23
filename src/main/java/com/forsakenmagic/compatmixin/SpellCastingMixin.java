@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
+import java.util.Map;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -29,6 +30,15 @@ public abstract class SpellCastingMixin {
         SpellCastEvent.Pre event = original.call(caster, focus, spell, power, vis);
         paid.set(BloodPriceModifier.reserve(event));
         return event;
+    }
+
+    // A price brought down to nothing splits into an empty map, which payCosts refuses. Free counts as paid.
+    @WrapOperation(method = "cast", at = @At(value = "INVOKE", target =
+            "Lcom/leclowndu93150/thaumaturge/content/wands/WandVisHelper;payCosts("
+            + "Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Ljava/util/Map;ZZ)Z"), require = 0)
+    private static boolean forsakenmagic$freeCastIsPaid(ItemStack wand, Player player, Map<?, ?> costs, boolean apply,
+            boolean crafting, Operation<Boolean> original) {
+        return costs.isEmpty() || original.call(wand, player, costs, apply, crafting);
     }
 
     // 1.1.1 inserted InteractionHand after the player. Capture just the player on both signatures.

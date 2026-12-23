@@ -291,6 +291,17 @@ public final class FMEnchantments {
         }
     }
 
+    /** Runs a claim check that posts a break event without setting off Area Mining. */
+    public static boolean withoutAreaMining(java.util.function.BooleanSupplier check) {
+        boolean was = AREA_BUSY.get();
+        AREA_BUSY.set(true);
+        try {
+            return check.getAsBoolean();
+        } finally {
+            AREA_BUSY.set(was);
+        }
+    }
+
     /** FM ItemMorphPickaxe/Shovel onBlockDestroyed impact: the 3x3 face around the block, as far as the tool can mine. */
     private static void onBreak(BreakBlockEvent event) {
         if (event.isCanceled() || AREA_BUSY.get() || !(event.getPlayer() instanceof ServerPlayer player)

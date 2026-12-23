@@ -31,12 +31,17 @@ public final class VerificationChecks {
     private static final Logger LOG = LogUtils.getLogger();
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, ID);
     private static final List<String> TESTS = List.of("registered_items_have_names_and_models", "recipe_resources_load", "vice_robe_sets",
-            "thaumic_twilight_overlap");
+            "thaumic_twilight_overlap", "scepter_core_casts_free", "echo_never_copies_gear", "crushing_soulfire_respect_claims",
+            "disarm_respects_pvp");
     static {
         FUNCTIONS.register(TESTS.get(0), () -> VerificationChecks::items);
         FUNCTIONS.register(TESTS.get(1), () -> VerificationChecks::recipes);
         FUNCTIONS.register(TESTS.get(2), () -> VerificationChecks::robes);
         FUNCTIONS.register(TESTS.get(3), () -> VerificationChecks::twilightOverlap);
+        FUNCTIONS.register(TESTS.get(4), () -> HotfixChecks::freeCast);
+        FUNCTIONS.register(TESTS.get(5), () -> HotfixChecks::echoNeverCopiesGear);
+        FUNCTIONS.register(TESTS.get(6), () -> HotfixChecks::crushingSoulfireRespectClaims);
+        FUNCTIONS.register(TESTS.get(7), () -> HotfixChecks::disarmRespectsPvp);
     }
 
     public VerificationChecks(IEventBus bus) {
