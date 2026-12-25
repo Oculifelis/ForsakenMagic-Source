@@ -4,9 +4,11 @@ import com.forsakenmagic.block.SinCenser;
 import com.forsakenmagic.compat.malum.SinTotemContent;
 import com.forsakenmagic.compat.malum.SinTotemPoleBlockEntity;
 import com.forsakenmagic.data.FMTuning;
+import com.forsakenmagic.event.FMEvents;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
+import com.leclowndu93150.thaumaturge.content.research.ResearchGrants;
 import com.mojang.authlib.GameProfile;
 import com.mojang.logging.LogUtils;
 import io.netty.channel.embedded.EmbeddedChannel;
@@ -16,6 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -26,8 +29,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.slf4j.Logger;
@@ -246,6 +253,28 @@ public final class SinTotemChecks {
         } finally {
             tuning(before);
             be.deactivate(level);
+            level.getServer().getPlayerList().remove(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(templateNamespace = NS, template = "totem_floor", batch = "sin_totem_carve", timeoutTicks = 100)
+    public static void crystalCarvesTotem(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        ServerPlayer p = player(h, BASE.offset(2, 0, 0));
+        try {
+            ResearchGrants.grantAll(p);
+            BlockPos log = h.absolutePos(BASE);
+            level.setBlockAndUpdate(log, block("malum:runewood_log").defaultBlockState());
+            ItemStack crystals = FMEvents.viceCrystal(level, FMEvents.INVIDIA, 2);
+            h.assertTrue(crystals.getCount() == 2, "made two invidia crystals: " + crystals);
+            p.setItemInHand(InteractionHand.MAIN_HAND, crystals);
+            p.gameMode.useItemOn(p, level, crystals, InteractionHand.MAIN_HAND, new BlockHitResult(log.getCenter(), Direction.EAST, log, false));
+            h.assertTrue(level.getBlockState(log).is(SinTotemContent.RUNEWOOD.get(SinCenser.ENVY).get()), "the log became the Envy pole: " + level.getBlockState(log));
+            h.assertTrue(p.getMainHandItem().getCount() == 1, "carving used one crystal");
+            LOG.info("CHECKS forsakenmagic totem carving: an invidia crystal makes the Envy pole");
+        } finally {
+            h.setBlock(BASE, Blocks.AIR);
             level.getServer().getPlayerList().remove(p);
         }
         h.succeed();

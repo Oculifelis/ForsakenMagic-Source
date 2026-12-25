@@ -23,7 +23,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -150,7 +153,14 @@ public final class SlothfulSigilDelivery implements SpellBehavior {
                 it.remove();
                 continue;
             }
-            if (now % 5 != 0 || now < sigil.readyAt || !level.isLoaded(sigil.pos)) {
+            if (now % 5 != 0 || !level.isLoaded(sigil.pos)) {
+                continue;
+            }
+            if (level.getBlockState(sigil.pos).isAir()) {
+                it.remove();
+                continue;
+            }
+            if (now < sigil.readyAt) {
                 continue;
             }
             if (now % 40 == 0) {
@@ -158,8 +168,11 @@ public final class SlothfulSigilDelivery implements SpellBehavior {
                         3, 0.3, 0.02, 0.3, 0.1);
             }
             AABB top = new AABB(sigil.pos.above()).setMaxY(sigil.pos.getY() + 1.5);
+            Entity owner = level.getEntity(sigil.caster);
             LivingEntity stepper = level.getEntitiesOfClass(LivingEntity.class, top,
-                    e -> e.isAlive() && !e.isSpectator() && !e.getUUID().equals(sigil.caster) && e.onGround()).stream()
+                    e -> e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand) && !e.getUUID().equals(sigil.caster)
+                            && (owner == null || !owner.isAlliedTo(e) && !(e instanceof OwnableEntity pet && pet.getOwner() == owner))
+                            && e.onGround()).stream()
                     .findFirst().orElse(null);
             if (stepper == null) {
                 continue;

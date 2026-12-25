@@ -20,6 +20,69 @@
     "S": {
       "children": [
         {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:ira"
+            }
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:invidia"
+            }
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:superbia"
+            }
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:luxuria"
+            }
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:desidia"
+            }
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:gula"
+            }
+          }
+        },
+        {
           "item": "forsakenmagic:wrath_shard"
         },
         {

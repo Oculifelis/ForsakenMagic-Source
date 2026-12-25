@@ -27,7 +27,12 @@
       "id": "witchery:poppet"
     },
     {
-      "id": "forsakenmagic:gluttony_shard"
+      "id": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:gula"
+        }
+      }
     },
     {
       "id": "witchery:spectral_dust"

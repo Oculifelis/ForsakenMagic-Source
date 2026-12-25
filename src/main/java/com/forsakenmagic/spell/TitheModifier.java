@@ -61,7 +61,7 @@ public final class TitheModifier extends AbstractModifierBehavior {
                 pieces++;
             }
         }
-        float cost = healthPerLevel * level * Math.max(minFraction, 1 - discount * pieces);
+        float cost = healthPerLevel * level * Math.max(minFraction, 1 - discount * pieces) * state.get(HeldPrice.SHARE);
         if (!BloodPriceModifier.payHealth(caster, cost)) {
             return state;
         }

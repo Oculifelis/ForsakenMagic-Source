@@ -25,7 +25,7 @@
     }
   ],
   "catalyst": {
-    "item": "botania:elementium_ingot"
+    "item": "forsakenmagic:wand_cap_elementium_inert"
   },
   "components": [
     {
@@ -42,15 +42,6 @@
     },
     {
       "tag": "forsakenmagic:botania_rune/air"
-    },
-    {
-      "tag": "c:nuggets/elementium"
-    },
-    {
-      "tag": "c:nuggets/elementium"
-    },
-    {
-      "tag": "c:nuggets/elementium"
     }
   ],
   "instability": 1,

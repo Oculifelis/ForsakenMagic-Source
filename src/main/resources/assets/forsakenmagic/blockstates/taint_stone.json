@@ -1,7 +1,42 @@
 {
   "variants": {
-    "": {
-      "model": "forsakenmagic:block/taint_stone"
-    }
+    "": [
+      {
+        "model": "forsakenmagic:block/taint_stone_1"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_2"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_3"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_4"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_5"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_6"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_7"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_8"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_9"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_10"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_11"
+      },
+      {
+        "model": "forsakenmagic:block/taint_stone_12"
+      }
+    ]
   }
 }

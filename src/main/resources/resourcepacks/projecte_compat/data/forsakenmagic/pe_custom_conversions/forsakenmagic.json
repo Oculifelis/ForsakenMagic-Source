@@ -1,0 +1,187 @@
+{
+  "comment": "Forsaken Magic EMC values, from Forbidden Magic's EE3 values.",
+  "values": {
+    "before": [
+      {
+        "type": "projecte:item",
+        "emc_value": 221184,
+        "id": "forsakenmagic:star_block"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 64,
+        "id": "thaumaturge:quicksilver"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32,
+        "id": "thaumaturge:tallow"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32,
+        "id": "thaumaturge:amber"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 112,
+        "id": "thaumaturge:fabric"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2056,
+        "id": "thaumaturge:filter"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32,
+        "id": "thaumaturge:tainted_goo"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32,
+        "id": "thaumaturge:taint_tendril"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1024,
+        "id": "thaumaturge:brain"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32,
+        "id": "thaumaturge:mana_bean"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 24580,
+        "id": "thaumaturge:crimson_blade"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 49152,
+        "id": "thaumaturge:crimson_praetor_helm"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 73728,
+        "id": "thaumaturge:crimson_praetor_chest"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 65536,
+        "id": "thaumaturge:crimson_praetor_legs"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1280,
+        "id": "thaumaturge:crimson_boots"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "thaumaturge:crimson_plate_chest"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1280,
+        "id": "thaumaturge:crimson_plate_helm"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1792,
+        "id": "thaumaturge:crimson_plate_legs"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2304,
+        "id": "thaumaturge:crimson_robe_chest"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1536,
+        "id": "thaumaturge:crimson_robe_helm"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "thaumaturge:crimson_robe_legs"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 64,
+        "id": "thaumaturge:obsidian_tile"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 64,
+        "id": "thaumaturge:sapling_greatwood"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 256,
+        "id": "thaumaturge:sapling_silverwood"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 64,
+        "id": "thaumaturge:shimmerleaf"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 768,
+        "id": "thaumaturge:cinderpearl"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 16,
+        "id": "thaumaturge:vishroom"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 64,
+        "id": "thaumaturge:log_silverwood"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "thaumaturge:leaves_greatwood"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1,
+        "id": "thaumaturge:leaves_silverwood"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1536,
+        "id": "thaumaturge:crystal_aer"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1536,
+        "id": "thaumaturge:crystal_ignis"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1536,
+        "id": "thaumaturge:crystal_aqua"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1536,
+        "id": "thaumaturge:crystal_terra"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1536,
+        "id": "thaumaturge:crystal_ordo"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 1536,
+        "id": "thaumaturge:crystal_perditio"
+      }
+    ]
+  }
+}

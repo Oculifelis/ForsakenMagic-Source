@@ -2927,37 +2927,11 @@
         }
       ]
     },
-    "conjurer_illager:conjurer": {
+    "aether:slider": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "conjurer_illager"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:humanus",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:sensus",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:alienis",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:slider": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -2979,11 +2953,11 @@
         }
       ]
     },
-    "aether_ii:moa": {
+    "aether:moa": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3001,11 +2975,11 @@
         }
       ]
     },
-    "aether_ii:aerbunny": {
+    "aether:aerbunny": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3023,11 +2997,11 @@
         }
       ]
     },
-    "aether_ii:aerwhale": {
+    "aether:aerwhale": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3045,11 +3019,11 @@
         }
       ]
     },
-    "aether_ii:phyg": {
+    "aether:phyg": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3067,11 +3041,11 @@
         }
       ]
     },
-    "aether_ii:flying_cow": {
+    "aether:flying_cow": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3089,11 +3063,11 @@
         }
       ]
     },
-    "aether_ii:sheepuff": {
+    "aether:sheepuff": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3107,11 +3081,11 @@
         }
       ]
     },
-    "aether_ii:cockatrice": {
+    "aether:cockatrice": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3129,11 +3103,11 @@
         }
       ]
     },
-    "aether_ii:zephyr": {
+    "aether:zephyr": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3147,29 +3121,11 @@
         }
       ]
     },
-    "aether_ii:tempest": {
+    "aether:blue_swet": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:aer",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:potentia",
-          "amount": 4
-        }
-      ]
-    },
-    "aether_ii:blue_swet": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3183,11 +3139,11 @@
         }
       ]
     },
-    "aether_ii:golden_swet": {
+    "aether:golden_swet": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3201,11 +3157,11 @@
         }
       ]
     },
-    "aether_ii:aechor_plant": {
+    "aether:aechor_plant": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3219,119 +3175,11 @@
         }
       ]
     },
-    "aether_ii:carrion_sprout": {
+    "aether:mimic": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:mortuus",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:skyroot_lizard": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:prismallard": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:volatus",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:lux",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:skephid": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:alienis",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:glitterwing": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:volatus",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:lux",
-          "amount": 4
-        }
-      ]
-    },
-    "aether_ii:shroudwing": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:volatus",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:tenebrae",
-          "amount": 4
-        }
-      ]
-    },
-    "aether_ii:mimic": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -3342,214 +3190,6 @@
         {
           "aspect": "thaumaturge:bestia",
           "amount": 4
-        }
-      ]
-    },
-    "aether_ii:arkenium_taluton": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:machina",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:metallum",
-          "amount": 6
-        }
-      ]
-    },
-    "aether_ii:gravitite_taluton": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:machina",
-          "amount": 8
-        },
-        {
-          "aspect": "thaumaturge:metallum",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:volatus",
-          "amount": 4
-        }
-      ]
-    },
-    "aether_ii:bladeshroom_hunter": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:aversio",
-          "amount": 4
-        }
-      ]
-    },
-    "aether_ii:highfields_kirrid": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        }
-      ]
-    },
-    "aether_ii:highfields_burrukai": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        }
-      ]
-    },
-    "aether_ii:highfields_taegore": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        }
-      ]
-    },
-    "aether_ii:magnetic_kirrid": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:metallum",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:magnetic_burrukai": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:metallum",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:magnetic_taegore": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:metallum",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:arctic_kirrid": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:gelum",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:arctic_burrukai": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:gelum",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:arctic_taegore": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:gelum",
-          "amount": 2
         }
       ]
     },

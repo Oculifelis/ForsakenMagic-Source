@@ -133,7 +133,10 @@ public final class FMRegistry {
 
 
 
-    /** The seven deadly shards. Their drops are loot modifiers (data/forsakenmagic/loot_modifiers), not code. */
+    /**
+     * The old deadly shards, retired in 0.21.0 for essentia crystals: nothing makes or drops them and no menu lists them.
+     * The items stay so shards people have still work in every recipe and turn into crystals.
+     */
 
     public static final List<DeferredItem<Item>> SHARDS = List.of(vice("wrath"), vice("envy"), vice("taint"),
 
@@ -141,9 +144,9 @@ public final class FMRegistry {
 
     /** FM ItemGluttonyShard: the eighth vice is edible (2 hunger, 0.1 saturation), so it is its own item. */
 
-    public static final DeferredItem<Item> GLUTTONY_SHARD = tab(item("gluttony_shard", Item::new,
+    public static final DeferredItem<Item> GLUTTONY_SHARD = item("gluttony_shard", Item::new,
 
-            p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build())));
+            p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()));
 
     /** FM FMResource:0, an emerald nugget (nine make an emerald). */
 
@@ -263,7 +266,7 @@ public final class FMRegistry {
 
             false, false, false, ForsakenMagic.id("rod_undead")));
 
-    // Aerial Hell, Undergarden, Voidscape and Aether II compat (new): each wood refills every primal in its own dimension.
+    // Aerial Hell, Undergarden, Voidscape and The Aether compat (new): each wood refills every primal in its own dimension.
 
     public static final DeferredHolder<WandRod, WandRod> ROD_STELLAR = RODS.register("stellar", () -> makeRod("stellar",
 
@@ -336,7 +339,7 @@ public final class FMRegistry {
 
             new SmokeCore(), "rods_undergarden");
 
-    // Aether II: wisproot drinks the light high up under open sky, in any world.
+    // The Aether: wisproot drinks the light high up under open sky, in any world.
 
     public static final DeferredHolder<WandRod, WandRod> ROD_WISPROOT = compatRod("wisproot",
 
@@ -396,7 +399,7 @@ public final class FMRegistry {
 
     // only while their condition holds (WandBonusEvents): utherium (Undergarden) underground, voidic crystal
 
-    // (Voidscape) over the void, zanite (Aether II) the emptier the wand, and Aerial Hell's arsonist metal while
+    // (Voidscape) over the void, zanite (The Aether) the emptier the wand, and Aerial Hell's arsonist metal while
 
     // burning, lunatic crystal under the night sky, shadow crystal in the dark.
 
@@ -863,7 +866,7 @@ public final class FMRegistry {
 
     /** FM FMResource:3: dropped by tainted mobs a player kills while they are weakened (a loot modifier). */
 
-    public static final DeferredItem<Item> TAINTED_BLOOD_SHARD = tab(ITEMS.registerSimpleItem("tainted_blood_shard"));
+    public static final DeferredItem<Item> TAINTED_BLOOD_SHARD = ITEMS.registerSimpleItem("tainted_blood_shard");
 
     /** FM ItemBloodwell: five uses, refilled from the soul network. */
 
@@ -889,7 +892,7 @@ public final class FMRegistry {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.forsakenmagic"))
-            .icon(() -> new ItemStack(SHARDS.get(0).get()))
+            .icon(() -> new ItemStack(SKULL_AXE.get()))
             .displayItems((params, out) -> {
                 params.holders().lookup(com.leclowndu93150.thaumaturge.api.aspect.IAspect.REGISTRY_KEY).ifPresent(reg -> {
                     for (var key : List.of(com.forsakenmagic.event.FMEvents.IRA, com.forsakenmagic.event.FMEvents.INVIDIA,
@@ -899,7 +902,7 @@ public final class FMRegistry {
                         reg.get(key).ifPresent(h -> out.accept(com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess.create(h, 1)));
                     }
                 });
-                TAB_ITEMS.forEach(i -> out.accept(i.get()));
+                TAB_ITEMS.stream().filter(FMRegistry::shown).forEach(i -> out.accept(i.get()));
             })
             .build());
 
@@ -966,11 +969,20 @@ public final class FMRegistry {
 
     private static DeferredItem<Item> vice(String vice) {
 
-        return tab(ITEMS.registerSimpleItem(vice + "_shard"));
+        return ITEMS.registerSimpleItem(vice + "_shard");
 
     }
 
 
+
+    /** False for an item whose config feature is off. */
+    private static boolean shown(Supplier<? extends Item> item) {
+        String path = BuiltInRegistries.ITEM.getKey(item.get()).getPath();
+        if (path.endsWith("_lust") || path.equals("sub_collar") || path.equals("riding_crop") || path.equals("barbed_tail") || path.equals("spine_lash") || path.equals("ember_scourge") || path.equals("rotten_lust_crystal")) {
+            return FMCompat.feature("lust");
+        }
+        return !path.equals("ring_nutrition") && !path.equals("arcane_cake") || FMCompat.feature("gluttony");
+    }
 
     /** The deadly shard of {@code vice} (wrath, envy, taint, pride, lust, sloth, greed). */
 

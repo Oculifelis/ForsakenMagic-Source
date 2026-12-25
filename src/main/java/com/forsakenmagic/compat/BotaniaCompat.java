@@ -3,7 +3,6 @@ package com.forsakenmagic.compat;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 
 /** Botania mana and flowers. Safe to call without Botania: every call checks first. */
 public final class BotaniaCompat {
@@ -38,9 +37,9 @@ public final class BotaniaCompat {
         }
     }
 
-    /** Registers the Botania-only content (the four flowers) when Botania or Botania Revived is present. */
+    /** Registers the Botania-only content (the four flowers) when Botania or Botania Revived is present and switched on. */
     public static void register(IEventBus bus) {
-        if (!ModList.get().isLoaded(MODID)) {
+        if (!loaded()) {
             return;
         }
         if (revived()) {
@@ -48,6 +47,7 @@ public final class BotaniaCompat {
         } else {
             com.forsakenmagic.compat.botania.BotaniaContent.register(bus);
         }
+        BotaniaParts.register(bus);
     }
 
     /** Takes exactly {@code mana} from the player's mana items (tablets, rings); false (and takes nothing) if they hold less. */

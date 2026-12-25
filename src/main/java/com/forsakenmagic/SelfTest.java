@@ -259,10 +259,9 @@ final class SelfTest {
         for (int i = 0; i < names.size(); i++) {
             String name = names.get(i);
             var crystal = EssentiaCrystalAccess.create(aspects.getOrThrow(keys.get(i)), 1);
-            var shard = craft(level, crystal);
-            boolean roundTrip = BuiltInRegistries.ITEM.getKey(shard.getItem()).equals(ForsakenMagic.id(name + "_shard"))
-                    && shard.getCount() == 1 && ItemStack.matches(crystal, craft(level, shard));
-            report(roundTrip, "vice crystal to shard and back", name);
+            var shard = new ItemStack(BuiltInRegistries.ITEM.get(ForsakenMagic.id(name + "_shard")));
+            report(ItemStack.matches(crystal, craft(level, shard)) && craft(level, crystal).isEmpty(),
+                    "old shard turns into its crystal and crystals make no shard", name);
             if (!name.equals("taint")) {
                 var seal = craft(level, new ItemStack(blank), crystal);
                 report(BuiltInRegistries.ITEM.getKey(seal.getItem()).equals(ForsakenMagic.id("seal_" + name))
@@ -298,6 +297,8 @@ final class SelfTest {
             throw new IllegalStateException("Blood Price must debit the quoted amount exactly once");
         }
         report(true, "Blood Price exact payment through spell API", "2 health");
+        // The spell hooks are optional mixins, so nothing else fails when Thaumaturge changes under them.
+        report(com.forsakenmagic.spell.EchoOfEnvyEffect.remembers(caster), "spell hooks applied", "cast recorded");
     }
 
     private static void report(boolean ok, String name, String detail) {

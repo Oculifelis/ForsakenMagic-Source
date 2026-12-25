@@ -7,12 +7,26 @@
   ],
   "type": "evilcraft:environmental_accumulator",
   "input_item": {
-    "item": "forsakenmagic:greed_shard"
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "thaumaturge:desiderium"
+          }
+        }
+      },
+      {
+        "item": "forsakenmagic:greed_shard"
+      }
+    ]
   },
   "input_weather": "LIGHTNING",
   "output_item": {
     "id": "thaumaturge:essentia_crystal",
-    "count": 2,
+    "count": 1,
     "components": {
       "thaumaturge:crystal_aspect": {
         "aspect": "thaumaturge:desiderium"

@@ -27,7 +27,12 @@
       "id": "witchery:poppet"
     },
     {
-      "id": "forsakenmagic:pride_shard"
+      "id": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:superbia"
+        }
+      }
     },
     {
       "id": "witchery:spectral_dust"

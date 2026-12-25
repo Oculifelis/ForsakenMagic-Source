@@ -59,6 +59,8 @@ public final class FMVillagers {
 
     /** Trade id -> trade JSON; level -> trade ids. Filled on every data load, read when the trade event fires. */
     private static final Map<ResourceLocation, JsonObject> TRADES = new HashMap<>();
+    /** Trades whose neoforge:conditions do not hold. */
+    private static final java.util.Set<ResourceLocation> OFF = new java.util.HashSet<>();
     private static final Map<Integer, List<ResourceLocation>> LEVELS = new HashMap<>();
 
     private FMVillagers() {
@@ -82,6 +84,9 @@ public final class FMVillagers {
             List<VillagerTrades.ItemListing> list = e.getTrades().get(level);
             for (ResourceLocation id : LEVELS.getOrDefault(level, List.of())) {
                 JsonObject trade = TRADES.get(id);
+                if (trade == null && OFF.contains(id)) {
+                    continue;
+                }
                 if (trade == null) {
                     LOGGER.warn("Heretic trade set names a missing trade {}", id);
                 } else {
@@ -155,9 +160,14 @@ public final class FMVillagers {
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> map, ResourceManager manager, ProfilerFiller profiler) {
             TRADES.clear();
+            OFF.clear();
             map.forEach((id, json) -> {
                 if (id.getNamespace().equals(ForsakenMagic.MODID) && json.isJsonObject()) {
-                    TRADES.put(id, json.getAsJsonObject());
+                    if (net.neoforged.neoforge.common.conditions.ICondition.conditionsMatched(makeConditionalOps(), json)) {
+                        TRADES.put(id, json.getAsJsonObject());
+                    } else {
+                        OFF.add(id);
+                    }
                 }
             });
         }

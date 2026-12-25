@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [

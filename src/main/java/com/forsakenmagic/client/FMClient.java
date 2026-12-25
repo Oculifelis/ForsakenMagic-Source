@@ -36,5 +36,6 @@ public final class FMClient {
     @SubscribeEvent
     static void extensions(RegisterClientExtensionsEvent e) {
         ViceRobeModels.extensions(e);
+        RapierThrust.extensions(e);
     }
 }

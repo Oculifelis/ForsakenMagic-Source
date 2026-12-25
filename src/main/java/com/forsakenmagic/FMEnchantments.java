@@ -182,7 +182,8 @@ public final class FMEnchantments {
         }
         Found<Corruption> corruption = find(tool, CORRUPTION.get());
         if (corruption != null && event.getState().is(corruption.value().blocks()) && rand.nextFloat() < corruption.value().chance()) {
-            List<ResourceKey<IAspect>> aspects = corruption.value().aspects();
+            List<ResourceKey<IAspect>> aspects = corruption.value().aspects().stream()
+                    .filter(a -> a != com.forsakenmagic.event.FMEvents.LUXURIA || com.forsakenmagic.compat.FMCompat.feature("lust")).toList();
             List<Item> shards = corruption.value().shards();
             if (!aspects.isEmpty() || !shards.isEmpty()) {
                 List<ItemEntity> extra = new ArrayList<>();
@@ -242,24 +243,29 @@ public final class FMEnchantments {
     }
 
     /**
-     * FM onLivingDrops educational: 3 x level times the victim's experience, on top. The original multiplied the mob's
-     * base experienceValue, which animals, villagers and other non-hostile creatures left at 0, so only monsters pay more.
+     * FM onDeath educational: 3 x level times the victim's own experience value, on top. That value leaves out what the
+     * mob's gear adds, and animals and villagers have none.
      */
     private static void onExperience(LivingExperienceDropEvent event) {
         Player player = event.getAttackingPlayer();
-        if (player == null || player instanceof FakePlayer || !paysEducational(event.getEntity())) {
+        if (player == null || player instanceof FakePlayer || !(event.getEntity() instanceof net.minecraft.world.entity.Mob mob) || !paysEducational(mob)) {
             return;
         }
         Found<LevelBasedValue> bonus = find(player.getMainHandItem(), BONUS_EXPERIENCE.get());
         if (bonus != null) {
             event.setDroppedExperience(event.getDroppedExperience()
-                    + Math.round(event.getOriginalExperience() * bonus.value().calculate(bonus.level())));
+                    + Math.round(ownExperience(mob) * bonus.value().calculate(bonus.level())));
         }
     }
 
-    /** Educational only pays for monsters, the only mobs whose base experience the original multiplied. */
+    /** The experience a mob is worth by itself. */
+    static int ownExperience(LivingEntity victim) {
+        return victim instanceof com.forsakenmagic.mixin.MobXpAccess mob ? mob.forsakenmagic$xpReward() : 0;
+    }
+
+    /** Educational pays for mobs that have experience of their own, which leaves out animals and villagers. */
     static boolean paysEducational(LivingEntity victim) {
-        return victim instanceof Enemy;
+        return ownExperience(victim) > 0;
     }
 
     /** FM ItemMorph* onUpdate / getWarp: Voidtouched tools mend themselves anywhere in the inventory and carry warp. */

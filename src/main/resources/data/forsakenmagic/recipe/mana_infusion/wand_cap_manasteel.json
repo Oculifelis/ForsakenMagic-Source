@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:compat",
+      "modid": "botania"
+    }
+  ],
+  "type": "botania:mana_infusion",
+  "input": {
+    "item": "forsakenmagic:wand_cap_manasteel_inert"
+  },
+  "mana": 1000,
+  "output": {
+    "count": 1,
+    "id": "forsakenmagic:wand_cap_manasteel"
+  }
+}

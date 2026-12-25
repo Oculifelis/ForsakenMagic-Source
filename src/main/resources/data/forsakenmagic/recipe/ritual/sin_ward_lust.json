@@ -3,6 +3,10 @@
     {
       "type": "forsakenmagic:compat",
       "modid": "witchery"
+    },
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
     }
   ],
   "type": "witchery:ritual",
@@ -27,7 +31,12 @@
       "id": "witchery:poppet"
     },
     {
-      "id": "forsakenmagic:lust_shard"
+      "id": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:luxuria"
+        }
+      }
     },
     {
       "id": "witchery:spectral_dust"

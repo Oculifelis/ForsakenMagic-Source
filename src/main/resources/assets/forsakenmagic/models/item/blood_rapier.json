@@ -1,6 +1,19 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "forsakenmagic:item/blood_rapier"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {"particle": "forsakenmagic:item/blood_rapier"},
+  "base": {
+    "parent": "forsakenmagic:item/blood_rapier_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "forsakenmagic:item/blood_rapier_icon"
+    },
+    "ground": {
+      "parent": "forsakenmagic:item/blood_rapier_icon"
+    },
+    "fixed": {
+      "parent": "forsakenmagic:item/blood_rapier_icon"
+    }
   }
 }

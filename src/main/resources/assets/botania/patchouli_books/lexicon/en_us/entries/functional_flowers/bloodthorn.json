@@ -1,0 +1,16 @@
+{
+  "name": "block.forsakenmagic.bloodthorn",
+  "category": "botania:functional_flowers",
+  "icon": "forsakenmagic:bloodthorn",
+  "pages": [
+    {
+      "type": "text",
+      "text": "forsakenmagic.lexicon.bloodthorn.0"
+    },
+    {
+      "type": "text",
+      "text": "research.forsakenmagic.bloodthorn.stage_1"
+    }
+  ],
+  "flag": "mod:neovitae"
+}

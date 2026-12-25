@@ -1,0 +1,48 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": {
+      "type": "minecraft:uniform",
+      "min": 4.0,
+      "max": 8.0
+    }
+  },
+  "gives": {
+    "id": "thaumaturge:focus_1",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "channeled",
+        "root": {
+          "part": "thaumaturge:origin",
+          "settings": {},
+          "children": [
+            {
+              "part": "thaumaturge:spray",
+              "settings": {
+                "range": 4
+              },
+              "children": [
+                {
+                  "part": "thaumaturge:fire",
+                  "settings": {
+                    "power": 1,
+                    "duration": 1
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "minecraft:item_name": "{\"translate\": \"item.forsakenmagic.focus_fire\"}"
+    }
+  },
+  "max_uses": 1.0,
+  "xp": 30.0,
+  "reputation_discount": 0.05,
+  "additional_wants": {
+    "id": "minecraft:diamond",
+    "count": 1.0
+  }
+}

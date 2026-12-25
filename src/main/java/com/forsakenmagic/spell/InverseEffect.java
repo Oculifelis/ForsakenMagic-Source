@@ -57,7 +57,7 @@ public final class InverseEffect extends AbstractEffectBehavior {
 
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
-        if (!(target.entity().orElse(null) instanceof LivingEntity living) || !ctx.budget().claim(living)) {
+        if (!(target.entity().orElse(null) instanceof LivingEntity living) || !FMSpell.claim(ctx, target, living)) {
             return;
         }
         int left = Math.round(count + perPower * power);

@@ -7,7 +7,21 @@
   ],
   "type": "malum:void_favor",
   "input": {
-    "item": "forsakenmagic:lust_shard"
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "type": "neoforge:components",
+        "items": "thaumaturge:essentia_crystal",
+        "components": {
+          "thaumaturge:crystal_aspect": {
+            "aspect": "forsakenmagic:luxuria"
+          }
+        }
+      },
+      {
+        "item": "forsakenmagic:lust_shard"
+      }
+    ]
   },
   "result": {
     "count": 2,

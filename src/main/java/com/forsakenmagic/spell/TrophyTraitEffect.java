@@ -114,8 +114,8 @@ public final class TrophyTraitEffect extends AbstractEffectBehavior implements I
             case BURST -> {
                 Vec3 centre = FMSpell.point(ctx, target, reach);
                 for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, new AABB(centre, centre).inflate(radius),
-                        e -> e.isAlive() && e != caster && !ctx.isAlly(e))) {
-                    if (victim.distanceToSqr(centre) > radius * radius || !ctx.budget().claim(victim)) {
+                        e -> e.isAlive() && e != caster && !e.isSpectator() && !ctx.isAlly(e))) {
+                    if (victim.distanceToSqr(centre) > radius * radius || !FMSpell.claim(ctx, target, victim)) {
                         continue;
                     }
                     victim.hurt(level.damageSources().source(DamageTypes.ON_FIRE, caster), amount);

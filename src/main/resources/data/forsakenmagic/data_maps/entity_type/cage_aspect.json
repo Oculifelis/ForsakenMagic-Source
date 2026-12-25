@@ -22,7 +22,7 @@
     "minecraft:villager": "thaumaturge:desiderium",
     "minecraft:witch": "thaumaturge:praecantatio",
     "minecraft:wolf": "thaumaturge:bestia",
-    "minecraft:zombie": "thaumaturge:humanus",
+    "minecraft:zombie": "forsakenmagic:corpus",
     "minecraft:zombified_piglin": "thaumaturge:desiderium",
     "thaumaturge:brainy_zombie": "thaumaturge:cognitio",
     "thaumaturge:cultist_cleric": "thaumaturge:alienis",
@@ -1405,284 +1405,104 @@
       ],
       "value": "thaumaturge:bestia"
     },
-    "conjurer_illager:conjurer": {
+    "aether:aerbunny": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "conjurer_illager"
-        }
-      ],
-      "value": "thaumaturge:praecantatio"
-    },
-    "aether_ii:aerbunny": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:volatus"
     },
-    "aether_ii:moa": {
+    "aether:moa": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:volatus"
     },
-    "aether_ii:phyg": {
+    "aether:phyg": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:volatus"
     },
-    "aether_ii:flying_cow": {
+    "aether:flying_cow": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:volatus"
     },
-    "aether_ii:sheepuff": {
+    "aether:sheepuff": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:volatus"
     },
-    "aether_ii:cockatrice": {
+    "aether:cockatrice": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:volatus"
     },
-    "aether_ii:zephyr": {
+    "aether:zephyr": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:aer"
     },
-    "aether_ii:tempest": {
+    "aether:blue_swet": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:aer"
-    },
-    "aether_ii:blue_swet": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:aqua"
     },
-    "aether_ii:golden_swet": {
+    "aether:golden_swet": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:aqua"
     },
-    "aether_ii:aechor_plant": {
+    "aether:aechor_plant": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:herba"
     },
-    "aether_ii:carrion_sprout": {
+    "aether:mimic": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:herba"
-    },
-    "aether_ii:skyroot_lizard": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:bestia"
-    },
-    "aether_ii:prismallard": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:volatus"
-    },
-    "aether_ii:highfields_kirrid": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:bestia"
-    },
-    "aether_ii:magnetic_kirrid": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:metallum"
-    },
-    "aether_ii:arctic_kirrid": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:gelum"
-    },
-    "aether_ii:highfields_burrukai": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:bestia"
-    },
-    "aether_ii:magnetic_burrukai": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:metallum"
-    },
-    "aether_ii:arctic_burrukai": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:gelum"
-    },
-    "aether_ii:highfields_taegore": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:bestia"
-    },
-    "aether_ii:magnetic_taegore": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:metallum"
-    },
-    "aether_ii:arctic_taegore": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:gelum"
-    },
-    "aether_ii:skephid": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:bestia"
-    },
-    "aether_ii:glitterwing": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:lux"
-    },
-    "aether_ii:shroudwing": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:tenebrae"
-    },
-    "aether_ii:mimic": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": "thaumaturge:desiderium"
-    },
-    "aether_ii:arkenium_taluton": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:machina"
-    },
-    "aether_ii:gravitite_taluton": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:machina"
-    },
-    "aether_ii:bladeshroom_hunter": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": "thaumaturge:aversio"
     },
     "betternether:firefly": {
       "neoforge:conditions": [

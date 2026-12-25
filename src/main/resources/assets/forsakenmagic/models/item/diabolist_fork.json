@@ -1,6 +1,18 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "forsakenmagic:item/diabolist_fork"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "forsakenmagic:item/diabolist_fork_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "forsakenmagic:item/diabolist_fork_icon"
+    },
+    "ground": {
+      "parent": "forsakenmagic:item/diabolist_fork_icon"
+    },
+    "fixed": {
+      "parent": "forsakenmagic:item/diabolist_fork_icon"
+    }
   }
 }

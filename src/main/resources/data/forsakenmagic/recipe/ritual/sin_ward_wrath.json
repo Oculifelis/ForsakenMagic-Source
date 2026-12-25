@@ -27,7 +27,12 @@
       "id": "witchery:poppet"
     },
     {
-      "id": "forsakenmagic:wrath_shard"
+      "id": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "forsakenmagic:ira"
+        }
+      }
     },
     {
       "id": "witchery:spectral_dust"

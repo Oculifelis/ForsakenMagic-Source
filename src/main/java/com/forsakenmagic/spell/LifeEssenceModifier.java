@@ -41,7 +41,8 @@ public final class LifeEssenceModifier extends AbstractModifierBehavior {
             return state;
         }
         int level = Math.max(1, ctx.setting("level"));
-        int lp = lpPerLevel * level;
+        int full = lpPerLevel * level;
+        int lp = full == 0 ? 0 : Math.max(1, Math.round(full * state.get(HeldPrice.SHARE)));
         boolean paid = NeoVitaeCompat.loaded() ? NeoVitaeCompat.syphon(player, lp) : BloodMagic.syphon(player, lp);
         return paid ? state.multiply(SpellStats.POWER, 1 + powerPerLevel * level) : state;
     }

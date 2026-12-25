@@ -20,7 +20,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Sin totem poles: seven carvings on Malum runewood and seven on soulwood ({@code <sin>_runewood_totem_pole},
  * {@code <sin>_soulwood_totem_pole}). Registered only when Malum is loaded. No items: breaking a pole drops the log, and
- * the shard is spent, like Malum's own poles.
+ * the crystal is spent, like Malum's own poles.
  */
 public final class SinTotemContent {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ForsakenMagic.MODID);
@@ -63,9 +63,7 @@ public final class SinTotemContent {
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
-        if (com.forsakenmagic.compat.MalumCompat.loaded()) {
-            SinTotemEvents.register();
-        }
+        SinTotemEvents.register();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             SinTotemClient.register(modBus);
         }

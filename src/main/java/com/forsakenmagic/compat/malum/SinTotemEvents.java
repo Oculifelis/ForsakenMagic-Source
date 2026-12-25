@@ -50,12 +50,14 @@ final class SinTotemEvents {
         if (stack.isEmpty()) {
             return -1;
         }
-        for (int i = 0; i < SinCenser.SINS.length; i++) {
+        int crystal = SinCenser.sinOf(stack);
+        // Shards from before 0.21.0 still carve.
+        for (int i = 0; crystal < 0 && i < SinCenser.SINS.length; i++) {
             if (stack.is(FMRegistry.shard(SinCenser.SINS[i]))) {
                 return i;
             }
         }
-        return -1;
+        return crystal;
     }
 
     private static boolean knows(Player player) {
@@ -87,7 +89,7 @@ final class SinTotemEvents {
             return;
         }
 
-        // A sin shard on the side of an upright runewood or soulwood log carves it.
+        // A sin crystal on the side of an upright runewood or soulwood log carves it.
         int sin = sinOf(stack);
         if (sin < 0 || state.getBlock() instanceof TotemPoleBlock<?> || state.getBlock() instanceof SinTotemPoleBlock) {
             return;

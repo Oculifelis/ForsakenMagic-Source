@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
-      "model": "forsakenmagic:block/taint_leaves"
-    }
+    "": [
+      {
+        "model": "forsakenmagic:block/taint_leaves_1"
+      },
+      {
+        "model": "forsakenmagic:block/taint_leaves_2"
+      },
+      {
+        "model": "forsakenmagic:block/taint_leaves_3"
+      },
+      {
+        "model": "forsakenmagic:block/taint_leaves_4"
+      },
+      {
+        "model": "forsakenmagic:block/taint_leaves_5"
+      },
+      {
+        "model": "forsakenmagic:block/taint_leaves_6"
+      },
+      {
+        "model": "forsakenmagic:block/taint_leaves_7"
+      },
+      {
+        "model": "forsakenmagic:block/taint_leaves_8"
+      }
+    ]
   }
 }

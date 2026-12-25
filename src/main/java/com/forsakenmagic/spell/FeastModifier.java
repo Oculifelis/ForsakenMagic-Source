@@ -35,7 +35,8 @@ public final class FeastModifier extends AbstractModifierBehavior {
             Codec.floatRange(0, 40).optionalFieldOf("exhaustion_per_level", 4.0F).forGetter(e -> e.exhaustionPerLevel))
             .apply(i, FeastModifier::new));
 
-    private record Mark(UUID caster, long tick, float share) {
+    /** {@code held}: what the victim had left to lose (absorption is already out of the damage event); damage past it feeds nobody. */
+    private record Mark(UUID caster, long tick, float share, float held) {
     }
 
     private static final Map<LivingEntity, Mark> MARKS = new WeakHashMap<>();
@@ -70,7 +71,11 @@ public final class FeastModifier extends AbstractModifierBehavior {
         if (share <= 0 || caster == null || !(event.target().entity().orElse(null) instanceof LivingEntity victim) || victim == caster) {
             return;
         }
-        MARKS.put(victim, new Mark(caster.getUUID(), ctx.level().getGameTime(), share));
+        MARKS.put(victim, new Mark(caster.getUUID(), ctx.level().getGameTime(), share, held(victim)));
+    }
+
+    private static float held(LivingEntity victim) {
+        return victim.getHealth();
     }
 
     /** The marked spell's own hit, dealt by the caster within a tick, heals the caster. */
@@ -87,18 +92,22 @@ public final class FeastModifier extends AbstractModifierBehavior {
             MARKS.remove(victim);
             return;
         }
+        // Every hit in the window moves the mark, so the next one counts only what it takes itself.
+        float left = held(victim);
+        float lost = Math.min(event.getNewDamage(), Math.max(0, mark.held() - left));
+        MARKS.put(victim, new Mark(mark.caster(), mark.tick(), mark.share(), left));
         if (!(event.getSource().getEntity() instanceof LivingEntity caster) || !caster.getUUID().equals(mark.caster())
-                || caster == victim || !caster.isAlive() || event.getNewDamage() <= 0) {
+                || caster == victim || !caster.isAlive() || lost <= 0) {
             return;
         }
         if (caster instanceof Player player && player.getFoodData().getFoodLevel() <= 0) {
             return;
         }
-        caster.heal(event.getNewDamage() * mark.share());
+        caster.heal(lost * mark.share());
         level.sendParticles(ParticleTypes.HEART, caster.getX(), caster.getY(0.9), caster.getZ(), 2, 0.3, 0.2, 0.3, 0.02);
     }
 
-    /** Hunger once per cast, for every Feast part's levels together. */
+    /** Hunger once per cast (a held spell's pulse owes its own share), for every Feast part's levels together. */
     static void onPost(SpellCastEvent.Post event) {
         if (!(event.caster() instanceof Player player) || !(player.level() instanceof ServerLevel level) || player.getAbilities().instabuild) {
             return;
@@ -110,7 +119,7 @@ public final class FeastModifier extends AbstractModifierBehavior {
             }
         }
         if (exhaustion > 0) {
-            player.causeFoodExhaustion(exhaustion);
+            player.causeFoodExhaustion(exhaustion * HeldPrice.share());
         }
     }
 }

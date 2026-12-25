@@ -12,14 +12,35 @@
       }
     },
     {
-      "condition": "minecraft:random_chance_with_enchanted_bonus",
-      "enchantment": "minecraft:looting",
-      "unenchanted_chance": 0.05,
-      "enchanted_chance": {
-        "type": "minecraft:linear",
-        "base": 0.08,
-        "per_level_above_first": 0.03
-      }
+      "condition": "forsakenmagic:weapon_odds",
+      "base": 3,
+      "in": 61,
+      "weapon_damage": "#forsakenmagic:wrath_weapons",
+      "enchantments": [
+        {
+          "enchantment": "minecraft:sharpness"
+        },
+        {
+          "enchantment": "minecraft:power"
+        },
+        {
+          "enchantment": "minecraft:fire_aspect",
+          "not_fire_immune": true
+        },
+        {
+          "enchantment": "minecraft:flame",
+          "not_fire_immune": true
+        },
+        {
+          "enchantment": "minecraft:smite",
+          "victim": "#minecraft:sensitive_to_smite"
+        },
+        {
+          "enchantment": "minecraft:bane_of_arthropods",
+          "victim": "#minecraft:sensitive_to_bane_of_arthropods"
+        }
+      ],
+      "focus_setting": "power"
     }
   ],
   "table": "forsakenmagic:shards/wrath_shard"

@@ -55,7 +55,7 @@ public final class ManaDrainEffect extends AbstractEffectBehavior {
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
-        if (victim == null || victim == ctx.caster() || !ctx.budget().claim(victim)) {
+        if (victim == null || victim == ctx.caster() || ctx.isAlly(victim) || !FMSpell.claim(ctx, target, victim)) {
             return;
         }
         int taken = victim instanceof Player p ? Botania.request(p, Math.round(mana + perPower * power)) : 0;

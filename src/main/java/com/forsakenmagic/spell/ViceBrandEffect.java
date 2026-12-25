@@ -105,7 +105,7 @@ public final class ViceBrandEffect extends AbstractEffectBehavior {
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
         LivingEntity caster = ctx.caster();
-        if (victim == null || caster == null || victim == caster || !ctx.budget().claim(victim)) {
+        if (victim == null || caster == null || victim == caster || !FMSpell.claim(ctx, target, victim)) {
             return;
         }
         Sin sin = null;
@@ -171,7 +171,8 @@ public final class ViceBrandEffect extends AbstractEffectBehavior {
             return;
         }
         ViceBrandEffect from = brand.from();
-        if (level.getRandom().nextFloat() < from.shardChance) {
+        boolean off = brand.sin().shard().location().getPath().contains("lust") && !com.forsakenmagic.compat.FMCompat.feature("lust");
+        if (!off && level.getRandom().nextFloat() < from.shardChance) {
             LootTable table = level.getServer().reloadableRegistries().getLootTable(brand.sin().shard());
             LootParams params = new LootParams.Builder(level)
                     .withParameter(LootContextParams.THIS_ENTITY, dead)

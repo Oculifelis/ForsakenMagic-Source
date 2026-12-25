@@ -40,7 +40,7 @@ public final class EchoOfEnvyEffect extends AbstractEffectBehavior {
             Codec.floatRange(1, 64).optionalFieldOf("reach", 16.0F).forGetter(e -> e.reach),
             FMSpell.SOUND.optionalFieldOf("sound").forGetter(e -> e.sound)).apply(i, EchoOfEnvyEffect::new));
 
-    private record Memory(Spell spell, float power, long tick) {
+    private record Memory(Spell spell, float power, long tick, float share) {
     }
 
     /** The origin of each recent cast, in cast order. */
@@ -105,8 +105,8 @@ public final class EchoOfEnvyEffect extends AbstractEffectBehavior {
         FMSpell.play(ctx, sound, caster.position(), 0.8F, 0.7F);
         echoing = true;
         try {
-            Spells.cast(caster, ItemStack.EMPTY, memory.spell(),
-                    List.of(SpellTarget.originTowards(caster, source.getBoundingBox().getCenter())), memory.power() * share);
+            HeldPrice.repeat(memory.share(), () -> Spells.cast(caster, ItemStack.EMPTY, memory.spell(),
+                    List.of(SpellTarget.originTowards(caster, source.getBoundingBox().getCenter())), memory.power() * share));
         } finally {
             echoing = false;
         }
@@ -132,13 +132,18 @@ public final class EchoOfEnvyEffect extends AbstractEffectBehavior {
         if (echoing || !(caster.level() instanceof ServerLevel level)) {
             return;
         }
-        Memory memory = new Memory(spell, power, level.getGameTime());
+        Memory memory = new Memory(spell, power, level.getGameTime(), HeldPrice.share());
         CAST.put(caster, memory);
         while (!ORIGINS.isEmpty() && (ORIGINS.size() >= MAX_TRACKED_CASTS
                 || memory.tick() - ORIGINS.firstEntry().getValue().tick() > TRACK_TICKS)) {
             ORIGINS.pollFirstEntry();
         }
         ORIGINS.put(castId, memory);
+    }
+
+    /** Whether the caster's last spell was recorded, for the development checks. */
+    public static boolean remembers(LivingEntity caster) {
+        return CAST.containsKey(caster);
     }
 
     public static void rememberHit(CastContext context, SpellTarget target) {
@@ -149,7 +154,7 @@ public final class EchoOfEnvyEffect extends AbstractEffectBehavior {
         Memory spell = ORIGINS.get(context.castId());
         long now = context.level().getGameTime();
         if (spell != null && now - spell.tick() <= TRACK_TICKS) {
-            STRUCK.put(struck, new Memory(spell.spell(), spell.power(), now));
+            STRUCK.put(struck, new Memory(spell.spell(), spell.power(), now, spell.share()));
         }
     }
 

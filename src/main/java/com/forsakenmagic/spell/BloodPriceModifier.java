@@ -44,7 +44,8 @@ public final class BloodPriceModifier extends AbstractModifierBehavior {
         return state;
     }
 
-    public static float reserve(SpellCastEvent.Pre event) {
+    /** Takes {@code share} of the health price and returns what was taken. */
+    public static float reserve(SpellCastEvent.Pre event, float share) {
         LivingEntity caster = event.caster();
         if (event.isCanceled() || !(caster.level() instanceof ServerLevel level)) {
             return 0;
@@ -60,6 +61,7 @@ public final class BloodPriceModifier extends AbstractModifierBehavior {
                 powerUp += price.powerPerLevel * lvl;
             }
         }
+        health *= share;
         if (!payHealth(caster, health)) {
             return 0;
         }

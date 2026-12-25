@@ -67,7 +67,7 @@ public final class SpiritReapEffect extends AbstractEffectBehavior {
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
-        if (victim == null || victim == ctx.caster() || !ctx.budget().claim(victim)) {
+        if (victim == null || victim == ctx.caster() || !FMSpell.claim(ctx, target, victim)) {
             return;
         }
         boolean wasAlive = victim.isAlive();

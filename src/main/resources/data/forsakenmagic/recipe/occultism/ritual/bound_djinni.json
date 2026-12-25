@@ -14,13 +14,55 @@
   "duration": 150,
   "ingredients": [
     {
-      "item": "forsakenmagic:greed_shard"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        {
+          "item": "forsakenmagic:greed_shard"
+        }
+      ]
     },
     {
-      "item": "forsakenmagic:greed_shard"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "thaumaturge:desiderium"
+            }
+          }
+        },
+        {
+          "item": "forsakenmagic:greed_shard"
+        }
+      ]
     },
     {
-      "item": "forsakenmagic:wrath_shard"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:components",
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:ira"
+            }
+          }
+        },
+        {
+          "item": "forsakenmagic:wrath_shard"
+        }
+      ]
     },
     {
       "item": "occultism:otherworld_essence"

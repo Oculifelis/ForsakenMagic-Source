@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "forsakenmagic:floating_bloodthorn",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:floating_euclidaisy",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:floating_whisperweed",
+      "required": false
+    }
+  ]
+}

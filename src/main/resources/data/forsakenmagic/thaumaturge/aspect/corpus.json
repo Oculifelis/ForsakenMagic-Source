@@ -1,0 +1,9 @@
+{
+  "color": 15615885,
+  "components": [
+    "thaumaturge:mortuus",
+    "thaumaturge:bestia"
+  ],
+  "tag": "corpus",
+  "texture": "forsakenmagic:textures/aspects/corpus.png"
+}

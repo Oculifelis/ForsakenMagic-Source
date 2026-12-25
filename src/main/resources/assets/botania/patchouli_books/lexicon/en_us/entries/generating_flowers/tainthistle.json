@@ -1,0 +1,15 @@
+{
+  "name": "block.forsakenmagic.tainthistle",
+  "category": "botania:generating_flowers",
+  "icon": "forsakenmagic:tainthistle",
+  "pages": [
+    {
+      "type": "text",
+      "text": "forsakenmagic.lexicon.tainthistle.0"
+    },
+    {
+      "type": "text",
+      "text": "research.forsakenmagic.tainthistle.stage_1"
+    }
+  ]
+}

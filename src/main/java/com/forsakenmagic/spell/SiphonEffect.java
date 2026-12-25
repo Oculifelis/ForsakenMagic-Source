@@ -48,7 +48,7 @@ public final class SiphonEffect extends AbstractEffectBehavior {
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
         LivingEntity caster = ctx.caster();
-        if (caster == null || victim == null || victim == caster || !ctx.budget().claim(victim)) {
+        if (caster == null || victim == null || victim == caster || !FMSpell.claim(ctx, target, victim)) {
             return;
         }
         float before = victim.getHealth() + victim.getAbsorptionAmount();

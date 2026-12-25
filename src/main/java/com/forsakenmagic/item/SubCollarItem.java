@@ -31,5 +31,19 @@ public class SubCollarItem extends Item {
                         .append(String.format(" x %.2f", centi / 100.0)).withStyle(ChatFormatting.GRAY));
             }
         }
+        String owner = stack.get(FMComponents.COLLAR_OWNER.get());
+        if (owner != null) {
+            builder.add(Component.translatable("tooltip.forsakenmagic.collar.owner", owner).withStyle(ChatFormatting.GRAY));
+        }
+    }
+
+    /** FM: used on another player, the collar goes around their neck with the user as owner (needs Curios). */
+    @Override
+    public net.minecraft.world.InteractionResult interactLivingEntity(ItemStack stack, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.entity.LivingEntity target, net.minecraft.world.InteractionHand hand) {
+        if (target instanceof net.minecraft.world.entity.player.Player sub && sub != player && com.forsakenmagic.compat.FMCompat.enabled("curios")) {
+            return com.forsakenmagic.compat.CollarOther.put(stack, player, sub);
+        }
+        return super.interactLivingEntity(stack, player, target, hand);
     }
 }

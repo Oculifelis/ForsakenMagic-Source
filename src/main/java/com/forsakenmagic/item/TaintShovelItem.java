@@ -1,11 +1,13 @@
 package com.forsakenmagic.item;
 
+import com.forsakenmagic.FMEnchantments;
 import com.forsakenmagic.data.FMTuning;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
@@ -18,6 +20,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.CommonHooks;
 
 /**
  * FM ItemTaintShovel: use on any block to scour flux goo and gas ({@code #thaumaturge:physical_flux}) from an 11x9x11 box
@@ -40,7 +43,7 @@ public class TaintShovelItem extends ShovelItem {
         int ry = (int) FMTuning.get("taint_shovel.radius_y");
         int purified = 0;
         for (BlockPos p : BlockPos.betweenClosed(at.offset(-rx, -ry, -rx), at.offset(rx, ry, rx))) {
-            if (level.getBlockState(p).is(FLUX)) {
+            if (level.getBlockState(p).is(FLUX) && mayClean(level, player, p)) {
                 purified++;
                 if (level instanceof ServerLevel server) {
                     server.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
@@ -58,5 +61,14 @@ public class TaintShovelItem extends ShovelItem {
             level.playSound(null, at, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.2F, 0.2F + level.getRandom().nextFloat() * 0.2F);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Whether the player may clear this block, asked the way a normal dig asks, so claims and spawn protection count. */
+    private static boolean mayClean(Level level, Player player, BlockPos pos) {
+        if (!(level instanceof ServerLevel server) || !(player instanceof ServerPlayer digger)) {
+            return true;
+        }
+        return digger.mayInteract(server, pos) && FMEnchantments.withoutAreaMining(() -> !CommonHooks.fireBlockBreak(server,
+                digger.gameMode.getGameModeForPlayer(), digger, pos.immutable(), server.getBlockState(pos)).isCanceled());
     }
 }

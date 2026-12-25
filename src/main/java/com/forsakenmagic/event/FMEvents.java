@@ -6,6 +6,7 @@ import com.forsakenmagic.item.MobCrystalItem;
 import com.forsakenmagic.FMDataMaps;
 import com.forsakenmagic.FMRegistry;
 import com.forsakenmagic.ForsakenMagic;
+import com.forsakenmagic.compat.FMCompat;
 import com.forsakenmagic.data.FMTuning;
 import com.forsakenmagic.item.MorphTools;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
@@ -64,6 +65,9 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
  * gluttony, greed from quartz), the taint tools, and the Axe of the Skulltaker's heads. Every chance is a tuning value.
  */
 public final class FMEvents {
+    /** Set on a zombified piglin once it had its chance at an invidia crystal. */
+    private static final String ENVY_ROLLED = "forsakenmagic_envy_rolled";
+
     /** Blocks the Taint Shovel digs at full speed and may pull vitium crystals out of (FM Config.taintMaterial). */
     public static final TagKey<Item> GLUTTONY_TREATS = TagKey.create(Registries.ITEM, ForsakenMagic.id("gluttony_treats"));
     public static final TagKey<Item> GRIM_TREATS = TagKey.create(Registries.ITEM, ForsakenMagic.id("grim_treats"));
@@ -98,6 +102,18 @@ public final class FMEvents {
     public static ItemStack viceCrystal(Level level, ResourceKey<IAspect> aspect, int count) {
         Holder<IAspect> resolved = Aspects.resolve(level, aspect);
         return resolved == null ? ItemStack.EMPTY : EssentiaCrystalAccess.create(resolved, count);
+    }
+
+    /** Forbidden Magic 0.575: pain in the Nether sometimes leaves a luxuria crystal where it was felt. */
+    public static void lustCrystal(LivingEntity at, String chance) {
+        if (FMCompat.feature("lust") && at.level() instanceof ServerLevel level && level.dimension() == Level.NETHER && level.getRandom().nextFloat() < FMTuning.get(chance)) {
+            ItemStack crystal = viceCrystal(level, LUXURIA, 1);
+            if (!crystal.isEmpty()) {
+                ItemEntity drop = new ItemEntity(level, at.getX(), at.getY(), at.getZ(), crystal);
+                drop.setPickUpDelay(10);
+                level.addFreshEntity(drop);
+            }
+        }
     }
 
     private static boolean isCrystalOf(ItemStack stack, ResourceKey<IAspect> aspect) {
@@ -142,20 +158,20 @@ public final class FMEvents {
         RandomSource rand = level.getRandom();
         BlockState state = event.getState();
         int fortune = level(level, Enchantments.FORTUNE, tool);
-        // FM: taint (not tainted leaves) dug with the taint shovel that dropped nothing yields a vitium crystal, (1 + 2 fortune, +6 silk) in 31.
+        // FM: taint (not tainted leaves) dug with the taint shovel that dropped nothing yields a vitium crystal, (2 + 2 fortune, +6 silk) in 31.
         if (tool.is(FMRegistry.TAINT_SHOVEL.get()) && state.is(TAINT_MATERIAL) && !state.is(FMBlocks.TAINT_LEAVES.get())
                 && event.getDrops().isEmpty()) {
             int odds = 1 + 2 * fortune + (level(level, Enchantments.SILK_TOUCH, tool) > 0 ? 6 : 0);
-            if (rand.nextInt((int) FMTuning.get("taint_shovel.shard_in")) < odds) {
+            if (rand.nextInt((int) FMTuning.get("taint_shovel.shard_in")) <= odds) {
                 ItemStack crystal = viceCrystal(level, TTAspects.VITIUM, 1);
                 if (!crystal.isEmpty()) {
                     drop(event, level, crystal);
                 }
             }
         }
-        // FM: nether quartz mined with Fortune in the Nether, fortune in 61, yields a desiderium crystal.
+        // FM: nether quartz mined with Fortune in the Nether, (fortune + 1) in 60, yields a desiderium crystal.
         if (level.dimension() == Level.NETHER && state.is(Blocks.NETHER_QUARTZ_ORE) && fortune > 0
-                && rand.nextInt((int) FMTuning.get("greed.quartz_in")) < fortune) {
+                && rand.nextInt((int) FMTuning.get("greed.quartz_in")) <= fortune) {
             ItemStack crystal = viceCrystal(level, DESIDERIUM, 1);
             if (!crystal.isEmpty()) {
                 drop(event, level, crystal);
@@ -265,13 +281,17 @@ public final class FMEvents {
 
     /**
      * FM onSpawn: one zombified piglin in 175 enters the Nether clutching an invidia crystal (checked on joining, after
-     * its own gear is set).
+     * its own gear is set). Each gets one roll in its life, so a later trip through a portal never swaps what it holds.
      */
     private static void onJoin(EntityJoinLevelEvent event) {
         if (event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.NETHER) {
             return;
         }
         if (event.getEntity() instanceof LivingEntity piglin && piglin.getType() == EntityType.ZOMBIFIED_PIGLIN) {
+            if (piglin.getPersistentData().getBoolean(ENVY_ROLLED)) {
+                return;
+            }
+            piglin.getPersistentData().putBoolean(ENVY_ROLLED, true);
             if (level.getRandom().nextFloat() < FMTuning.get("envy.spawn_chance")) {
                 ItemStack crystal = viceCrystal(level, INVIDIA, 1);
                 if (!crystal.isEmpty()) {
@@ -283,7 +303,7 @@ public final class FMEvents {
 
     /** FM onBabySpawn: a baby animal bred in the Nether leaves a luxuria crystal behind, 1 in 3. */
     private static void onBabySpawn(BabyEntitySpawnEvent event) {
-        if (event.isCanceled()) {
+        if (event.isCanceled() || !FMCompat.feature("lust")) {
             return;
         }
         AgeableMob child = event.getChild();

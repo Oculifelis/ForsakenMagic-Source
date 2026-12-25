@@ -196,6 +196,204 @@
         "amount": 2
       }
     ],
+    "minecraft:rotten_flesh": [
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 2
+      }
+    ],
+    "minecraft:bone": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 1
+      }
+    ],
+    "minecraft:zombie_head": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 10
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 4
+      }
+    ],
+    "minecraft:cod": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:salmon": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:tropical_fish": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:pufferfish": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:cooked_cod": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 4
+      }
+    ],
+    "minecraft:cooked_salmon": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 4
+      }
+    ],
+    "minecraft:chicken": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:cooked_chicken": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 4
+      }
+    ],
     "minecraft:porkchop": [
       {
         "aspect": "thaumaturge:bestia",
@@ -212,6 +410,198 @@
       {
         "aspect": "forsakenmagic:gula",
         "amount": 2
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:cooked_porkchop": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:beef": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 4
+      }
+    ],
+    "minecraft:cooked_beef": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 4
+      }
+    ],
+    "minecraft:rabbit": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:cooked_rabbit": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 4
+      }
+    ],
+    "minecraft:mutton": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:cooked_mutton": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 4
+      }
+    ],
+    "thaumaturge:brain": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 10
+      },
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 2
+      }
+    ],
+    "#c:foods/raw_bacon": [
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 6
+      }
+    ],
+    "#c:foods/cooked_bacon": [
+      {
+        "aspect": "forsakenmagic:corpus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      },
+      {
+        "aspect": "forsakenmagic:gula",
+        "amount": 6
       }
     ],
     "forsakenmagic:wrath_shard": [
@@ -3426,60 +3816,6 @@
         }
       ]
     },
-    "rootsclassic:mangrove_bark": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "rootsclassic"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:praemunio",
-          "amount": 1
-        }
-      ]
-    },
-    "rootsclassic:cherry_bark": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "rootsclassic"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:praemunio",
-          "amount": 1
-        }
-      ]
-    },
-    "rootsclassic:pale_oak_bark": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "rootsclassic"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:praemunio",
-          "amount": 1
-        }
-      ]
-    },
     "rootsclassic:old_root": {
       "neoforge:conditions": [
         {
@@ -4822,51 +5158,11 @@
         }
       ]
     },
-    "conjurer_illager:conjurer_hat": {
+    "aether:ambrosium_shard": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "conjurer_illager"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:fabrico",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 3
-        },
-        {
-          "aspect": "thaumaturge:sensus",
-          "amount": 2
-        }
-      ]
-    },
-    "conjurer_illager:throwing_card": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "conjurer_illager"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:fabrico",
-          "amount": 1
-        },
-        {
-          "aspect": "thaumaturge:aversio",
-          "amount": 1
-        }
-      ]
-    },
-    "aether_ii:ambrosium_shard": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -4884,11 +5180,11 @@
         }
       ]
     },
-    "aether_ii:zanite_gemstone": {
+    "aether:zanite_gemstone": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -4902,11 +5198,11 @@
         }
       ]
     },
-    "aether_ii:inert_gravitite": {
+    "aether:gravitite_ore": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -4924,11 +5220,11 @@
         }
       ]
     },
-    "aether_ii:gravitite_plate": {
+    "aether:enchanted_gravitite": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -4946,47 +5242,11 @@
         }
       ]
     },
-    "aether_ii:inert_arkenium": {
+    "aether:golden_amber": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:metallum",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:machina",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:arkenium_plate": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:metallum",
-          "amount": 6
-        },
-        {
-          "aspect": "thaumaturge:machina",
-          "amount": 4
-        }
-      ]
-    },
-    "aether_ii:golden_amber": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5004,47 +5264,11 @@
         }
       ]
     },
-    "aether_ii:glint_gemstone": {
+    "aether:swet_ball": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:vitreus",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:desiderium",
-          "amount": 4
-        }
-      ]
-    },
-    "aether_ii:corrobonite_crystal": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:vitreus",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:perditio",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:swet_gel": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5058,11 +5282,11 @@
         }
       ]
     },
-    "aether_ii:swet_jelly": {
+    "aether:blue_gummy_swet": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5076,11 +5300,11 @@
         }
       ]
     },
-    "aether_ii:aechor_petal": {
+    "aether:aechor_petal": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5094,43 +5318,11 @@
         }
       ]
     },
-    "aether_ii:cockatrice_feather": {
+    "aether:blue_moa_egg": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:volatus",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:perditio",
-          "amount": 1
-        }
-      ]
-    },
-    "aether_ii:moa_feather": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:volatus",
-          "amount": 3
-        }
-      ]
-    },
-    "aether_ii:moa_egg": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5144,11 +5336,11 @@
         }
       ]
     },
-    "aether_ii:blueberry": {
+    "aether:blue_berry": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5162,47 +5354,11 @@
         }
       ]
     },
-    "aether_ii:orange": {
+    "aether:enchanted_berry": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:victus",
-          "amount": 1
-        },
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 1
-        }
-      ]
-    },
-    "aether_ii:wyndberry": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:victus",
-          "amount": 1
-        },
-        {
-          "aspect": "thaumaturge:aer",
-          "amount": 1
-        }
-      ]
-    },
-    "aether_ii:enchanted_blueberry": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5216,11 +5372,11 @@
         }
       ]
     },
-    "aether_ii:skyroot_log": {
+    "aether:skyroot_log": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5234,11 +5390,11 @@
         }
       ]
     },
-    "aether_ii:holystone": {
+    "aether:holystone": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5252,11 +5408,11 @@
         }
       ]
     },
-    "aether_ii:quicksoil": {
+    "aether:quicksoil": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5270,11 +5426,11 @@
         }
       ]
     },
-    "aether_ii:icestone": {
+    "aether:icestone": {
       "neoforge:conditions": [
         {
           "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
+          "modid": "aether"
         }
       ],
       "value": [
@@ -5284,118 +5440,6 @@
         },
         {
           "aspect": "thaumaturge:terra",
-          "amount": 1
-        }
-      ]
-    },
-    "aether_ii:cloudwool": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:aer",
-          "amount": 3
-        },
-        {
-          "aspect": "thaumaturge:fabrico",
-          "amount": 1
-        }
-      ]
-    },
-    "aether_ii:valkyrie_sprout": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:herba",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:praecantatio",
-          "amount": 2
-        },
-        {
-          "aspect": "forsakenmagic:superbia",
-          "amount": 1
-        }
-      ]
-    },
-    "aether_ii:neptune_scale": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:aqua",
-          "amount": 4
-        },
-        {
-          "aspect": "thaumaturge:praemunio",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:beast_pelt": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 2
-        },
-        {
-          "aspect": "thaumaturge:fabrico",
-          "amount": 1
-        }
-      ]
-    },
-    "aether_ii:irradiated_dust": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:vitium",
-          "amount": 3
-        },
-        {
-          "aspect": "thaumaturge:perditio",
-          "amount": 2
-        }
-      ]
-    },
-    "aether_ii:zephyr_husk": {
-      "neoforge:conditions": [
-        {
-          "type": "forsakenmagic:compat",
-          "modid": "aether_ii"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:aer",
-          "amount": 3
-        },
-        {
-          "aspect": "thaumaturge:bestia",
           "amount": 1
         }
       ]
@@ -10612,24 +10656,6 @@
         "amount": 2
       }
     ],
-    "forsakenmagic:star_block": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 10
-      },
-      {
-        "aspect": "forsakenmagic:infernus",
-        "amount": 8
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 5
-      }
-    ],
     "forsakenmagic:stripped_taint_wood": [
       {
         "aspect": "thaumaturge:herba",
@@ -11023,6 +11049,226 @@
           "amount": 2
         }
       ]
-    }
+    },
+    "neovitae:blood_orb_weak": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "neovitae"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 2
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        }
+      ]
+    },
+    "neovitae:blood_orb_apprentice": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "neovitae"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        }
+      ]
+    },
+    "neovitae:blood_orb_magician": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "neovitae"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 6
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        }
+      ]
+    },
+    "neovitae:blood_orb_master": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "neovitae"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        }
+      ]
+    },
+    "neovitae:blood_orb_archmage": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "neovitae"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 32
+        },
+        {
+          "aspect": "forsakenmagic:infernus",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 4
+        }
+      ]
+    },
+    "neovitae:blood_orb_transcendent": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "neovitae"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 32
+        },
+        {
+          "aspect": "forsakenmagic:infernus",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 16
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 16
+        }
+      ]
+    },
+    "neovitae:essentia_vitae_bucket": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "neovitae"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 1
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 4
+        }
+      ]
+    },
+    "#botania:special_flowers": {
+      "neoforge:conditions": [
+        {
+          "type": "forsakenmagic:compat",
+          "modid": "botania"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 4
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 1
+        }
+      ]
+    },
+    "minecraft:nether_star": [
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 10
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 8
+      },
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 8
+      }
+    ],
+    "minecraft:nether_quartz_ore": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 10
+      },
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ]
   }
 }

@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.forsakenmagic.compatmixin",
+  "plugin": "com.forsakenmagic.compat.WitcheryMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "WitcheryRitualMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -49,6 +49,18 @@ public final class FuelCore implements IWandRodOnUpdate {
         }
     }
 
+    /** Whether {@link #takeOne} would find an item. */
+    public static boolean has(Player player, TagKey<Item> tag) {
+        var inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (!stack.isEmpty() && stack.is(tag)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Uses up one item with the tag from anywhere in the player's inventory. */
     public static boolean takeOne(Player player, TagKey<Item> tag) {
         var inventory = player.getInventory();

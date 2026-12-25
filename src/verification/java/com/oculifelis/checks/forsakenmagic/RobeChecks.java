@@ -87,7 +87,7 @@ public final class RobeChecks {
                 h.assertTrue(d != null && !d.aspects().isEmpty(), path + " has a vis discount");
                 for (float v : d.aspects().values()) total += v;
                 List<Component> tip = new ArrayList<>();
-                NeoForge.EVENT_BUS.post(new ItemTooltipEvent(stack, player, tip, TooltipFlag.NORMAL, Item.TooltipContext.of(h.getLevel())));
+                com.forsakenmagic.item.DiscountTooltip.lines(stack, tip);
                 Set<String> keys = new HashSet<>();
                 for (Component c : tip) keys(c, keys);
                 h.assertTrue(keys.contains("tooltip.forsakenmagic.aspect_discount"), path + " tooltip shows its vis discount, got " + keys);

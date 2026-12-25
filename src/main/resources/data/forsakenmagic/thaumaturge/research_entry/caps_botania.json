@@ -39,6 +39,7 @@
       "recipes": [
         "forsakenmagic:arcane/wand_cap_manasteel",
         "forsakenmagic:wand_cap_terrasteel",
+        "forsakenmagic:arcane/wand_cap_elementium_inert",
         "forsakenmagic:infusion/wand_cap_elementium"
       ]
     }

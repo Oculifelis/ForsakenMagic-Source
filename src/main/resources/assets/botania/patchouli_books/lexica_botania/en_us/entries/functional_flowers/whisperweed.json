@@ -1,0 +1,15 @@
+{
+  "name": "block.forsakenmagic.whisperweed",
+  "category": "botania:functional_flowers",
+  "icon": "forsakenmagic:whisperweed",
+  "pages": [
+    {
+      "type": "text",
+      "text": "forsakenmagic.lexicon.whisperweed.0"
+    },
+    {
+      "type": "text",
+      "text": "research.forsakenmagic.whisperweed.stage_1"
+    }
+  ]
+}

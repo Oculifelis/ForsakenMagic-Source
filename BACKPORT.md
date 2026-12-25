@@ -29,10 +29,8 @@ What works differently underneath:
 - `LegacyIds` uses the 1.21.1 `PlayerKnowledge` class for the old forbidden id migration.
 - `client/HiddenTestProbe` is a dev check that only arms when the hidden test kit's properties file is in the game folder.
 
-Data under src/main/resources is a converted copy of the root's resources. After changing data at the root, run
-`python tools/to_1211.py` from the repo root. It then lays `src/overlay/resources` over the copy: 1.21.1-only data
-(the Botania parts) written by `tools/gen_botania.py` and textures from `tools/art_botania.py`. Overlay files that
-already exist in the copy are merged (tag values, data map values, lang and tuning keys). `python tools/javac_1211.py` type-checks without Gradle (its classpath
+Data under src/main/resources is edited on its own. `tools/to_1211.py` made the first copy from the root and still holds the format
+rules; running it now would overwrite the 1.21.1-only data. `python tools/javac_1211.py` type-checks without Gradle (its classpath
 takes the newest cached libraries, so Gradle still has the last word).
 
 Thaumaturge and Neo Vitae jars: see `libs/README.md` (not committed).

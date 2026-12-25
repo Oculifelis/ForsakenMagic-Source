@@ -53,6 +53,15 @@ public final class FMDataMaps {
                         .apply(i, SkullDrop::new));
     }
 
+    /**
+     * Vice aspects that FM adds on top of what Thaumaturge works out from recipes (FM DarkAspects: TNT,
+     * gold armour and so on). Read by com.forsakenmagic.compat.AspectBonus; items with their own base aspects take
+     * the vice in thaumaturge:base_aspects instead.
+     */
+    public static final DataMapType<net.minecraft.world.item.Item, com.leclowndu93150.thaumaturge.api.aspect.AspectList> ASPECT_BONUS =
+            DataMapType.builder(ForsakenMagic.id("aspect_bonus"), Registries.ITEM,
+                    com.leclowndu93150.thaumaturge.api.aspect.AspectList.CODEC).build();
+
     private FMDataMaps() {
     }
 
@@ -64,6 +73,7 @@ public final class FMDataMaps {
             e.register(CAP_RULES);
             e.register(SIN_FOCUS);
             e.register(SKULL_DROP);
+            e.register(ASPECT_BONUS);
         });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(PartRules::reload);
     }

@@ -50,6 +50,7 @@ public final class ForsakenMagic {
         com.forsakenmagic.item.WarpPactItem.register();
         com.forsakenmagic.compat.apotheosis.ApotheosisCompat.register(modBus);
         com.forsakenmagic.compat.MalumTotems.register(modBus);
+        com.forsakenmagic.compat.CompatPacks.init(modBus);
         com.forsakenmagic.loot.ExtraLoot.register();
         com.forsakenmagic.compat.apothicspawners.ApothicSpawnersCompat.register();
         com.forsakenmagic.block.CageDjinni.register();
@@ -60,6 +61,9 @@ public final class ForsakenMagic {
         com.forsakenmagic.golem.FMGolems.register(modBus);
         if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT) {
             com.forsakenmagic.client.FMGolemClient.init(modBus);
+            com.forsakenmagic.client.SporkPack.init(modBus);
+            com.forsakenmagic.client.RingCosmeticRenderer.init(modBus);
+            com.forsakenmagic.client.WrathCageRenderer.init(modBus);
             com.forsakenmagic.client.CropShaft.register();
         }
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new FMTuning.Listener()));

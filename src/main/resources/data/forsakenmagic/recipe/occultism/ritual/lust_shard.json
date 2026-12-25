@@ -3,6 +3,10 @@
     {
       "type": "forsakenmagic:compat",
       "modid": "occultism"
+    },
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
     }
   ],
   "type": "occultism:ritual",

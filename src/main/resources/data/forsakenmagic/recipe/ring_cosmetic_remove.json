@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:compat",
+      "modid": "botania"
+    }
+  ],
+  "type": "forsakenmagic:ring_cosmetic_remove",
+  "category": "equipment"
+}

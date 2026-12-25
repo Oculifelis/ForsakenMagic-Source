@@ -143,7 +143,7 @@ public abstract class InfusionMatrixMixin {
         }
     }
 
-    @Inject(method = "tickClientSourceFX", at = @At("TAIL"), require = 0)
+    @Inject(method = "tickClientSourceFX", at = @At("RETURN"), require = 0)
     private void forsakenmagic$restoreDarkstone(CallbackInfo ci) {
         for (Map.Entry<BlockPos, Integer> entry : this.forsakenmagic$aside) {
             if (entry.getValue() > 0) {

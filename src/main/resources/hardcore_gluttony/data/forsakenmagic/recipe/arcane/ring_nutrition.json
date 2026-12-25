@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "gluttony"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 4
+    }
+  ],
+  "key": {
+    "D": {
+      "item": "forsakenmagic:star_block"
+    },
+    "S": {
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:gula"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:gluttony_shard"
+        }
+      ],
+      "type": "neoforge:compound"
+    },
+    "X": {
+      "item": "thaumaturge:ring_mundane"
+    }
+  },
+  "pattern": [
+    " D ",
+    "SXS",
+    " S "
+  ],
+  "research": {
+    "entry": "forsakenmagic:ring_nutrition"
+  },
+  "result": {
+    "id": "forsakenmagic:ring_nutrition"
+  },
+  "vis": 50
+}

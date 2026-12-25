@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
+    }
+  ],
   "type": "neoforge:add_table",
   "conditions": [
     {

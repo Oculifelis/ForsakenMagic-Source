@@ -1,0 +1,81 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "gluttony"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forsakenmagic:gula",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 24
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:cake"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "forsakenmagic:star_block"
+    },
+    {
+      "item": "forsakenmagic:star_block"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:gula"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:gluttony_shard"
+        }
+      ],
+      "type": "neoforge:compound"
+    },
+    {
+      "children": [
+        {
+          "items": "thaumaturge:essentia_crystal",
+          "components": {
+            "thaumaturge:crystal_aspect": {
+              "aspect": "forsakenmagic:gula"
+            }
+          },
+          "type": "neoforge:components"
+        },
+        {
+          "item": "forsakenmagic:gluttony_shard"
+        }
+      ],
+      "type": "neoforge:compound"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forsakenmagic:arcane_cake"
+  },
+  "result": {
+    "id": "forsakenmagic:arcane_cake"
+  }
+}

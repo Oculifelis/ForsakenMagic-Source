@@ -2,7 +2,7 @@
   "neoforge:conditions": [
     {
       "type": "forsakenmagic:compat",
-      "modid": "aether_ii"
+      "modid": "aether"
     }
   ],
   "type": "thaumaturge:infusion",
@@ -21,13 +21,13 @@
   },
   "components": [
     {
-      "item": "aether_ii:zanite_gemstone"
+      "item": "aether:zanite_gemstone"
     },
     {
-      "item": "aether_ii:zanite_gemstone"
+      "item": "aether:zanite_gemstone"
     },
     {
-      "item": "aether_ii:zanite_gemstone"
+      "item": "aether:zanite_gemstone"
     }
   ],
   "instability": 3,

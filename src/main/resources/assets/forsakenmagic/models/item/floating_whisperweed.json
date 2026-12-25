@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "botania:floating_flower",
+  "render_type": "minecraft:cutout",
+  "flower": {
+    "parent": "forsakenmagic:block/whisperweed"
+  }
+}

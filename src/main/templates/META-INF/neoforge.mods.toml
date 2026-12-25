@@ -7,6 +7,7 @@ issueTrackerURL="https://github.com/Oculifelis/ForsakenMagic-Source/issues"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+logoFile="forsakenmagic_logo.png"
 authors="Oculifelis (port); SpitefulFox (original Forbidden Magic); GTNH team (1.7.10 maintenance)"
 credits="Original mod and textures by SpitefulFox (WTFPL). GTNewHorizons/ForbiddenMagic maintainers. Thaumaturge by Leclowndu93150 and contributors. Neo Vitae stands in for Blood Magic."
 description='''
@@ -48,6 +49,13 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
     modId="forbidden"
     type="incompatible"
     reason="Forsaken Magic replaces the older Forbidden Magic port; remove the forbidden jar."
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="forbiddenmagic"
+    type="incompatible"
+    reason="Forbidden Magic and Forsaken Magic are ports of the same mod; keep one of them."
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
@@ -129,14 +137,7 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="conjurer_illager"
-    type="optional"
-    versionRange="[0,)"
-    ordering="NONE"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="aether_ii"
+    modId="aether"
     type="optional"
     versionRange="[0,)"
     ordering="NONE"
@@ -198,6 +199,20 @@ It adds vice aspects and shards, dark enchantments, the Wrath Cage and morphic t
     ordering="AFTER"
     side="BOTH"
 
+[[dependencies.${mod_id}]]
+    modId="malum"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="projecte"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
 [[mixins]]
 config="forsakenmagic.parts.mixins.json"
 
@@ -208,6 +223,14 @@ config="forsakenmagic.pedestals.mixins.json"
 # Corrupted Primewell bonus at the research table. Not required: a changed Thaumaturge only turns it off.
 [[mixins]]
 config="forsakenmagic.research.mixins.json"
+
+# Vice aspects added on top of Thaumaturge's recipe-derived aspects. Not required: a changed Thaumaturge only turns them off.
+[[mixins]]
+config="forsakenmagic.aspects.mixins.json"
+
+# The Primewell recipe gives its primordial pearl back whole. Not required: a changed Thaumaturge only turns it off.
+[[mixins]]
+config="forsakenmagic.crafting.mixins.json"
 
 # Sin foci reprice spells built in them. Not required: a changed Thaumaturge only turns them back into plain foci.
 [[mixins]]
@@ -221,5 +244,14 @@ config="forsakenmagic.censer.mixins.json"
 [[mixins]]
 config="forsakenmagic.exoflame.mixins.json"
 
+# Witchery rituals tell essentia crystals apart by aspect. Not required: a changed Witchery only turns it off.
+[[mixins]]
+config="forsakenmagic.witchery.mixins.json"
+
+# The guard and thrust of the Rapier of the Strix on players. Not required: without it the rapier swings like a sword.
+[[mixins]]
+config="forsakenmagic.client.mixins.json"
+
+# Blood Price payment, Echo of Envy and wand hit effects. Not required: a changed Thaumaturge only turns them off.
 [[mixins]]
 config="forsakenmagic.spellcasting.mixins.json"

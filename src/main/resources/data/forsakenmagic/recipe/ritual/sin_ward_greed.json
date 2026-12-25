@@ -27,7 +27,12 @@
       "id": "witchery:poppet"
     },
     {
-      "id": "forsakenmagic:greed_shard"
+      "id": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:desiderium"
+        }
+      }
     },
     {
       "id": "witchery:spectral_dust"

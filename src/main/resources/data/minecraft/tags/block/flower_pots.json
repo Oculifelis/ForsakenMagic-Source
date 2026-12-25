@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "forsakenmagic:potted_bloodthorn",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:potted_euclidaisy",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:potted_whisperweed",
+      "required": false
+    },
+    {
+      "id": "forsakenmagic:potted_tainthistle",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "block.forsakenmagic.euclidaisy",
+  "category": "botania:functional_flowers",
+  "icon": "forsakenmagic:euclidaisy",
+  "pages": [
+    {
+      "type": "text",
+      "text": "forsakenmagic.lexicon.euclidaisy.0"
+    },
+    {
+      "type": "text",
+      "text": "research.forsakenmagic.euclidaisy.stage_1"
+    }
+  ]
+}

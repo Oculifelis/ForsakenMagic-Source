@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:compat",
+      "modid": "botania"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "botania:floating_flower",
+  "ingredients": [
+    {
+      "tag": "botania:floating_flowers"
+    },
+    {
+      "item": "forsakenmagic:bloodthorn"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "forsakenmagic:floating_bloodthorn"
+  }
+}

@@ -36,9 +36,9 @@
     }
   },
   "pattern": [
-    " D ",
+    " S ",
     "SXS",
-    " S "
+    " D "
   ],
   "research": {
     "entry": "forsakenmagic:sin_rings"

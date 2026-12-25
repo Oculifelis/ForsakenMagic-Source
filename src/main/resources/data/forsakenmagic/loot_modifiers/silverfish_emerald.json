@@ -13,6 +13,15 @@
       }
     },
     {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:location_check",
+        "predicate": {
+          "biomes": "#forsakenmagic:emerald_hills"
+        }
+      }
+    },
+    {
       "condition": "minecraft:random_chance_with_enchanted_bonus",
       "enchantment": "minecraft:looting",
       "unenchanted_chance": 0.02857142857142857,

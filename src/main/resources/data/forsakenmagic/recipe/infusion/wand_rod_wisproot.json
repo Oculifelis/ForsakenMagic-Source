@@ -2,7 +2,7 @@
   "neoforge:conditions": [
     {
       "type": "forsakenmagic:compat",
-      "modid": "aether_ii"
+      "modid": "aether"
     }
   ],
   "type": "thaumaturge:infusion",
@@ -21,29 +21,29 @@
     }
   ],
   "catalyst": {
-    "tag": "aether_ii:wisproot_logs"
+    "tag": "aether:golden_oak_logs"
   },
   "components": [
     {
-      "item": "aether_ii:ambrosium_shard"
+      "item": "aether:ambrosium_shard"
     },
     {
-      "item": "aether_ii:ambrosium_shard"
+      "item": "aether:ambrosium_shard"
     },
     {
-      "item": "aether_ii:golden_amber"
+      "item": "aether:golden_amber"
     },
     {
       "item": "thaumaturge:salis_mundus"
     },
     {
-      "item": "aether_ii:ambrosium_shard"
+      "item": "aether:ambrosium_shard"
     },
     {
-      "item": "aether_ii:ambrosium_shard"
+      "item": "aether:ambrosium_shard"
     },
     {
-      "item": "aether_ii:aechor_petal"
+      "item": "aether:aechor_petal"
     }
   ],
   "instability": 2,

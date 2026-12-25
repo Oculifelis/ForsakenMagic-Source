@@ -62,12 +62,12 @@ public final class CrushingEffect extends AbstractEffectBehavior {
         ServerLevel level = ctx.level();
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
         if (victim != null && victim != ctx.caster()) {
-            if (!ctx.budget().claim(victim)) {
+            if (ctx.isAlly(victim) || !FMSpell.claim(ctx, target, victim)) {
                 return;
             }
-            victim.hurt(FMSpell.arcane(ctx), damage + perPower * power);
+            boolean hurt = victim.hurt(FMSpell.arcane(ctx), damage + perPower * power);
             int wear = Math.round(armorWear * Math.max(1, power));
-            if (wear > 0) {
+            if (hurt && wear > 0) {
                 for (EquipmentSlot slot : EquipmentSlot.values()) {
                     ItemStack armour = slot.isArmor() ? victim.getItemBySlot(slot) : ItemStack.EMPTY;
                     if (!armour.isEmpty() && armour.isDamageableItem()) {
@@ -85,7 +85,7 @@ public final class CrushingEffect extends AbstractEffectBehavior {
         BlockState state = level.getBlockState(pos);
         ResourceLocation to = crush.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
         Optional<Block> next = to == null ? Optional.empty() : BuiltInRegistries.BLOCK.getOptional(to);
-        if (next.isEmpty() || !ctx.budget().claim(pos)) {
+        if (next.isEmpty() || !FMSpell.claim(ctx, target, pos)) {
             return;
         }
         if (!com.forsakenmagic.FMEnchantments.withoutAreaMining(() -> SpellBlockAccess.mayBreak(ctx, pos))) {

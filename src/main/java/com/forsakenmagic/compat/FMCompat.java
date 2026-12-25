@@ -24,24 +24,34 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public final class FMCompat {
     /** Mod ids with compat in this mod, one config key each. */
     public static final List<String> MODULES = List.of(
-            "aerialhell", "aether_ii", "alexsmobs", "apotheosis", "apothic_spawners", "architects_palette",
-            "betterend", "betternether", "bhc", "bloodmagic", "botania", "casters_gauntlet",
-            "conjurer_illager", "curios", "eternalnether", "evilcraft", "forbidden_arcanus", "hauntedharvest",
+            "aerialhell", "aether", "alexsmobs", "apotheosis", "apothic_spawners", "architects_palette",
+            "betterend", "betternether", "bhc", "bloodmagic", "botania",
+            "curios", "eternalnether", "evilcraft", "forbidden_arcanus", "hauntedharvest",
             "iceandfire", "jade", "jei", "legendary_monsters", "malum", "mna", "neovitae", "netherex", "occultism",
-            "reliquary", "rootsclassic", "taintedmagic", "tconstruct", "thaumaturgicconcilium", "thaumaturgictinkerer",
+            "projecte", "reliquary", "rootsclassic", "taintedmagic", "tconstruct", "thaumaturgicconcilium", "thaumaturgictinkerer",
             "thaumictwilight", "twilightforest", "undergarden", "voidscape", "warptheory", "witchery");
 
     public static final String FILE = ForsakenMagic.MODID + "-common.toml";
     private static final Map<String, ModConfigSpec.BooleanValue> TOGGLES = new LinkedHashMap<>();
+    private static final Map<String, ModConfigSpec.BooleanValue> FEATURES = new LinkedHashMap<>();
     public static final ModConfigSpec SPEC;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Compat with other mods. Set a mod to false to turn off everything this mod adds for it.",
-                "Takes effect after a restart. Each key is that mod's id.").push("compat");
+                "Takes effect after a restart. Each key is that mod's id. Items and blocks that exist only for that mod",
+                "are gone while it is off, also from worlds that already have them.").push("compat");
         for (String id : MODULES) {
             TOGGLES.put(id, b.define(id, true));
         }
+        b.pop();
+        b.comment("Parts of Forsaken Magic itself. Takes effect after a restart. Items already made stay and keep working.",
+                "Players and the server should use the same settings, or the book can miss pages.").push("features");
+        FEATURES.put("lust", b.comment("Luxuria crystals from mobs, breeding, blows, spells and enchantments, the Sub Collar, the Riding Crop and the whips",
+                "made from it, and everything made from Luxuria alone. Chests in the Nether can still hold one.").define("lust", true));
+        FEATURES.put("gluttony", b.comment("The Arcane Cake and the Ring of Nutrition.").define("gluttony", true));
+        FEATURES.put("hardcore_gluttony", b.comment("Makes the Arcane Cake and the Ring of Nutrition cost Blocks of Nether Star.").define("hardcore_gluttony", false));
+        FEATURES.put("emerald_transmutation", b.comment("The crucible recipe that multiplies emerald nuggets.").define("emerald_transmutation", true));
         b.pop();
         SPEC = b.build();
     }
@@ -54,6 +64,7 @@ public final class FMCompat {
 
     static {
         CONDITIONS.register("compat", () -> CONDITION_CODEC);
+        CONDITIONS.register("feature", () -> Feature.CODEC);
     }
 
     private FMCompat() {
@@ -80,6 +91,36 @@ public final class FMCompat {
             return v.getAsBoolean();
         } catch (IllegalStateException notLoaded) {
             return v.getDefault();
+        }
+    }
+
+    /** A switch of the {@code [features]} section. */
+    public static boolean feature(String name) {
+        ModConfigSpec.BooleanValue v = FEATURES.get(name);
+        if (v == null) {
+            throw new IllegalArgumentException("Unknown Forsaken Magic feature " + name);
+        }
+        try {
+            return v.getAsBoolean();
+        } catch (IllegalStateException notLoaded) {
+            return v.getDefault();
+        }
+    }
+
+    /** {@code {"type": "forsakenmagic:feature", "feature": "lust"}}: that feature is switched on. */
+    public record Feature(String feature) implements ICondition {
+        static final MapCodec<Feature> CODEC = Codec.STRING.validate(s -> FEATURES.containsKey(s)
+                ? com.mojang.serialization.DataResult.success(s) : com.mojang.serialization.DataResult.error(() -> "Unknown feature " + s))
+                .fieldOf("feature").xmap(Feature::new, Feature::feature);
+
+        @Override
+        public boolean test(IContext context) {
+            return FMCompat.feature(feature);
+        }
+
+        @Override
+        public MapCodec<? extends ICondition> codec() {
+            return CODEC;
         }
     }
 

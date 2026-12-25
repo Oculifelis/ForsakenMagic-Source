@@ -2,6 +2,7 @@ package com.forsakenmagic.loot;
 
 import com.forsakenmagic.ForsakenMagic;
 import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -16,10 +17,17 @@ public final class FMLootModifiers {
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<ReplaceItemModifier>> REPLACE_ITEM =
             SERIALIZERS.register("replace_item", () -> ReplaceItemModifier.CODEC);
 
+    public static final DeferredRegister<LootItemConditionType> CONDITIONS = DeferredRegister.create(net.minecraft.core.registries.Registries.LOOT_CONDITION_TYPE, ForsakenMagic.MODID);
+
+    /** The original's wrath and greed rolls, scaled by the weapon in hand. */
+    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> WEAPON_ODDS =
+            CONDITIONS.register("weapon_odds", () -> new LootItemConditionType(WeaponOdds.CODEC));
+
     private FMLootModifiers() {
     }
 
     public static void register(IEventBus bus) {
         SERIALIZERS.register(bus);
+        CONDITIONS.register(bus);
     }
 }

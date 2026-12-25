@@ -23,18 +23,6 @@
     {
       "id": "rootsclassic:dark_oak_bark",
       "required": false
-    },
-    {
-      "id": "rootsclassic:mangrove_bark",
-      "required": false
-    },
-    {
-      "id": "rootsclassic:cherry_bark",
-      "required": false
-    },
-    {
-      "id": "rootsclassic:pale_oak_bark",
-      "required": false
     }
   ]
 }

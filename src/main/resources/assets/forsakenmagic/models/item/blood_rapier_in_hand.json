@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:item/generated",
+  "gui_light": "front",
+  "textures": {
+    "layer0": "forsakenmagic:item/blood_rapier_in_hand"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -80,
+        125
+      ],
+      "translation": [
+        -0.617,
+        1.483,
+        -10.857
+      ],
+      "scale": [
+        1.36,
+        1.36,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        100,
+        -125
+      ],
+      "translation": [
+        -0.617,
+        1.483,
+        -10.857
+      ],
+      "scale": [
+        1.36,
+        1.36,
+        0.68
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        105
+      ],
+      "translation": [
+        0.0,
+        4.875,
+        -9.495
+      ],
+      "scale": [
+        1.7,
+        1.7,
+        0.85
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -105
+      ],
+      "translation": [
+        0.0,
+        4.875,
+        -9.495
+      ],
+      "scale": [
+        1.7,
+        1.7,
+        0.85
+      ]
+    }
+  }
+}

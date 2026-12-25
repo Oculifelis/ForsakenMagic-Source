@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:compat",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 4
+    }
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/elementium"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "research": {
+    "entry": "forsakenmagic:caps_botania",
+    "stage": 0
+  },
+  "result": {
+    "id": "forsakenmagic:wand_cap_elementium_inert"
+  },
+  "vis": 27
+}

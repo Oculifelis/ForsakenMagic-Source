@@ -16,43 +16,141 @@
     {
       "amount": 1,
       "ingredient": {
-        "item": "forsakenmagic:wrath_shard"
+        "type": "neoforge:compound",
+        "children": [
+          {
+            "type": "neoforge:components",
+            "items": "thaumaturge:essentia_crystal",
+            "components": {
+              "thaumaturge:crystal_aspect": {
+                "aspect": "forsakenmagic:ira"
+              }
+            }
+          },
+          {
+            "item": "forsakenmagic:wrath_shard"
+          }
+        ]
       }
     },
     {
       "amount": 1,
       "ingredient": {
-        "item": "forsakenmagic:envy_shard"
+        "type": "neoforge:compound",
+        "children": [
+          {
+            "type": "neoforge:components",
+            "items": "thaumaturge:essentia_crystal",
+            "components": {
+              "thaumaturge:crystal_aspect": {
+                "aspect": "forsakenmagic:invidia"
+              }
+            }
+          },
+          {
+            "item": "forsakenmagic:envy_shard"
+          }
+        ]
       }
     },
     {
       "amount": 1,
       "ingredient": {
-        "item": "forsakenmagic:pride_shard"
+        "type": "neoforge:compound",
+        "children": [
+          {
+            "type": "neoforge:components",
+            "items": "thaumaturge:essentia_crystal",
+            "components": {
+              "thaumaturge:crystal_aspect": {
+                "aspect": "forsakenmagic:superbia"
+              }
+            }
+          },
+          {
+            "item": "forsakenmagic:pride_shard"
+          }
+        ]
       }
     },
     {
       "amount": 1,
       "ingredient": {
-        "item": "forsakenmagic:lust_shard"
+        "type": "neoforge:compound",
+        "children": [
+          {
+            "type": "neoforge:components",
+            "items": "thaumaturge:essentia_crystal",
+            "components": {
+              "thaumaturge:crystal_aspect": {
+                "aspect": "forsakenmagic:luxuria"
+              }
+            }
+          },
+          {
+            "item": "forsakenmagic:lust_shard"
+          }
+        ]
       }
     },
     {
       "amount": 1,
       "ingredient": {
-        "item": "forsakenmagic:sloth_shard"
+        "type": "neoforge:compound",
+        "children": [
+          {
+            "type": "neoforge:components",
+            "items": "thaumaturge:essentia_crystal",
+            "components": {
+              "thaumaturge:crystal_aspect": {
+                "aspect": "forsakenmagic:desidia"
+              }
+            }
+          },
+          {
+            "item": "forsakenmagic:sloth_shard"
+          }
+        ]
       }
     },
     {
       "amount": 1,
       "ingredient": {
-        "item": "forsakenmagic:greed_shard"
+        "type": "neoforge:compound",
+        "children": [
+          {
+            "type": "neoforge:components",
+            "items": "thaumaturge:essentia_crystal",
+            "components": {
+              "thaumaturge:crystal_aspect": {
+                "aspect": "thaumaturge:desiderium"
+              }
+            }
+          },
+          {
+            "item": "forsakenmagic:greed_shard"
+          }
+        ]
       }
     },
     {
       "amount": 1,
       "ingredient": {
-        "item": "forsakenmagic:gluttony_shard"
+        "type": "neoforge:compound",
+        "children": [
+          {
+            "type": "neoforge:components",
+            "items": "thaumaturge:essentia_crystal",
+            "components": {
+              "thaumaturge:crystal_aspect": {
+                "aspect": "forsakenmagic:gula"
+              }
+            }
+          },
+          {
+            "item": "forsakenmagic:gluttony_shard"
+          }
+        ]
       }
     },
     {
