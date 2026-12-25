@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -45,6 +46,10 @@ public final class FMComponents {
                     Codec.intRange(0, Integer.MAX_VALUE))).networkSynchronized(ByteBufCodecs.map(HashMap::new,
                     ResourceKey.streamCodec(IAspect.REGISTRY_KEY), ByteBufCodecs.VAR_INT)));
 
+    /** FM ItemSubCollar "owner": the player who put the collar on someone else. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> COLLAR_OWNER =
+            COMPONENTS.registerComponentType("collar_owner", b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> TAINTED_IMPRINT =
             COMPONENTS.registerComponentType("tainted_imprint", b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
@@ -61,20 +66,27 @@ public final class FMComponents {
      * {@code phase} 0..2 is the active form; {@code stored} holds the enchantments each form had when it was last put away
      * (the active form's live enchantments sit in the stack's normal enchantment component).
      */
-    public record Morph(int phase, List<ItemEnchantments> stored) {
+    public record Morph(int phase, List<ItemEnchantments> stored, List<Optional<net.minecraft.network.chat.Component>> names) {
         public static final int PHASES = 3;
         public static final Codec<Morph> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(0, PHASES - 1).fieldOf("phase").forGetter(Morph::phase),
-                ItemEnchantments.CODEC.listOf(PHASES, PHASES).fieldOf("stored").forGetter(Morph::stored)).apply(i, Morph::new));
+                ItemEnchantments.CODEC.listOf(PHASES, PHASES).fieldOf("stored").forGetter(Morph::stored),
+                net.minecraft.network.chat.ComponentSerialization.CODEC.optionalFieldOf("name").codec().listOf(0, PHASES).optionalFieldOf("names", List.of())
+                        .forGetter(Morph::names)).apply(i, Morph::new));
         public static final StreamCodec<RegistryFriendlyByteBuf, Morph> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, Morph::phase,
-                ItemEnchantments.STREAM_CODEC.apply(ByteBufCodecs.list(PHASES)), Morph::stored, Morph::new);
-        public static final Morph EMPTY = new Morph(0, List.of(ItemEnchantments.EMPTY, ItemEnchantments.EMPTY, ItemEnchantments.EMPTY));
+                ItemEnchantments.STREAM_CODEC.apply(ByteBufCodecs.list(PHASES)), Morph::stored,
+                net.minecraft.network.chat.ComponentSerialization.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list(PHASES)), Morph::names, Morph::new);
+        public static final Morph EMPTY = new Morph(0, List.of(ItemEnchantments.EMPTY, ItemEnchantments.EMPTY, ItemEnchantments.EMPTY), List.of());
 
-        public Morph shift(ItemEnchantments current) {
+        /** The next form. {@code name} is the tool's name now or null; until a form gets its own name, all of them share it. */
+        public Morph shift(ItemEnchantments current, net.minecraft.network.chat.Component name) {
             List<ItemEnchantments> next = new ArrayList<>(stored);
             next.set(phase, current);
-            return new Morph((phase + 1) % PHASES, List.copyOf(next));
+            Optional<net.minecraft.network.chat.Component> now = Optional.ofNullable(name);
+            List<Optional<net.minecraft.network.chat.Component>> named = new ArrayList<>(names.size() == PHASES ? names : List.of(now, now, now));
+            named.set(phase, now);
+            return new Morph((phase + 1) % PHASES, List.copyOf(next), List.copyOf(named));
         }
     }
 

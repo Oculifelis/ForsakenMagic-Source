@@ -1,16 +1,130 @@
 {
   "variants": {
-    "axis=y": {
-      "model": "forsakenmagic:block/stripped_taint_wood"
-    },
-    "axis=z": {
-      "model": "forsakenmagic:block/stripped_taint_wood",
-      "x": 90
-    },
-    "axis=x": {
-      "model": "forsakenmagic:block/stripped_taint_wood",
-      "x": 90,
-      "y": 90
-    }
+    "axis=y": [
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_1"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_2"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_3"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_4"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_5"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_6"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_7"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_8"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_9"
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_10"
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_1",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_2",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_3",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_4",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_5",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_6",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_7",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_8",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_9",
+        "x": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_10",
+        "x": 90
+      }
+    ],
+    "axis=x": [
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_4",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_5",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_6",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_7",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_8",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_9",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "forsakenmagic:block/stripped_taint_wood_10",
+        "x": 90,
+        "y": 90
+      }
+    ]
   }
 }

@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "Renames the Diabolist Fork to the Spork of Doom",
+    "min_format": 84,
+    "max_format": [
+      101,
+      1
+    ]
+  }
+}

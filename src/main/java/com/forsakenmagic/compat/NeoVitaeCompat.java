@@ -5,7 +5,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -27,12 +26,10 @@ public final class NeoVitaeCompat {
         return loaded;
     }
 
-    /** Registers the Neo Vitae-only content (the Eldritch Blood Orb, the Ritual of Sanity) when Neo Vitae is present. */
+    /** Registers the Neo Vitae-only content (the Eldritch Blood Orb, the Ritual of Sanity) when Neo Vitae is present and switched on. */
     public static void register(IEventBus bus) {
-        if (ModList.get().isLoaded(MODID)) {
-            NeoVitaeContent.register(bus);
-        }
         if (loaded()) {
+            NeoVitaeContent.register(bus);
             NeoForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> SEALED.clear());
             NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SEALED.remove(e.getEntity().getUUID()));
         }

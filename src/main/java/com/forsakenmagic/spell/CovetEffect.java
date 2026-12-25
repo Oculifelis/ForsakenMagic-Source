@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -70,7 +71,7 @@ public final class CovetEffect extends AbstractEffectBehavior {
         LivingEntity caster = ctx.caster();
         ServerLevel level = ctx.level();
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
-        if (caster == null || victim == null || victim == caster || ctx.isAlly(victim) || !ctx.budget().claim(victim)) {
+        if (caster == null || victim == null || victim == caster || victim instanceof ArmorStand || ctx.isAlly(victim) || !FMSpell.claim(ctx, target, victim)) {
             return;
         }
         ItemStack taken;

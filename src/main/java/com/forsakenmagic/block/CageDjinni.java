@@ -140,6 +140,7 @@ public final class CageDjinni {
     private static void tooltip(ItemTooltipEvent event) {
         if (event.getItemStack().is(FMRegistry.BOUND_DJINNI.get())) {
             event.getToolTip().add(Component.translatable("item.forsakenmagic.bound_djinni.desc").withStyle(ChatFormatting.GRAY));
+            event.getToolTip().add(Component.translatable("item.forsakenmagic.bound_djinni.lost").withStyle(ChatFormatting.GRAY));
         }
     }
 }

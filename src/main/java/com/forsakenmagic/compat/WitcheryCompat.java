@@ -7,7 +7,9 @@ import com.forsakenmagic.wand.PartRules;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -107,8 +109,20 @@ public final class WitcheryCompat {
         return sin.isEmpty() ? null : sin;
     }
 
+    private record Grace(TagKey<DamageType> kinds, long until) {
+    }
+
+    /** A spent ward keeps stopping its own kind of damage for half a second, so fire uses one per hit and not one per tick. */
+    private static final Map<Player, Grace> GRACE = new WeakHashMap<>();
+    private static final int GRACE_TICKS = 10;
+
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player) || !(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        Grace grace = GRACE.get(player);
+        if (grace != null && level.getGameTime() < grace.until() && event.getSource().is(grace.kinds())) {
+            event.setCanceled(true);
             return;
         }
         Inventory inventory = player.getInventory();
@@ -123,6 +137,7 @@ public final class WitcheryCompat {
                 continue;
             }
             event.setCanceled(true);
+            GRACE.put(player, new Grace(kinds, level.getGameTime() + GRACE_TICKS));
             Component name = stack.getHoverName().copy();
             stack.shrink(1);
             level.sendParticles(ParticleTypes.SMOKE, player.getX(), player.getY(0.5), player.getZ(), 16, 0.3, 0.5, 0.3, 0.02);

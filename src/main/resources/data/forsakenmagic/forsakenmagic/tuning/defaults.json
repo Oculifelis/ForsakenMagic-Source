@@ -181,7 +181,10 @@
     "max_count": 3
   },
   "lust": {
-    "chance": 0.3333
+    "chance": 0.3333,
+    "crop_chance": 0.0667,
+    "collar_chance": 0.0333,
+    "collar_crop_chance": 0.1333
   },
   "envy": {
     "spawn_chance": 0.00571
@@ -190,10 +193,12 @@
     "chance": 0.2
   },
   "greed": {
-    "quartz_in": 61
+    "quartz_in": 60
   },
   "crystalwell": {
-    "refill_ticks": 200
+    "refill_ticks": 0,
+    "aspect_min": 4,
+    "aspect_max": 7
   },
   "sub_collar": {
     "centivis_per_dose": 100,

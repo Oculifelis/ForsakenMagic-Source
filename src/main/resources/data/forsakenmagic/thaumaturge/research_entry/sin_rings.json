@@ -2,7 +2,7 @@
   "category": "forsakenmagic:forsakenmagic",
   "name": "research.forsakenmagic.sin_rings.title",
   "parents": [
-    "forsakenmagic:ring_nutrition"
+    "forsakenmagic:forsakenmagic_basics"
   ],
   "column": 8,
   "row": 2,

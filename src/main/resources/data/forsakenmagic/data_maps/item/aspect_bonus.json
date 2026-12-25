@@ -1,0 +1,58 @@
+{
+  "values": {
+    "minecraft:tnt": [
+      {
+        "aspect": "forsakenmagic:ira",
+        "amount": 2
+      }
+    ],
+    "minecraft:golden_helmet": [
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 2
+      }
+    ],
+    "minecraft:golden_chestplate": [
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 1
+      }
+    ],
+    "minecraft:golden_leggings": [
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 1
+      }
+    ],
+    "minecraft:golden_boots": [
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 1
+      }
+    ],
+    "minecraft:golden_sword": [
+      {
+        "aspect": "forsakenmagic:superbia",
+        "amount": 2
+      }
+    ],
+    "minecraft:nether_bricks": [
+      {
+        "aspect": "forsakenmagic:infernus",
+        "amount": 2
+      }
+    ],
+    "#minecraft:beds": [
+      {
+        "aspect": "forsakenmagic:desidia",
+        "amount": 4
+      }
+    ],
+    "minecraft:lead": [
+      {
+        "aspect": "forsakenmagic:luxuria",
+        "amount": 2
+      }
+    ]
+  }
+}

@@ -60,11 +60,12 @@ public final class SoulfireEffect extends AbstractEffectBehavior {
         ServerLevel level = ctx.level();
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
         if (victim != null && victim != ctx.caster()) {
-            if (!ctx.budget().claim(victim)) {
+            if (ctx.isAlly(victim) || !FMSpell.claim(ctx, target, victim)) {
                 return;
             }
-            victim.hurtServer(level, FMSpell.shadow(ctx), damage + perPower * power);
-            com.fundamentum.api.SoulFire.ignite(victim, fireSeconds * 20);
+            if (victim.hurtServer(level, FMSpell.shadow(ctx), damage + perPower * power)) {
+                com.fundamentum.api.SoulFire.ignite(victim, fireSeconds * 20);
+            }
             FMSpell.play(ctx, sound, victim.position(), 1.0F, 0.8F);
             return;
         }
@@ -74,7 +75,7 @@ public final class SoulfireEffect extends AbstractEffectBehavior {
         }
         BlockPos base = hit.getBlockPos();
         BlockPos above = base.above();
-        if (!level.getBlockState(base).is(kindling) || !level.getBlockState(above).isAir() || !ctx.budget().claim(above)) {
+        if (!level.getBlockState(base).is(kindling) || !level.getBlockState(above).isAir() || !FMSpell.claim(ctx, target, above)) {
             return;
         }
         if (!SpellBlockAccess.mayPlace(ctx, above)) {

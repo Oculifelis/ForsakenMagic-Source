@@ -82,7 +82,6 @@
           "parts": [
             "forsakenmagic:feast",
             "forsakenmagic:siphon",
-            "forsakenmagic:mana_drain",
             "forsakenmagic:life_essence"
           ],
           "complexity": 0.5,

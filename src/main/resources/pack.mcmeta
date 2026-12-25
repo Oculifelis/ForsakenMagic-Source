@@ -1,0 +1,28 @@
+{
+  "pack": {
+    "description": "Forsaken Magic",
+    "min_format": 84,
+    "max_format": [
+      101,
+      1
+    ]
+  },
+  "neoforge:overlays": {
+    "entries": [
+      {
+        "neoforge:conditions": [
+          {
+            "type": "forsakenmagic:feature",
+            "feature": "hardcore_gluttony"
+          }
+        ],
+        "min_format": 84,
+        "max_format": [
+          101,
+          1
+        ],
+        "directory": "hardcore_gluttony"
+      }
+    ]
+  }
+}

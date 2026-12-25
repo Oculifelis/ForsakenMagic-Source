@@ -53,12 +53,6 @@ public final class FMSpellBehaviors {
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<HexblightEffect>> HEXBLIGHT = BEHAVIORS.register("hexblight",
             () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, HexblightEffect.CODEC));
 
-    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<SpiritReapEffect>> SPIRIT_REAP = BEHAVIORS.register("spirit_reap",
-            () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, SpiritReapEffect.CODEC));
-
-    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<ManaDrainEffect>> MANA_DRAIN = BEHAVIORS.register("mana_drain",
-            () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, ManaDrainEffect.CODEC));
-
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<LifeEssenceModifier>> LIFE_ESSENCE = BEHAVIORS.register("life_essence",
             () -> new SpellBehaviorType<>(SpellPartKind.MODIFIER, LifeEssenceModifier.CODEC));
 

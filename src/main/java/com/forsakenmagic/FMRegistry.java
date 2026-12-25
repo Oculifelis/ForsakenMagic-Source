@@ -64,12 +64,15 @@ public final class FMRegistry {
 
     private static final List<Supplier<? extends Item>> TAB_ITEMS = new ArrayList<>();
 
-    /** The seven deadly shards. Their drops are loot modifiers (data/forsakenmagic/loot_modifiers), not code. */
+    /**
+     * The old deadly shards, retired in 0.21.0 for essentia crystals: nothing makes or drops them and no menu lists them.
+     * The items stay so shards people have still work in every recipe and turn into crystals.
+     */
     public static final List<DeferredItem<Item>> SHARDS = List.of(vice("wrath"), vice("envy"), vice("taint"),
             vice("pride"), vice("lust"), vice("sloth"), vice("greed"));
     /** FM ItemGluttonyShard: the eighth vice is edible (2 hunger, 0.1 saturation), so it is its own item. */
-    public static final DeferredItem<Item> GLUTTONY_SHARD = tab(ITEMS.registerItem("gluttony_shard", Item::new,
-            p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build())));
+    public static final DeferredItem<Item> GLUTTONY_SHARD = ITEMS.registerItem("gluttony_shard", Item::new,
+            p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()));
     /** FM FMResource:0, an emerald nugget (nine make an emerald). */
     public static final DeferredItem<Item> EMERALD_NUGGET = tab(ITEMS.registerSimpleItem("emerald_nugget"));
 
@@ -492,7 +495,7 @@ public final class FMRegistry {
 
     // ---- phase 5: Neo Vitae (the Eldritch Blood Orb lives in compat.NeoVitaeContent) ----
     /** FM FMResource:3: dropped by tainted mobs a player kills while they are weakened (a loot modifier). */
-    public static final DeferredItem<Item> TAINTED_BLOOD_SHARD = tab(ITEMS.registerSimpleItem("tainted_blood_shard"));
+    public static final DeferredItem<Item> TAINTED_BLOOD_SHARD = ITEMS.registerSimpleItem("tainted_blood_shard");
     /** FM ItemBloodwell: five uses, refilled from the soul network. */
     public static final DeferredItem<BloodwellItem> BLOODWELL = tab(ITEMS.registerItem("bloodwell", BloodwellItem::new,
             p -> p.durability(5).rarity(Rarity.UNCOMMON)));
@@ -506,7 +509,7 @@ public final class FMRegistry {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.forsakenmagic"))
-            .icon(() -> new ItemStack(SHARDS.get(0).get()))
+            .icon(() -> new ItemStack(SKULL_AXE.get()))
             .displayItems((params, out) -> {
                 params.holders().lookup(IAspect.REGISTRY_KEY).ifPresent(reg -> {
                     for (var key : List.of(FMEvents.IRA, FMEvents.INVIDIA, TTAspects.VITIUM, FMEvents.SUPERBIA,
@@ -514,7 +517,7 @@ public final class FMRegistry {
                         reg.get(key).ifPresent(h -> out.accept(EssentiaCrystalAccess.create(h, 1)));
                     }
                 });
-                TAB_ITEMS.forEach(i -> out.accept(i.get()));
+                TAB_ITEMS.stream().filter(FMRegistry::shown).forEach(i -> out.accept(i.get()));
             })
             .build());
 
@@ -567,7 +570,16 @@ public final class FMRegistry {
     }
 
     private static DeferredItem<Item> vice(String vice) {
-        return tab(ITEMS.registerSimpleItem(vice + "_shard"));
+        return ITEMS.registerSimpleItem(vice + "_shard");
+    }
+
+    /** False for an item whose config feature is off. */
+    private static boolean shown(Supplier<? extends Item> item) {
+        String path = BuiltInRegistries.ITEM.getKey(item.get()).getPath();
+        if (path.endsWith("_lust") || path.equals("sub_collar") || path.equals("riding_crop") || path.equals("barbed_tail") || path.equals("spine_lash") || path.equals("ember_scourge") || path.equals("rotten_lust_crystal")) {
+            return FMCompat.feature("lust");
+        }
+        return !path.equals("ring_nutrition") && !path.equals("arcane_cake") || FMCompat.feature("gluttony");
     }
 
     /** The deadly shard of {@code vice} (wrath, envy, taint, pride, lust, sloth, greed). */

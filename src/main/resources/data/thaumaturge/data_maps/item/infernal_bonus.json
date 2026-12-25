@@ -1,0 +1,11 @@
+{
+  "values": {
+    "#c:ores/emerald": [
+      {
+        "chance": 0.25,
+        "count": 1,
+        "items": "forsakenmagic:emerald_nugget"
+      }
+    ]
+  }
+}

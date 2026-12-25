@@ -254,6 +254,20 @@ public final class TwilightCompat {
         return null;
     }
 
+    /** Whether the wand's scepter core will pay for a cast (see {@link #onCast}): a charge left, or fuel to refill it. Takes nothing. */
+    public static boolean paysForCast(Player player, ItemStack wand) {
+        if (!loaded() || wand.isEmpty() || heldWand(player) != wand) {
+            return false;
+        }
+        String core = scepterCore(WandVisHelper.partsOf(wand).rod());
+        if (core == null) {
+            return false;
+        }
+        int charges = wand.getOrDefault(FMComponents.SCEPTER_CHARGES.get(), (int) FMTuning.get("scepter_cores.charges"));
+        return charges > 0 || (int) FMTuning.get("scepter_cores.charges_per_fuel") > 0
+                && FuelCore.has(player, TagKey.create(Registries.ITEM, ForsakenMagic.id("core_fuel/" + core)));
+    }
+
     /** A scepter core casts free while it holds charges, and eats one fuel item for more when it runs dry. */
     private static void onCast(SpellCastEvent.Pre event) {
         if (event.isCanceled() || !(event.caster() instanceof Player player) || player.level().isClientSide()) {

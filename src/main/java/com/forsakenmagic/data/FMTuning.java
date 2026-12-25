@@ -184,11 +184,16 @@ public final class FMTuning {
         DEFAULTS.put("sloth.chance", new Spec(4.0 / 30, 0, 1));
         DEFAULTS.put("sloth.max_count", new Spec(3, 1, 64));
         DEFAULTS.put("lust.chance", new Spec(1.0 / 3, 0, 1));
+        DEFAULTS.put("lust.crop_chance", new Spec(0.0667, 0, 1));
+        DEFAULTS.put("lust.collar_chance", new Spec(0.0333, 0, 1));
+        DEFAULTS.put("lust.collar_crop_chance", new Spec(0.1333, 0, 1));
         DEFAULTS.put("envy.spawn_chance", new Spec(1.0 / 175, 0, 1));
         DEFAULTS.put("gluttony.chance", new Spec(0.2, 0, 1));
-        DEFAULTS.put("greed.quartz_in", new Spec(61, 1, 10_000));
+        DEFAULTS.put("greed.quartz_in", new Spec(60, 1, 10_000));
         // Phase 4: crystalwell refill, sub collar (vis in hundredths), hellfire trigger.
-        DEFAULTS.put("crystalwell.refill_ticks", new Spec(200, 1, 72000));
+        DEFAULTS.put("crystalwell.refill_ticks", new Spec(0, 0, 72000));
+        DEFAULTS.put("crystalwell.aspect_min", new Spec(4, 0, 1000));
+        DEFAULTS.put("crystalwell.aspect_max", new Spec(7, 0, 1000));
         DEFAULTS.put("sub_collar.centivis_per_dose", new Spec(100, 1, 10000));
         DEFAULTS.put("sub_collar.capacity", new Spec(250, 1, 100000));
         DEFAULTS.put("hellfire.ignis_cost", new Spec(2, 0, 1000));

@@ -47,11 +47,7 @@ public final class FMJeiPlugin implements IModPlugin {
 
     /** Item -> the research entry whose second page explains it. */
     private static final Map<String, String> INFO = Map.ofEntries(
-            Map.entry("wrath_shard", "forsakenmagic_basics"), Map.entry("envy_shard", "forsakenmagic_basics"),
-            Map.entry("pride_shard", "forsakenmagic_basics"), Map.entry("lust_shard", "forsakenmagic_basics"),
-            Map.entry("sloth_shard", "forsakenmagic_basics"), Map.entry("greed_shard", "forsakenmagic_basics"),
-            Map.entry("gluttony_shard", "forsakenmagic_basics"), Map.entry("taint_shard", "taint_shovel"),
-            Map.entry("tainted_blood_shard", "blood_seal"), Map.entry("emerald_nugget", "emerald_nugget"),
+            Map.entry("emerald_nugget", "emerald_nugget"),
             Map.entry("umbral_bush", "ink_flower"), Map.entry("ink_flower", "ink_flower"),
             Map.entry("taint_sapling", "taint_tree"), Map.entry("taint_log", "taint_tree"),
             Map.entry("taint_leaves", "taint_tree"), Map.entry("taint_fruit", "taint_tree"),

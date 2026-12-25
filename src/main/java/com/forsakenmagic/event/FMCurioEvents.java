@@ -55,7 +55,8 @@ public final class FMCurioEvents {
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener(FMCurioEvents::onEat);
-        NeoForge.EVENT_BUS.addListener(FMCurioEvents::onHurt);
+        // Last, once every other mod had its say, and while the wearer still has the health the blow takes.
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FMCurioEvents::onHurt);
         NeoForge.EVENT_BUS.addListener(FMCurioEvents::onTick);
         NeoForge.EVENT_BUS.addListener(FMCurioEvents::onUseBlock);
     }
@@ -76,30 +77,38 @@ public final class FMCurioEvents {
         }
     }
 
+    /** Three doses for each whole half-heart of the blow, never more than the wearer has health, and three for a riding crop. */
+    public static int doses(float blow, float health, boolean crop) {
+        return 3 * (int) Math.max(0, Math.min(blow, health)) + (crop ? 3 : 0);
+    }
+
     /**
-     * FM onGetHurt: three doses of vis (random primals) per heart-half lost, three more from a riding crop. FM's dose went
+     * FM onGetHurt: three doses of vis (random primals) per whole half-heart of the blow, before armor and never more
+     * than the health left, three more from a riding crop. FM's dose went
      * through the TC4 amulet's addVis, which counts whole vis, so a dose is {@code sub_collar.centivis_per_dose} = 100.
      */
-    private static void onHurt(LivingDamageEvent.Post event) {
-        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide() || event.getHealthDamage() <= 0) {
+    private static void onHurt(LivingDamageEvent.Pre event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide() || event.getNewDamage() <= 0) {
             return;
         }
         ItemStack collar = worn(player, FMRegistry.SUB_COLLAR.get());
         if (collar.isEmpty()) {
             return;
         }
-        long doses = 3L * (int) Math.ceil(event.getHealthDamage());
-        if (event.getSource().getEntity() instanceof Player dom && dom.getMainHandItem().is(FMRegistry.RIDING_CROP.get())) {
-            doses += 3;
+        boolean struck = event.getSource().getEntity() instanceof Player dom && dom != player;
+        boolean crop = struck && ((Player) event.getSource().getEntity()).getMainHandItem().is(FMRegistry.RIDING_CROP.get());
+        int doses = doses(event.getOriginalDamage(), player.getHealth(), crop);
+        if (struck) {
+            FMEvents.lustCrystal(player, crop ? "lust.collar_crop_chance" : "lust.collar_chance");
         }
         int scale = (int) FMTuning.get("sub_collar.centivis_per_dose");
         int cap = (int) FMTuning.get("sub_collar.capacity") * 100;
-        // /kill and the Blood Staff deal Float.MAX_VALUE: count no more doses than an empty collar can hold.
-        doses = Math.min(doses, (long) TTAspects.PRIMALS.size() * ((cap + scale - 1L) / scale));
+        // However much health a wearer has, an empty collar holds no more doses than this.
+        doses = (int) Math.min(doses, (long) TTAspects.PRIMALS.size() * ((cap + scale - 1L) / scale));
         Map<ResourceKey<IAspect>, Integer> vis = new HashMap<>(collar.getOrDefault(FMComponents.COLLAR_VIS.get(), Map.of()));
         RandomSource rand = player.getRandom();
         List<ResourceKey<IAspect>> primals = TTAspects.PRIMALS;
-        for (long i = 0; i < doses; i++) {
+        for (int i = 0; i < doses; i++) {
             vis.merge(primals.get(rand.nextInt(primals.size())), Math.min(cap, scale), (a, b) -> (int) Math.min(cap, (long) a + b));
         }
         collar.set(FMComponents.COLLAR_VIS.get(), Map.copyOf(vis));

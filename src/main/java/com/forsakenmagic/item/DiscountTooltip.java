@@ -2,6 +2,7 @@ package com.forsakenmagic.item;
 
 import com.forsakenmagic.ForsakenMagic;
 import com.fundamentum.compat.discount.AspectDiscounts;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -25,7 +26,11 @@ public final class DiscountTooltip {
     }
 
     private static void tooltip(ItemTooltipEvent event) {
-        ItemStack stack = event.getItemStack();
+        lines(event.getItemStack(), event.getToolTip());
+    }
+
+    /** The discount and robe perk lines for one stack; the tooltip event calls this, and so can server-side checks. */
+    public static void lines(ItemStack stack, List<Component> tip) {
         if (stack.isEmpty() || !ForsakenMagic.MODID.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace())) {
             return;
         }
@@ -34,7 +39,7 @@ public final class DiscountTooltip {
             d = stack.typeHolder().getData(AspectDiscounts.ITEM_MAP);
         }
         if (d == null) {
-            RobePerks.tooltip(stack, event.getToolTip());
+            RobePerks.tooltip(stack, tip);
             return;
         }
         for (Map.Entry<Identifier, Float> e : d.aspects().entrySet()) {
@@ -44,9 +49,9 @@ public final class DiscountTooltip {
             }
             String num = pct == Math.floor(pct) ? Integer.toString((int) pct) : Float.toString(pct);
             Component aspect = Component.translatable("aspect." + e.getKey().getNamespace() + "." + e.getKey().getPath());
-            event.getToolTip().add(Component.translatable("tooltip.forsakenmagic.aspect_discount", aspect, num)
+            tip.add(Component.translatable("tooltip.forsakenmagic.aspect_discount", aspect, num)
                     .withStyle(ChatFormatting.GRAY));
         }
-        RobePerks.tooltip(stack, event.getToolTip());
+        RobePerks.tooltip(stack, tip);
     }
 }

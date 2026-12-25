@@ -67,10 +67,10 @@ public final class GravitasEffect extends AbstractEffectBehavior {
         double pull = strength + strengthPerPower * power;
         LivingEntity caster = ctx.caster();
         for (Entity e : ctx.level().getEntities((Entity) null, new AABB(centre, centre).inflate(r),
-                e -> e.isAlive() && e != caster && (e instanceof ItemEntity || (e instanceof LivingEntity l && !ctx.isAlly(l))))) {
+                e -> e.isAlive() && e != caster && !e.isSpectator() && (e instanceof ItemEntity || (e instanceof LivingEntity l && !ctx.isAlly(l))))) {
             Vec3 toward = centre.subtract(e.position());
             double dist = toward.length();
-            if (dist > r || dist < 0.5 || !ctx.budget().claim(e)) {
+            if (dist > r || dist < 0.5 || !FMSpell.claim(ctx, target, e)) {
                 continue;
             }
             FMSpell.push(e, e.getDeltaMovement().add(toward.normalize().scale(Math.min(pull, dist * 0.4))));

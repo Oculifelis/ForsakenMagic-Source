@@ -3,7 +3,7 @@
     "translate": "enchantment.forsakenmagic.consuming"
   },
   "supported_items": "#minecraft:enchantable/mining",
-  "weight": 2,
+  "weight": 5,
   "max_level": 1,
   "min_cost": {
     "base": 15,

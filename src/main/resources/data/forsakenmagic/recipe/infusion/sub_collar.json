@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -14,7 +20,7 @@
       "amount": 4
     },
     {
-      "aspect": "thaumaturge:humanus",
+      "aspect": "forsakenmagic:corpus",
       "amount": 4
     }
   ],

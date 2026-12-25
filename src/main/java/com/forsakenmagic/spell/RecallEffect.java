@@ -11,6 +11,8 @@ import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
@@ -55,7 +57,7 @@ public final class RecallEffect extends AbstractEffectBehavior {
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         Entity e = FMSpell.entity(ctx, target, reach).orElse(null);
-        if (ctx.caster() == null || e == null || e == ctx.caster() || (e instanceof Player && !players) || !ctx.budget().claim(e)) {
+        if (ctx.caster() == null || e == null || e == ctx.caster() || (e instanceof Player && !players) || !FMSpell.claim(ctx, target, e)) {
             return;
         }
         Vec3 toward = ctx.caster().position().subtract(e.position());
@@ -64,7 +66,12 @@ public final class RecallEffect extends AbstractEffectBehavior {
             return;
         }
         double v = Math.min(maxSpeed, Math.min(speed + perPower * power, dist * 0.3));
-        FMSpell.push(e, toward.normalize().scale(v).add(0, lift, 0));
+        double give = e instanceof LivingEntity living
+                ? Math.max(0, 1 - living.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) : 1;
+        if (give <= 0) {
+            return;
+        }
+        FMSpell.push(e, toward.normalize().scale(v).add(0, lift, 0).scale(give));
         FMSpell.play(ctx, sound, e.position(), 0.8F, 1.3F);
     }
 }

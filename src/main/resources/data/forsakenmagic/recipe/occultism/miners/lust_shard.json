@@ -10,6 +10,10 @@
         "type": "neoforge:tag_empty",
         "tag": "occultism:miners/diamond"
       }
+    },
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
     }
   ],
   "type": "occultism:miner",

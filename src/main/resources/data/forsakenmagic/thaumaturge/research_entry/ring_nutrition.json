@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "gluttony"
+    }
+  ],
   "category": "forsakenmagic:forsakenmagic",
   "name": "research.forsakenmagic.ring_nutrition.title",
   "parents": [

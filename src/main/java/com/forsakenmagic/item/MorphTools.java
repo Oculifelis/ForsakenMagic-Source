@@ -6,7 +6,6 @@ import com.forsakenmagic.FMEnchantments;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -42,7 +41,7 @@ public final class MorphTools {
         }
         if (!level.isClientSide()) {
             Morph morph = stack.getOrDefault(FMComponents.MORPH.get(), Morph.EMPTY);
-            Morph next = morph.shift(stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
+            Morph next = morph.shift(stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY), stack.get(DataComponents.CUSTOM_NAME));
             stack.set(DataComponents.ENCHANTMENTS, next.stored().get(next.phase()));
             var repair = FMEnchantments.find(stack, FMEnchantments.SELF_REPAIR.get());
             if (repair != null && repair.value().warp() > 0) {
@@ -51,10 +50,11 @@ public final class MorphTools {
                 stack.remove(TTDataComponents.STACK_WARP.get());
             }
             stack.set(FMComponents.MORPH.get(), next);
+            next.names().get(next.phase()).ifPresentOrElse(n -> stack.set(DataComponents.CUSTOM_NAME, n), () -> stack.remove(DataComponents.CUSTOM_NAME));
             stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(),
                     List.of(COLOURS[next.phase()])));
             stack.hurtAndBreak(COST, player, hand.asEquipmentSlot());
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS,
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), com.leclowndu93150.thaumaturge.registry.TTSounds.WANDFAIL.get(), SoundSource.PLAYERS,
                     0.4F, 0.4F + level.getRandom().nextFloat() * 0.2F);
         }
         player.swing(hand);

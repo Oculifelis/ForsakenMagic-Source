@@ -22,7 +22,9 @@ import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.mojang.authlib.GameProfile;
 import com.mojang.logging.LogUtils;
 import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
@@ -67,6 +69,15 @@ public final class HotfixChecks {
     private static final BlockPos SPOT = new BlockPos(1, 1, 1);
     private static final String SWORD = "borrowed sword";
 
+    static final Map<String, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
+
+    static {
+        TESTS.put("scepter_core_casts_free", HotfixChecks::freeCast);
+        TESTS.put("echo_never_copies_gear", HotfixChecks::echoNeverCopiesGear);
+        TESTS.put("crushing_soulfire_respect_claims", HotfixChecks::crushingSoulfireRespectClaims);
+        TESTS.put("disarm_respects_pvp", HotfixChecks::disarmRespectsPvp);
+    }
+
     private HotfixChecks() {
     }
 
@@ -74,7 +85,13 @@ public final class HotfixChecks {
         ServerLevel level = h.getLevel();
         CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "hotfix-check"), false);
         ServerPlayer player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
-        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        // NeoForge syncs configs each tick to every player that is not local, and stops the server for one that never logged in.
+        Connection connection = new Connection(PacketFlow.SERVERBOUND) {
+            @Override
+            public boolean isMemoryConnection() {
+                return true;
+            }
+        };
         new EmbeddedChannel(connection);
         net.neoforged.neoforge.network.registration.NetworkRegistry.configureMockConnection(connection);
         level.getServer().getPlayerList().placeNewPlayer(connection, player, cookie);

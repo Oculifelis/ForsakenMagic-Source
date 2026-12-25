@@ -20,6 +20,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 
 /**
  * FM ItemFocusBlink, the Hellblink: the caster vanishes in smoke and lands on the block they look at (up to
@@ -81,6 +84,12 @@ public final class HellblinkEffect extends AbstractEffectBehavior {
         if (spot == null) {
             return;
         }
+        // A teleport like any other: mods may stop or move it, and the Nebulous core feeds on it.
+        EntityTeleportEvent move = NeoForge.EVENT_BUS.post(new EntityTeleportEvent(caster, level, spot.x, spot.y, spot.z));
+        if (move.isCanceled()) {
+            return;
+        }
+        spot = move.getTarget();
         Vec3 from = caster.position();
         int mode = ctx.setting("mode");
         double radius = baseRadius + radiusPerWiden * Math.max(0, ctx.setting("radius"));
@@ -88,13 +97,14 @@ public final class HellblinkEffect extends AbstractEffectBehavior {
         if (mode == 1) {
             DamageSource source = caster instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().mobAttack(caster);
             int seconds = Math.round(3 * power);
-            for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area, e -> e != caster && !ctx.isAlly(e))) {
+            for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area, e -> e != caster && !e.isSpectator() && !ctx.isAlly(e))) {
                 victim.hurtServer(level, source, fireDamage * power);
                 victim.igniteForSeconds(seconds);
                 ctx.fx().impact(ctx.part().fx(), victim.position().add(0, victim.getBbHeight() / 2.0, 0), 0xFF5A1E);
             }
         } else if (mode == 2) {
-            for (LivingEntity monster : level.getEntitiesOfClass(LivingEntity.class, area, e -> e instanceof Enemy && e != caster)) {
+            for (LivingEntity monster : level.getEntitiesOfClass(LivingEntity.class, area, e -> e instanceof Enemy && e != caster
+                    && !e.getType().builtInRegistryHolder().is(Tags.EntityTypes.BOSSES))) {
                 ctx.fx().impact(ctx.part().fx(), monster.position().add(0, monster.getBbHeight() / 2.0, 0), ctx.color());
                 monster.teleportTo(from.x, from.y, from.z);
             }

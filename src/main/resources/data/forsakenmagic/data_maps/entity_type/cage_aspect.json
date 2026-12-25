@@ -22,7 +22,7 @@
     "minecraft:villager": "thaumaturge:desiderium",
     "minecraft:witch": "thaumaturge:praecantatio",
     "minecraft:wolf": "thaumaturge:bestia",
-    "minecraft:zombie": "thaumaturge:humanus",
+    "minecraft:zombie": "forsakenmagic:corpus",
     "minecraft:zombified_piglin": "thaumaturge:desiderium",
     "thaumaturge:brainy_zombie": "thaumaturge:cognitio",
     "thaumaturge:cultist_cleric": "thaumaturge:alienis",

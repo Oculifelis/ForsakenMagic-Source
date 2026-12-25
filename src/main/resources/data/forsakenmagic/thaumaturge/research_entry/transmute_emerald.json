@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "emerald_transmutation"
+    }
+  ],
   "category": "forsakenmagic:forsakenmagic",
   "name": "research.forsakenmagic.transmute_emerald.title",
   "parents": [

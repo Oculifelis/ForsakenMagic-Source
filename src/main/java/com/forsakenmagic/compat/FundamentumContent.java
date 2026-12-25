@@ -51,6 +51,9 @@ public final class FundamentumContent {
                     LivingEntity target = hit.living();
                     if (target != null) {
                         spur(target, hit.player);
+                        if (hurt && !(target instanceof net.minecraft.world.entity.decoration.ArmorStand)) {
+                            com.forsakenmagic.event.FMEvents.lustCrystal(target, "lust.crop_chance");
+                        }
                     }
                 }
             })

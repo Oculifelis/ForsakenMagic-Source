@@ -137,6 +137,9 @@ public class WrathCageBlockEntity extends BlockEntity {
     public ItemStack swapMob(EntityType<?> type, boolean tainted, ItemStack stack) {
         ItemStack old = mobCrystal();
         ResourceKey<IAspect> before = mobAspect();
+        if (mob != null && (type() != type || this.tainted != tainted)) {
+            setFuel(0, false); // spawns were paid for with the old mob's price
+        }
         mob = BuiltInRegistries.ENTITY_TYPE.getKey(type);
         this.tainted = tainted;
         crystal = stack.copyWithCount(1);
@@ -144,6 +147,9 @@ public class WrathCageBlockEntity extends BlockEntity {
             special = 0;
         }
         setChanged();
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
         return old;
     }
 
@@ -546,5 +552,35 @@ public class WrathCageBlockEntity extends BlockEntity {
         public boolean isConnectable(Direction side) {
             return cost() > 0;
         }
+    }
+
+    /** Client only: the cage's mob, made once per type, for WrathCageRenderer to spin inside the cage. */
+    private @Nullable Entity display;
+
+    public @Nullable Entity displayEntity() {
+        EntityType<?> type = type();
+        if (type == null || level == null) {
+            display = null;
+            return null;
+        }
+        if (display == null || display.getType() != type) {
+            display = type.create(level, EntitySpawnReason.LOAD);
+        }
+        return display;
+    }
+
+    /** Clients learn only the cage's mob, so it can be drawn inside. Every other field keeps its default in the client's copy. */
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        if (mob != null) {
+            tag.putString("Mob", mob.toString());
+        }
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 }

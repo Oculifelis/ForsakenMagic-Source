@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
+    }
+  ],
   "category": "forsakenmagic:forsakenmagic",
   "name": "research.forsakenmagic.riding_crop.title",
   "parents": [

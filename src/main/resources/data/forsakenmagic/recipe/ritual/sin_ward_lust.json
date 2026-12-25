@@ -3,6 +3,10 @@
     {
       "type": "forsakenmagic:compat",
       "modid": "witchery"
+    },
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
     }
   ],
   "type": "witchery:ritual",
@@ -28,7 +32,21 @@
           "item": "witchery:poppet"
         },
         {
-          "item": "forsakenmagic:lust_shard"
+          "item": {
+            "neoforge:ingredient_type": "neoforge:compound",
+            "children": [
+              {
+                "neoforge:ingredient_type": "neoforge:components",
+                "items": "thaumaturge:essentia_crystal",
+                "components": {
+                  "thaumaturge:crystal_aspect": {
+                    "aspect": "forsakenmagic:luxuria"
+                  }
+                }
+              },
+              "forsakenmagic:lust_shard"
+            ]
+          }
         },
         {
           "item": "witchery:spectral_dust"

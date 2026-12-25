@@ -39,7 +39,7 @@
     },
     "forsakenmagic:blood_staff": {
       "capacity": 50,
-      "craft_cost": 30,
+      "craft_cost": 24,
       "aspects": [
         "thaumaturge:aer",
         "thaumaturge:ignis",
@@ -62,8 +62,8 @@
       ]
     },
     "forsakenmagic:witchwood_staff": {
-      "capacity": 250,
-      "craft_cost": 30,
+      "capacity": 50,
+      "craft_cost": 24,
       "aspects": [
         "thaumaturge:aer",
         "thaumaturge:ignis",
@@ -87,7 +87,7 @@
     },
     "forsakenmagic:profaned": {
       "capacity": 50,
-      "craft_cost": 12,
+      "craft_cost": 1000,
       "aspects": []
     },
     "forsakenmagic:otherworld": {

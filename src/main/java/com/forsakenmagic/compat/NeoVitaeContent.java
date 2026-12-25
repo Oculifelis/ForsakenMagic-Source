@@ -36,7 +36,7 @@ final class NeoVitaeContent {
         ITEMS.register(bus);
         RITUALS.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (NeoVitaeCompat.loaded() && e.getTabKey().equals(com.forsakenmagic.FMRegistry.TAB.getKey())) {
+            if (e.getTabKey().equals(com.forsakenmagic.FMRegistry.TAB.getKey())) {
                 e.accept(ELDRITCH_ORB.get());
             }
         });

@@ -14,6 +14,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.monster.Enemy;
 
 /**
@@ -54,7 +56,7 @@ public final class DecoyEffect extends AbstractEffectBehavior {
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         LivingEntity decoy = FMSpell.victim(ctx, target, reach).orElse(null);
-        if (decoy == null || !ctx.budget().claim(decoy)) {
+        if (decoy == null || !FMSpell.claim(ctx, target, decoy)) {
             return;
         }
         double r = radius + perPower * power;
@@ -65,6 +67,10 @@ public final class DecoyEffect extends AbstractEffectBehavior {
                 break;
             }
             mob.setTarget(decoy);
+            // Piglins and other brain-driven mobs read their target from memory.
+            if (mob.getBrain().checkMemory(MemoryModuleType.ATTACK_TARGET, MemoryStatus.REGISTERED)) {
+                mob.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, decoy);
+            }
         }
         if (glow > 0) {
             decoy.addEffect(new MobEffectInstance(MobEffects.GLOWING, glow, 0, false, false), ctx.caster());

@@ -3,6 +3,10 @@
     {
       "type": "forsakenmagic:compat",
       "modid": "undergarden"
+    },
+    {
+      "type": "forsakenmagic:feature",
+      "feature": "lust"
     }
   ],
   "type": "undergarden:infuser_conversion",

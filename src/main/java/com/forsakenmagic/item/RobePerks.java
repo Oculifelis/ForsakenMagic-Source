@@ -205,11 +205,11 @@ public final class RobePerks {
             return;
         }
         double bonus = event.getAmount() * t("greed_xp_bonus");
-        int whole = (int) Math.floor(bonus);
+        long whole = (long) Math.floor(bonus);
         if (player.getRandom().nextDouble() < bonus - whole) {
             whole++;
         }
-        event.setAmount(event.getAmount() + whole);
+        event.setAmount((int) Math.min(Integer.MAX_VALUE, event.getAmount() + whole));
     }
 
     /** Gluttony: food restores more hunger (no extra saturation). */

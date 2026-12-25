@@ -12,6 +12,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -55,7 +56,7 @@ public final class DisarmEffect extends AbstractEffectBehavior {
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
         LivingEntity caster = ctx.caster();
-        if (victim == null || victim == caster || ctx.isAlly(victim)) {
+        if (victim == null || victim == caster || victim instanceof ArmorStand || ctx.isAlly(victim)) {
             return;
         }
         // No caster left to ask (a sigil or delay outlived it): leave players alone.
@@ -63,7 +64,7 @@ public final class DisarmEffect extends AbstractEffectBehavior {
                 && (!players || caster == null || caster instanceof Player thief && !thief.canHarmPlayer(other))) {
             return;
         }
-        if (!ctx.budget().claim(victim)) {
+        if (!FMSpell.claim(ctx, target, victim)) {
             return;
         }
         ItemStack held = victim.getMainHandItem();

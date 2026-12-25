@@ -1,0 +1,10 @@
+{
+  "values": [
+    "forsakenmagic:heretic/greed_shards",
+    {
+      "id": "forsakenmagic:heretic/lust_shards",
+      "required": false
+    },
+    "forsakenmagic:heretic/wrath_shards"
+  ]
+}

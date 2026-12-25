@@ -6,6 +6,7 @@ import com.forsakenmagic.compat.FMCompat;
 import com.leclowndu93150.thaumaturge.api.warp.IPlayerWarp;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -22,11 +23,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Warp Pact (Witchery compat, new, 0.17): a Demon Heart bound with a vice crystal. Signing it (use) spends it and holds
- * the player's warp where it is for a day: warp gained while the pact runs is taken back, warp lost stays lost. Demons
+ * the player's warp where it is for a day, or until they die: warp gained while the pact runs is taken back, warp lost stays lost. Demons
  * ({@code #forsakenmagic:pact_hunters}, Witchery's demonic creatures by default) hunt a pact holder on sight.
  */
 public class WarpPactItem extends Item {
@@ -40,6 +43,22 @@ public class WarpPactItem extends Item {
 
     public static void register() {
         NeoForge.EVENT_BUS.addListener(WarpPactItem::onTick);
+        NeoForge.EVENT_BUS.addListener(WarpPactItem::onClone);
+        NeoForge.EVENT_BUS.addListener(WarpPactItem::tooltip);
+    }
+
+    private static void tooltip(ItemTooltipEvent event) {
+        if (event.getItemStack().getItem() instanceof WarpPactItem) {
+            event.getToolTip().add(Component.translatable("item.forsakenmagic.warp_pact.desc").withStyle(ChatFormatting.GRAY));
+        }
+    }
+
+    /** Leaving the End makes a new player too, and only death breaks a pact early. */
+    private static void onClone(PlayerEvent.Clone event) {
+        CompoundTag old = event.getOriginal().getPersistentData();
+        if (!event.isWasDeath() && old.contains(TAG)) {
+            event.getEntity().getPersistentData().put(TAG, old.get(TAG).copy());
+        }
     }
 
     @Override

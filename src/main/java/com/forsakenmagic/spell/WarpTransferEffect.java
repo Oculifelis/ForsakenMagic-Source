@@ -59,7 +59,7 @@ public final class WarpTransferEffect extends AbstractEffectBehavior {
             return;
         }
         LivingEntity victim = FMSpell.victim(ctx, target, reach).orElse(null);
-        if (victim == null || victim == caster || !ctx.budget().claim(victim)) {
+        if (victim == null || victim == caster || ctx.isAlly(victim) || !FMSpell.claim(ctx, target, victim)) {
             return;
         }
         IPlayerWarp own = WarpHelper.getWarp(caster);

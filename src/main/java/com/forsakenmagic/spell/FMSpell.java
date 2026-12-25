@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.mojang.serialization.Codec;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -72,6 +73,20 @@ final class FMSpell {
             return lookedAt(ctx, target, reach);
         }
         return target.entity().filter(e -> e instanceof LivingEntity l && l.isAlive()).map(e -> (LivingEntity) e);
+    }
+
+    /**
+     * Claims an entity from the cast's budget. Thaumaturge has already claimed the target the part was sent to, and a second
+     * claim in the same tick would spend budget twice and lift the victim's hurt cooldown.
+     */
+    static boolean claim(CastContext ctx, SpellTarget target, Entity found) {
+        return target.entity().orElse(null) == found || ctx.budget().claim(found);
+    }
+
+    /** Claims a block, unless it is the one Thaumaturge already claimed for the target. */
+    static boolean claim(CastContext ctx, SpellTarget target, BlockPos found) {
+        return target.entity().isEmpty() && target.block().map(hit -> hit.getBlockPos().equals(found)).orElse(false)
+                || ctx.budget().claim(found);
     }
 
     /** Any entity the part acts on (items included): the one reached, or the one looked at when cast on the caster. */

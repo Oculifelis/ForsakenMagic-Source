@@ -45,17 +45,23 @@ dependencies {
     runtimeOnly files('libs/arsmagicalegacy-26.1.2-1.7.1.jar')
     runtimeOnly files('libs/geckolib-neoforge-26.1.2-5.5.2.jar')
     runtimeOnly files('libs/patchouli-neoforge-26.1-94.jar')
+    compileOnly files('libs/curios-neoforge-15.0.0+26.1.2.jar')
     runtimeOnly files('libs/curios-neoforge-15.0.0+26.1.2.jar')
     runtimeOnly files('libs/lithostitched-1.8.1-neoforge-26.1.jar')
     // Optional: Occultism and Witchery compat is all data plus registry lookups by id, so neither is on the compile
     // classpath. Both load in the dev server for the boot test; ORG_GRADLE_PROJECT_fm_bare=1 boots without them.
-    // A fix jar for the test run only, e.g. ORG_GRADLE_PROJECT_fm_extra=../Sutura/build/libs/sutura-0.1.9.jar
+    // A fix jar for the test run only, given as ORG_GRADLE_PROJECT_fm_extra=<jar>.
     if (project.hasProperty('fm_extra')) {
         runtimeOnly files(project.property('fm_extra').toString())
     }
     if (!project.hasProperty('fm_bare')) {
         // Full JEI for the test runs: Occultism's recipe sync errors without it, and our JEI page gets loaded too.
         runtimeOnly files('libs/jei-26.1.2-neoforge-29.47.0.111.jar')
+        // Forbidden & Arcanus and its library, for the darkstone pedestal infusion check. GameTest runs only.
+        if (gradle.startParameter.taskNames.any { it.contains('GameTest') }) {
+            runtimeOnly files('libs/forbidden_arcanus-26.1.2-2.8.0-beta.3.jar')
+            runtimeOnly files('libs/valhelsia_core-neoforge-26.1.2-1.1.6.jar')
+        }
         runtimeOnly files('libs/occultism-26.1.2-neoforge-1.259.0.jar')
         runtimeOnly files('libs/witchery-0.5.36-mc26.1.2.jar')
         runtimeOnly files('libs/kotlinforforge-6.4.0-all.jar')

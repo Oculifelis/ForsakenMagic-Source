@@ -38,7 +38,7 @@ public abstract class IngredientStageMixin {
         }
     }
 
-    @Inject(method = "pull", at = @At("TAIL"), require = 0)
+    @Inject(method = "pull", at = @At("RETURN"), require = 0)
     private void forsakenmagic$darkstonePull(CallbackInfo ci, @Local(argsOnly = true) BlockPos holder,
             @Local(argsOnly = true) List<ItemStack> ingredients, @Local(argsOnly = true) int index) {
         if (this.countdown > 0 || index >= ingredients.size()) {
